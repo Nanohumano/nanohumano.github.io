@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NANOHUMANO LABS · Mis impresiones 3D</title>
+<meta name="description" content="Todos mis modelos 3D para imprimir gratis: adornos de Navidad, cajas de proyectos ESP32 y más. Con el material que uso para imprimirlos.">
+<meta name="theme-color" content="#0B0F14">
+<link rel="icon" href="/logo.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+<meta property="og:title" content="NANOHUMANO LABS · Mis impresiones 3D">
+<meta property="og:description" content="Modelos 3D gratis para descargar en Printables, con el material que uso para imprimirlos.">
+<meta property="og:image" content="https://nanohumano.github.io/impresiones/img/etiquetas-regalo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Mismo estilo que la portada: laboratorio de noche */
+  :root{
+    --negro:#0B0F14; --placa:#1C2530; --placa-2:#141B23; --linea:#2A3644;
+    --cian:#00E5FF; --cian-osc:#00A9BD; --naranja:#FF7A00;
+    --blanco:#FFFFFF; --texto:#C9D3DD; --gris:#8A97A6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--negro);color:var(--texto);font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--cian);outline-offset:2px;border-radius:4px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.marca{font-family:'Orbitron',sans-serif;line-height:1.15;color:var(--blanco)}
+  h1,h2{text-transform:uppercase;letter-spacing:.02em}
+
+  .top{background:rgba(11,15,20,.92);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .marca{font-size:18px;font-weight:800;letter-spacing:.06em;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .marca img{height:44px;width:44px;border-radius:50%;object-fit:cover}
+  .marca b{color:var(--cian);font-weight:800}
+  .top nav{display:flex;gap:22px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--texto)}
+  .top nav a:hover,.top nav a[aria-current]{color:var(--cian)}
+
+  .cabeza{background:radial-gradient(ellipse at 80% 30%,rgba(0,229,255,.14),transparent 60%),var(--negro);border-bottom:1px solid var(--linea);padding:64px 0 48px}
+  .etiqueta{display:inline-block;font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--cian);margin-bottom:12px}
+  h1{font-size:clamp(34px,6vw,60px);font-weight:900}
+  h1 em{font-style:normal;color:var(--cian);text-shadow:0 0 18px rgba(0,229,255,.6)}
+  .cabeza p{font-size:19px;max-width:36em;margin-top:16px}
+  .cifras{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .cifras span{font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid var(--linea);background:var(--placa)}
+  .cifras b{color:var(--cian)}
+
+  section{padding:56px 0}
+  h2{font-size:clamp(26px,4vw,36px);font-weight:800}
+  h2::after{content:"";display:block;width:64px;height:3px;background:var(--cian);margin-top:12px;box-shadow:0 0 10px var(--cian)}
+  .intro{color:var(--gris);max-width:38em;margin:14px 0 24px}
+
+  .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .filtros button{font:inherit;font-size:15px;font-weight:500;padding:7px 15px;border-radius:999px;border:1px solid var(--linea);background:var(--placa);color:var(--texto);cursor:pointer}
+  .filtros button:hover{border-color:var(--cian)}
+  .filtros button[aria-pressed="true"]{background:var(--cian);border-color:var(--cian);color:var(--negro);font-weight:700}
+
+  /* Tarjetas de modelos */
+  .modelos{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+  .modelo{background:var(--placa);border:1px solid var(--linea);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
+  .modelo:hover{border-color:var(--cian-osc);box-shadow:0 0 26px rgba(0,229,255,.14)}
+  .modelo[hidden]{display:none}
+  .img{position:relative;aspect-ratio:4/3;background:#0f151c;overflow:hidden}
+  .img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+  .modelo:hover .img img{transform:scale(1.04)}
+  .img .chip{position:absolute;top:12px;left:12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:6px;background:rgba(11,15,20,.85);color:var(--cian);border:1px solid rgba(0,229,255,.4)}
+  .img .chip.nav{color:#FF5A5A;border-color:rgba(255,90,90,.5)}
+  .img .ia{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:rgba(11,15,20,.85);color:var(--gris);border:1px solid var(--linea)}
+  .cuerpo{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .modelo h3{font-size:18px;font-weight:700}
+  .modelo p{font-size:15.5px;color:var(--gris)}
+  .datos{display:flex;flex-wrap:wrap;gap:6px}
+  .datos span{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:4px;background:rgba(0,229,255,.1);color:var(--cian);border:1px solid rgba(0,229,255,.25)}
+  .descargar{display:flex;justify-content:center;align-items:center;gap:8px;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:700;font-size:16px;border:2px solid var(--cian);color:var(--cian);margin-top:4px}
+  .descargar:hover{box-shadow:0 0 18px rgba(0,229,255,.45)}
+  .descargar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+  .material{margin-top:auto;padding-top:14px;border-top:1px dashed var(--linea)}
+  .material h4{font-family:'Orbitron',sans-serif;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blanco);margin-bottom:10px}
+  .material ul{list-style:none;display:grid;gap:6px}
+  .material a{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:600;background:var(--placa-2);border:1px solid var(--linea)}
+  .material a:hover{border-color:var(--naranja);box-shadow:0 0 14px rgba(255,122,0,.3)}
+  .material .color{width:16px;height:16px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.3)}
+  .material .icono{width:16px;height:16px;flex:none;fill:none;stroke:var(--cian);stroke-width:2}
+  .material .tienda{margin-left:auto;font-size:13px;font-weight:700;color:var(--negro);background:var(--naranja);padding:2px 9px;border-radius:999px}
+
+  /* Mi equipo */
+  .equipo{background:var(--placa-2);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  .lista-equipo{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .lista-equipo li{background:var(--placa);border:1px solid var(--linea);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
+  .lista-equipo .cat{font-size:13px;font-weight:600;color:var(--cian);text-transform:uppercase;letter-spacing:.08em}
+  .lista-equipo h3{font-size:17px}
+  .lista-equipo p{font-size:15px;color:var(--gris);flex:1}
+  .lista-equipo a{display:inline-flex;justify-content:center;padding:9px 14px;border-radius:10px;background:var(--naranja);color:var(--negro);font-weight:700;text-decoration:none}
+  .lista-equipo a:hover{box-shadow:0 0 16px rgba(255,122,0,.45)}
+
+  .social{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:26px 28px;border:1px solid var(--cian);border-radius:16px;background:rgba(0,229,255,.05);box-shadow:0 0 30px rgba(0,229,255,.1)}
+  .social h3{font-size:19px;margin-bottom:4px}
+  .social p{color:var(--gris);font-size:15.5px}
+  .social-btns{display:flex;flex-wrap:wrap;gap:10px}
+  .social-btns a{padding:11px 20px;border-radius:999px;font-weight:700;text-decoration:none;color:var(--blanco)}
+  .social-btns .yt{background:#E62117}
+  .social-btns .ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)}
+  .social-btns a:hover{filter:brightness(1.15)}
+  footer{background:var(--negro);padding:44px 0 52px;font-size:15px;color:var(--gris)}
+  footer .afiliados{max-width:46em;margin-bottom:22px}
+  footer .afiliados strong{color:var(--blanco)}
+  footer .fila{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--linea);padding-top:18px}
+  footer .fila a{margin-right:18px;color:var(--blanco);font-weight:600;text-decoration:none}
+  footer .fila a:hover{color:var(--cian)}
+
+  @media (max-width:720px){
+    .top nav{gap:12px;font-size:13.5px}
+    .top .wrap{gap:10px;padding:0 14px}
+    .top nav .opc{display:none}
+    .marca{font-size:13px;letter-spacing:.03em;gap:8px}
+    .marca img{height:36px;width:36px}
+    .modelos{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="/"><img src="/logo.png" alt="" onerror="this.remove()">NANOHUMANO <b>LABS</b></a>
+    <nav aria-label="Principal">
+      <a href="/">Inicio</a>
+      <a href="/#piezas" class="opc">Piezas</a>
+      <a href="/impresiones/" aria-current="page">Impresiones 3D</a>
+      <a href="https://www.youtube.com/@Nanohumano" class="opc">YouTube</a>
+      <a href="https://www.instagram.com/nanohumano/" class="opc">Instagram</a>
+      <a href="https://www.printables.com/@JoseIsmaelRo_5144964" class="opc">Printables</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="cabeza">
+    <div class="wrap">
+      <span class="etiqueta">// MODELOS PARA IMPRIMIR</span>
+      <h1>Mis impresiones <em>3D</em></h1>
+      <p>Todo lo que voy diseñando e imprimiendo. Los archivos se descargan gratis en Printables y debajo de cada modelo tienes el material con el que lo imprimo.</p>
+      <div class="cifras" id="cifras"></div>
+    </div>
+  </div>
+
+  <section id="modelos">
+    <div class="wrap">
+      <h2>Modelos</h2>
+      <p class="intro">Pulsa una categoría para filtrar.</p>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar modelos"></div>
+      <ul class="modelos" id="lista"></ul>
+    </div>
+  </section>
+
+  <section id="sigueme" style="padding-top:0">
+    <div class="wrap">
+      <div class="social">
+        <div><h3>¿Quieres ver cómo los imprimo?</h3><p>Los montajes, fallos y trucos salen primero en YouTube e Instagram.</p></div>
+        <div class="social-btns">
+          <a class="yt" href="https://www.youtube.com/@Nanohumano" target="_blank" rel="noopener">▶ YouTube</a>
+          <a class="ig" href="https://www.instagram.com/nanohumano/" target="_blank" rel="noopener">◎ Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="equipo" id="equipo">
+    <div class="wrap">
+      <h2>Con qué imprimo</h2>
+      <p class="intro">La impresora y el material que uso en todos los modelos.</p>
+      <ul class="lista-equipo" id="lista-equipo"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="afiliados"><strong>Enlaces de afiliado.</strong> Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. El precio para ti es el mismo. La compra, el pago y el envío los gestiona directamente Amazon. Algunos modelos se han diseñado con ayuda de herramientas de IA y lo indico en cada uno.</p>
+    <div class="fila">
+      <span>© 2026 NANOHUMANO LABS</span>
+      <span>
+        <a href="/">Inicio</a>
+        <a href="https://www.youtube.com/@Nanohumano">YouTube</a>
+        <a href="https://www.instagram.com/nanohumano/">Instagram</a>
+        <a href="https://www.printables.com/@JoseIsmaelRo_5144964">Printables</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   MODELOS — para añadir uno nuevo, copia un bloque y cámbialo.
+   material: lo que se compra para imprimirlo (sale con tu enlace de Amazon).
+     color: color del puntito (o 'herramienta' para cosas que no son filamento)
+     buscar: lo que se busca en Amazon (o pon url: con un producto concreto)
+   ============================================================ */
+const TAG = 'nanohumanolab-21';
+const amz = q => 'https://www.amazon.es/s?k=' + encodeURIComponent(q) + '&tag=' + TAG;
+
+const PLA = {
+  verde:   {nombre:'PLA verde',   color:'#2E8B48', buscar:'Anycubic PLA verde 1kg'},
+  blanco:  {nombre:'PLA blanco',  color:'#F4F1E8', buscar:'Anycubic PLA blanco 1kg'},
+  rojo:    {nombre:'PLA rojo',    color:'#C81E28', buscar:'Anycubic PLA rojo 1kg'},
+  dorado:  {nombre:'PLA dorado',  color:'#DEB028', buscar:'Anycubic PLA dorado 1kg'},
+  marron:  {nombre:'PLA marrón',  color:'#82522D', buscar:'Anycubic PLA marron 1kg'},
+  negro:   {nombre:'PLA negro',   color:'#111111', buscar:'Anycubic PLA negro 1kg'},
+};
+const COSAS = {
+  pegamento: {nombre:'Pegamento para PLA', buscar:'pegamento cianoacrilato gel plastico'},
+  imanes:    {nombre:'Imanes de neodimio', buscar:'imanes neodimio pequeños discos'},
+};
+
+const MODELOS = [
+  {
+    nombre:'Árbol de Navidad low poly de escritorio',
+    cat:'Navidad', img:'img/arbol-low-poly.webp',
+    desc:'Tres pisos facetados que se apilan sobre un tronco, con 12 bolitas rojas y doradas que se clavan. Todo desmontable.',
+    datos:['158 mm','Sin soportes','5 colores'],
+    printables:'https://www.printables.com/model/1936637-low-poly-office-christmas-tree-stackable-no-suppor',
+    ia:true,
+    material:[PLA.verde, PLA.marron, PLA.rojo, PLA.dorado, COSAS.pegamento],
+  },
+  {
+    nombre:'Árbol de Navidad encajable',
+    cat:'Navidad', img:'img/arbol-encajable.webp',
+    desc:'Dos piezas planas que se cruzan por una ranura sobre una base en cruz. Bolitas pegadas en rojo y dorado.',
+    datos:['177 mm','Sin soportes','Piezas planas'],
+    printables:'https://www.printables.com/model/1936495-office-christmas-tree-slot-together-no-supports-mu',
+    ia:true,
+    material:[PLA.verde, PLA.marron, PLA.rojo, PLA.dorado, COSAS.pegamento],
+  },
+  {
+    nombre:'Etiquetas de regalo personalizables',
+    cat:'Navidad', img:'img/etiquetas-regalo.webp',
+    desc:'Árbol, estrella o regalo con el nombre calado. Un solo cambio de color. 24 nombres listos y archivo para poner el tuyo.',
+    datos:['70 mm','2 colores','Sin soportes'],
+    printables:'https://www.printables.com/model/1936255-christmas-gift-tags-custom-name-2-color-no-support',
+    ia:true,
+    material:[PLA.verde, PLA.blanco, PLA.rojo, PLA.dorado],
+  },
+  {
+    nombre:'NH-04 · Caja para chapa de nombre digital',
+    cat:'Proyectos', img:'https://media.printables.com/media/prints/4d178f05-a070-4a3d-8547-0c32145e5950/images/14431823_4e5070ad-90f6-48f7-b911-1822d246ed13_5f1cf61f-c0a8-41c4-82dd-6e4cd5f52e55/thumbs/cover/1200x630/jpg/nh04_navidad.jpg',
+    desc:'Caja con tapa corredera e imanes para la LILYGO T-Display S3. Versión plana con pie o gruesa.',
+    datos:['Sin soportes','Tapa corredera'],
+    printables:'https://www.printables.com/model/1909584-nh-04-chapa-de-nombre-digital-esp32-lilygo-t-displ',
+    piezas:'/#proyectos',
+    material:[PLA.negro, COSAS.imanes],
+  },
+  {
+    nombre:'NH-03 · Carcasa low poly para BIT',
+    cat:'Proyectos', img:'https://media.printables.com/media/prints/3381eb17-1787-42f0-8fb3-5544db9d21f9/images/14413179_b6758c6f-c2e4-4dda-b6e6-2874cfdbee07_52b5c050-9697-49ac-9f09-f944581b836b/thumbs/cover/1200x630/png/prev_trasera.png',
+    desc:'Carcasa facetada para el asistente de IA con ESP32-S3 y pantalla táctil de 2,8″.',
+    datos:['Low poly','ESP32-S3 2,8″'],
+    printables:'https://www.printables.com/model/1907942-nh-03-bit-carcasa-low-poly-para-asistente-ia-esp32',
+    piezas:'/#proyectos',
+    material:[PLA.negro],
+  },
+];
+
+const EQUIPO = [
+  {cat:'Impresora', nombre:'Anycubic Kobra X', desc:'Mi impresora multicolor. Con ella imprimo todos los modelos de esta página.', buscar:'Anycubic Kobra X'},
+  {cat:'Filamento', nombre:'PLA de Anycubic (1 kg)', desc:'El filamento que uso en todos los modelos: el de la propia marca de mi impresora, fácil de imprimir y en muchos colores.', buscar:'filamento Anycubic PLA 1kg'},
+  {cat:'Montaje', nombre:'Pegamento en gel', desc:'Para las piezas que se pegan, como las bolitas de los árboles.', buscar:'pegamento cianoacrilato gel plastico'},
+  {cat:'Acabado', nombre:'Kit de herramientas de impresión 3D', desc:'Espátula, cúter y limas para despegar y repasar las piezas.', buscar:'kit herramientas impresion 3d espatula'},
+];
+
+/* ---------- Pintar la página (no hace falta tocar nada de aquí abajo) ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const urlDe = m => m.url ? m.url : amz(m.buscar);
+const ICO_DESC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
+const ICO_HERR = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l4 4-9 9H5v-4z"/></svg>';
+
+function tarjeta(m){
+  const mat = m.material.map(x => `<li><a href="${esc(urlDe(x))}" target="_blank" rel="sponsored noopener">${x.color ? `<span class="color" style="background:${x.color}"></span>` : ICO_HERR}${esc(x.nombre)}<span class="tienda">Amazon</span></a></li>`).join('');
+  return `<li class="modelo" data-cat="${esc(m.cat)}">
+    <div class="img"><img src="${esc(m.img)}" alt="${esc(m.nombre)}" loading="lazy"><span class="chip ${m.cat==='Navidad'?'nav':''}">${esc(m.cat)}</span>${m.ia?'<span class="ia" title="Diseñado con ayuda de herramientas de IA">IA</span>':''}</div>
+    <div class="cuerpo">
+      <h3>${esc(m.nombre)}</h3>
+      <p>${esc(m.desc)}</p>
+      <div class="datos">${m.datos.map(d=>`<span>${esc(d)}</span>`).join('')}</div>
+      <a class="descargar" href="${esc(m.printables)}" target="_blank" rel="noopener">${ICO_DESC}Descargar gratis en Printables</a>
+      <div class="material"><h4>Material para imprimirlo</h4><ul>${mat}</ul></div>
+    </div>
+  </li>`;
+}
+
+const lista = document.getElementById('lista');
+lista.innerHTML = MODELOS.map(tarjeta).join('');
+
+const cats = ['Todo', ...new Set(MODELOS.map(m => m.cat))];
+const filtros = document.getElementById('filtros');
+filtros.innerHTML = cats.map((c,i) => `<button type="button" aria-pressed="${i===0}">${esc(c)}</button>`).join('');
+filtros.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filtros.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b));
+  const c = b.textContent;
+  lista.querySelectorAll('.modelo').forEach(li => li.hidden = !(c==='Todo' || li.dataset.cat===c));
+});
+
+document.getElementById('cifras').innerHTML =
+  `<span><b>${MODELOS.length}</b> modelos</span><span><b>Gratis</b> en Printables</span><span>Impresos en <b>Anycubic Kobra X</b> con PLA Anycubic</span>`;
+
+document.getElementById('lista-equipo').innerHTML = EQUIPO.map(x => `<li>
+  <span class="cat">${esc(x.cat)}</span><h3>${esc(x.nombre)}</h3><p>${esc(x.desc)}</p>
+  <a href="${esc(urlDe(x))}" target="_blank" rel="sponsored noopener">Ver en Amazon</a></li>`).join('');
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
+</script>
+</body>
+</html>

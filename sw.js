@@ -5,7 +5,7 @@
    - Si no hay conexión, enseña la última versión guardada.
    - Si cambias este archivo, sube el número de VERSION.
    ============================================================ */
-const VERSION = 'nh-v2';
+const VERSION = 'nh-v3';
 const BASICOS = [
   '/',
   '/index.html',
@@ -39,8 +39,8 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req)
-        .then(r => { const copia = r.clone(); caches.open(VERSION).then(c => c.put('/index.html', copia)); return r; })
-        .catch(() => caches.match('/index.html'))
+        .then(r => { const copia = r.clone(); caches.open(VERSION).then(c => c.put(req, copia)); return r; })
+        .catch(() => caches.match(req).then(g => g || caches.match('/index.html')))
     );
     return;
   }
