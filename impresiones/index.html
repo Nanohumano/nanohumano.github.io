@@ -85,6 +85,10 @@
   .material a:hover{border-color:var(--naranja);box-shadow:0 0 14px rgba(255,122,0,.3)}
   .material .color{width:16px;height:16px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.3)}
   .material .icono{width:16px;height:16px;flex:none;fill:none;stroke:var(--cian);stroke-width:2}
+  .material li.doble{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border-radius:10px;background:var(--placa-2);border:1px solid var(--linea);font-size:15px;font-weight:600}
+  .material li.doble .nom{display:flex;align-items:center;gap:10px;margin-right:auto}
+  .material li.doble a{padding:3px 10px;border:0;border-radius:999px;background:var(--naranja);color:var(--negro);font-size:13px;font-weight:700}
+  .material li.doble a+a{background:transparent;color:var(--naranja);border:1.5px solid var(--naranja)}
   .material .tienda{margin-left:auto;font-size:13px;font-weight:700;color:var(--negro);background:var(--naranja);padding:2px 9px;border-radius:999px}
 
   /* Mi equipo */
@@ -152,7 +156,7 @@
   <section id="modelos">
     <div class="wrap">
       <h2>Modelos</h2>
-      <p class="intro">Pulsa una categoría para filtrar.</p>
+      <p class="intro">Pulsa una categoría para filtrar. En cada color puedes elegir filamento Anycubic o SUNLU.</p>
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar modelos"></div>
       <ul class="modelos" id="lista"></ul>
     </div>
@@ -205,12 +209,12 @@ const TAG = 'nanohumanolab-21';
 const amz = q => 'https://www.amazon.es/s?k=' + encodeURIComponent(q) + '&tag=' + TAG;
 
 const PLA = {
-  verde:   {nombre:'PLA verde',   color:'#2E8B48', buscar:'Anycubic PLA verde 1kg'},
-  blanco:  {nombre:'PLA blanco',  color:'#F4F1E8', buscar:'Anycubic PLA blanco 1kg'},
-  rojo:    {nombre:'PLA rojo',    color:'#C81E28', buscar:'Anycubic PLA rojo 1kg'},
-  dorado:  {nombre:'PLA dorado',  color:'#DEB028', buscar:'Anycubic PLA dorado 1kg'},
-  marron:  {nombre:'PLA marrón',  color:'#82522D', buscar:'Anycubic PLA marron 1kg'},
-  negro:   {nombre:'PLA negro',   color:'#111111', buscar:'Anycubic PLA negro 1kg'},
+  verde:   {nombre:'PLA verde',   color:'#2E8B48', marcas:{Anycubic:'Anycubic PLA verde 1kg', SUNLU:'SUNLU PLA verde 1kg'}},
+  blanco:  {nombre:'PLA blanco',  color:'#F4F1E8', marcas:{Anycubic:'Anycubic PLA blanco 1kg', SUNLU:'SUNLU PLA blanco 1kg'}},
+  rojo:    {nombre:'PLA rojo',    color:'#C81E28', marcas:{Anycubic:'Anycubic PLA rojo 1kg', SUNLU:'SUNLU PLA rojo 1kg'}},
+  dorado:  {nombre:'PLA dorado',  color:'#DEB028', marcas:{Anycubic:'Anycubic PLA dorado 1kg', SUNLU:'SUNLU PLA dorado 1kg'}},
+  marron:  {nombre:'PLA marrón',  color:'#82522D', marcas:{Anycubic:'Anycubic PLA marron 1kg', SUNLU:'SUNLU PLA marron 1kg'}},
+  negro:   {nombre:'PLA negro',   color:'#111111', marcas:{Anycubic:'Anycubic PLA negro 1kg', SUNLU:'SUNLU PLA negro 1kg'}},
 };
 const COSAS = {
   pegamento: {nombre:'Pegamento para PLA', buscar:'pegamento cianoacrilato gel plastico'},
@@ -268,6 +272,7 @@ const MODELOS = [
 const EQUIPO = [
   {cat:'Impresora', nombre:'Anycubic Kobra X', desc:'Mi impresora multicolor. Con ella imprimo todos los modelos de esta página.', buscar:'Anycubic Kobra X'},
   {cat:'Filamento', nombre:'PLA de Anycubic (1 kg)', desc:'El filamento que uso en todos los modelos: el de la propia marca de mi impresora, fácil de imprimir y en muchos colores.', buscar:'filamento Anycubic PLA 1kg'},
+  {cat:'Filamento', nombre:'PLA de SUNLU (1 kg)', desc:'La otra marca que me gusta: buena calidad y muchos colores a buen precio.', buscar:'filamento SUNLU PLA 1kg'},
   {cat:'Montaje', nombre:'Pegamento en gel', desc:'Para las piezas que se pegan, como las bolitas de los árboles.', buscar:'pegamento cianoacrilato gel plastico'},
   {cat:'Acabado', nombre:'Kit de herramientas de impresión 3D', desc:'Espátula, cúter y limas para despegar y repasar las piezas.', buscar:'kit herramientas impresion 3d espatula'},
 ];
@@ -279,7 +284,9 @@ const ICO_DESC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M
 const ICO_HERR = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l4 4-9 9H5v-4z"/></svg>';
 
 function tarjeta(m){
-  const mat = m.material.map(x => `<li><a href="${esc(urlDe(x))}" target="_blank" rel="sponsored noopener">${x.color ? `<span class="color" style="background:${x.color}"></span>` : ICO_HERR}${esc(x.nombre)}<span class="tienda">Amazon</span></a></li>`).join('');
+  const mat = m.material.map(x => x.marcas
+    ? `<li class="doble"><span class="nom"><span class="color" style="background:${x.color}"></span>${esc(x.nombre)}</span>${Object.entries(x.marcas).map(([marca,q]) => `<a href="${esc(amz(q))}" target="_blank" rel="sponsored noopener" aria-label="${esc(x.nombre)} ${esc(marca)} en Amazon">${esc(marca)}</a>`).join('')}</li>`
+    : `<li><a href="${esc(urlDe(x))}" target="_blank" rel="sponsored noopener">${ICO_HERR}${esc(x.nombre)}<span class="tienda">Amazon</span></a></li>`).join('');
   return `<li class="modelo" data-cat="${esc(m.cat)}">
     <div class="img"><img src="${esc(m.img)}" alt="${esc(m.nombre)}" loading="lazy"><span class="chip ${m.cat==='Navidad'?'nav':''}">${esc(m.cat)}</span>${m.ia?'<span class="ia" title="Diseñado con ayuda de herramientas de IA">IA</span>':''}</div>
     <div class="cuerpo">
@@ -287,7 +294,7 @@ function tarjeta(m){
       <p>${esc(m.desc)}</p>
       <div class="datos">${m.datos.map(d=>`<span>${esc(d)}</span>`).join('')}</div>
       <a class="descargar" href="${esc(m.printables)}" target="_blank" rel="noopener">${ICO_DESC}Descargar gratis en Printables</a>
-      <div class="material"><h4>Material para imprimirlo</h4><ul>${mat}</ul></div>
+      <div class="material"><h4>Material en Amazon</h4><ul>${mat}</ul></div>
     </div>
   </li>`;
 }
@@ -306,7 +313,7 @@ filtros.addEventListener('click', e => {
 });
 
 document.getElementById('cifras').innerHTML =
-  `<span><b>${MODELOS.length}</b> modelos</span><span><b>Gratis</b> en Printables</span><span>Impresos en <b>Anycubic Kobra X</b> con PLA Anycubic</span>`;
+  `<span><b>${MODELOS.length}</b> modelos</span><span><b>Gratis</b> en Printables</span><span>Impresos en <b>Anycubic Kobra X</b> con PLA Anycubic y SUNLU</span>`;
 
 document.getElementById('lista-equipo').innerHTML = EQUIPO.map(x => `<li>
   <span class="cat">${esc(x.cat)}</span><h3>${esc(x.nombre)}</h3><p>${esc(x.desc)}</p>
