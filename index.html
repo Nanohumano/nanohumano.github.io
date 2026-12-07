@@ -233,6 +233,17 @@
   .juego-contador{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-weight:800;font-size:15px;color:var(--blanco)}
   .juego-contador b{font-size:24px;color:var(--cian);text-shadow:0 0 12px rgba(0,229,255,.5);margin-right:5px;font-variant-numeric:tabular-nums}
   .juego-contador[hidden]{display:none}
+  .canales{padding:56px 0}
+  .lista-canales{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .canal{background:var(--placa);border:1px solid var(--linea);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+  .canal .cab{display:flex;align-items:center;gap:12px}
+  .canal .cab img{width:56px;height:auto}
+  .canal h3{font-size:20px;margin:0}
+  .canal p{margin:0;color:var(--texto);font-size:15px}
+  .canal .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+  .canal .links a{border:1px solid var(--cian-osc);color:var(--cian);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;text-decoration:none}
+  .canal .links a:hover{background:var(--cian);color:var(--negro)}
+  .canal.noticias{border-color:var(--naranja)}
 </style>
 </head>
 <body>
@@ -248,6 +259,7 @@
       <a href="https://www.youtube.com/@Nanohumano">YouTube</a>
       <a href="https://www.printables.com/@JoseIsmaelRo_5144964">Printables</a>
       <a href="https://github.com/Nanohumano">GitHub</a>
+      <a href="#canales">Canales</a>
     </nav>
     <button type="button" class="instalar" id="instalar" aria-label="Instalar la app de NANOHUMANO LABS">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span class="largo">Instalar </span>app
@@ -373,6 +385,29 @@
       </ul>
     </div>
   </section>
+  <section id="canales" class="canales">
+    <div class="wrap">
+      <h2>Nuestros canales</h2>
+      <p class="intro">Todo lo que hacemos, también en vídeo. Síguenos donde prefieras.</p>
+      <ul class="lista-canales">
+        <li class="canal">
+          <div class="cab"><img src="marca/nanobot/saludo.png" alt="NanoBot saludando"><h3>NANOHUMANO LABS</h3></div>
+          <p>Proyectos de electrónica con ESP32, LoRa e impresión 3D, explicados paso a paso.</p>
+          <div class="links"><a href="https://www.youtube.com/@Nanohumano" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/nanohumano/" target="_blank" rel="noopener">Instagram</a><a href="https://www.printables.com/@JoseIsmaelRo_5144964" target="_blank" rel="noopener">Printables</a></div>
+        </li>
+        <li class="canal noticias">
+          <div class="cab"><img src="marca/nanobot/sorprendido.png" alt="NanoBot reportero"><h3>StickNoticias</h3></div>
+          <p>Noticias de Mallorca en 60 segundos, presentadas por NanoBot. Sucesos, curiosidades y ciencia, siempre con fuente.</p>
+          <div class="links"><a href="https://www.youtube.com/@StickNoticias" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/sticknoticias/" target="_blank" rel="noopener">Instagram</a></div>
+        </li>
+        <li class="canal">
+          <div class="cab"><img src="marca/nanobot/pensando.png" alt="NanoBot pensando"><h3>Sin Cobertura</h3></div>
+          <p>Todo sobre la mochila de emergencia de 72 horas: qué llevar y por qué.</p>
+          <div class="links"><a href="/sin-cobertura/">Web</a><a href="https://www.instagram.com/sin.cobertura.72/" target="_blank" rel="noopener">Instagram</a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
 </main>
 
 <footer id="aviso">
@@ -384,6 +419,8 @@
         <a href="https://www.youtube.com/@Nanohumano">YouTube</a>
         <a href="https://www.printables.com/@JoseIsmaelRo_5144964">Printables</a>
         <a href="https://github.com/Nanohumano">GitHub</a>
+        <a href="https://www.instagram.com/nanohumano/">Instagram</a>
+        <a href="https://www.youtube.com/@StickNoticias">StickNoticias</a>
       </span>
     </div>
   </div>
