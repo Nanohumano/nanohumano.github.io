@@ -132,6 +132,8 @@
       <div class="clave">
         <details><summary><span>M1</span>¿Qué diferencia al STS-01 del STS-02?</summary><p><b>STS-01:</b> VLOS, sobre zona terrestre controlada (puede ser zona poblada), clase <b>C5</b>. <b>STS-02:</b> BVLOS, zona escasamente poblada, clase <b>C6</b>, despegue y aterrizaje siempre VLOS.</p></details>
         <details><summary><span>M1</span>¿Qué se presenta para volar en un escenario estándar?</summary><p>Una <b>declaración operacional</b>: la evaluación de riesgos ya está hecha para los STS.</p></details>
+        <details><summary><span>M1</span>Cifras del STS-01</summary><p>Altura máxima <b>120 m</b> (el volumen puede pasarla <b>30 m</b>). Sin anclaje, <b>menos de 5 m/s</b>. Zona de contingencia: al menos <b>10 m</b> más allá de la zona de vuelo. Margen en tierra hasta 10 kg: <b>10, 15, 20 y 25 m</b> a 30, 60, 90 y 120 m de altura (más de 10 kg: 20, 30, 45 y 60 m). Anclado: cable + 5 m.</p></details>
+        <details><summary><span>M1</span>Distancias del STS-02</summary><p>Sin observadores: <b>1 km</b> y ruta programada fuera de la vista. Con observadores: <b>2 km</b> del piloto, a menos de <b>1 km</b> del observador más cercano, y observadores a menos de <b>1 km</b> del piloto. Visibilidad de más de <b>5 km</b>.</p></details>
         <details><summary><span>M1</span>SORA y PDRA</summary><p><b>SORA:</b> metodología para evaluar el riesgo de una operación. <b>PDRA:</b> evaluación de riesgos predefinida.</p></details>
         <details><summary><span>M1</span>Zonas P, R y D</summary><p><b>P</b> prohibida · <b>R</b> restringida · <b>D</b> peligrosa (danger).</p></details>
         <details><summary><span>M1</span>AIP, AIC y NOTAM</summary><p><b>AIP:</b> publicación de información aeronáutica. <b>AIC:</b> circular de información. <b>NOTAM:</b> aviso de cambios temporales; se revisa antes de cada vuelo.</p></details>
@@ -181,6 +183,11 @@
         <li><b>10-15°</b>Sectores del barrido visual</li>
         <li><b>5.500 m</b>La presión se reduce a la mitad</li>
         <li><b>3 partes</b>Zona de vuelo + contingencia + margen de riesgo en tierra</li>
+        <li><b>120 m (+30)</b>Altura máxima; el volumen puede pasarla 30 m</li>
+        <li><b>&lt; 5 m/s</b>Velocidad en STS-01 sin anclaje</li>
+        <li><b>≥ 10 m</b>Zona de contingencia más allá de la zona de vuelo</li>
+        <li><b>1 km / 2 km</b>STS-02 sin observadores / con observadores</li>
+        <li><b>10·15·20·25 m</b>Margen en tierra STS-01, hasta 10 kg, a 30·60·90·120 m</li>
       </ul>
     </div>
   </section>
@@ -215,6 +222,16 @@ const BANCO = [
  ['Reglamentación','¿Qué es el AIP?',['La publicación oficial de información aeronáutica','Un aviso temporal a los pilotos','Un parte de pronóstico','Una zona prohibida'],'AIP significa Aeronautical Information Publication: la publicación de información aeronáutica.'],
  ['Reglamentación','¿Qué es un NOTAM?',['Un aviso de cambios temporales en el espacio aéreo o las instalaciones','Un informe meteorológico','Un mapa permanente de zonas','Un certificado de piloto'],'NOTAM es un aviso a los aviadores sobre cambios temporales. Se revisan siempre antes de volar.'],
  ['Reglamentación','En el espacio aéreo, ¿qué significa una zona marcada con la letra D?',['Zona peligrosa','Zona prohibida','Zona restringida','Zona de despegue'],'P es prohibida, R es restringida y D (danger) es peligrosa.'],
+ ['Reglamentación','En el STS-02 sin observadores, ¿a qué distancia máxima puede estar el dron del piloto?',['1 km','2 km','500 m','5 km'],'Sin observadores: 1 km como máximo, y con trayectoria programada cuando esté fuera de la vista.'],
+ ['Reglamentación','En el STS-02 con observadores, ¿a qué distancia máxima puede estar el dron del piloto?',['2 km','1 km','5 km','10 km'],'Con observadores: hasta 2 km del piloto, a menos de 1 km del observador más cercano, y ningún observador a más de 1 km del piloto.'],
+ ['Reglamentación','¿Cuál es la altura máxima de vuelo en STS-01 y STS-02?',['120 m sobre el punto más cercano de la superficie','150 m','100 m','50 m'],'120 m. El volumen de operación puede superarla en 30 m como máximo.'],
+ ['Reglamentación','En el STS-01, sin anclaje, ¿qué velocidad respecto al suelo se debe respetar?',['Menos de 5 m/s','Menos de 19 m/s','Menos de 50 m/s','No hay límite'],'En el STS-01, la velocidad respecto al suelo de un dron sin anclaje debe ser menor de 5 m/s.'],
+ ['Reglamentación','¿Hasta dónde debe llegar, como mínimo, la zona de contingencia?',['10 m más allá de la zona geográfica de vuelo','1 m','100 m','No hay mínimo'],'En los dos escenarios, el límite exterior de la zona de contingencia está al menos 10 m más allá de la zona geográfica de vuelo.'],
+ ['Reglamentación','STS-01, dron de hasta 10 kg volando a 120 m: ¿margen de riesgo en tierra mínimo?',['25 m','10 m','60 m','120 m'],'Hasta 10 kg: 10 m (30 m de altura), 15 m (60 m), 20 m (90 m) y 25 m (120 m). Más de 10 kg: 20, 30, 45 y 60 m.'],
+ ['Reglamentación','Si el dron va anclado con un cable, ¿cómo es el margen de riesgo en tierra en STS-01?',['La longitud del cable más 5 m','El doble del cable','10 m fijos','No hace falta'],'Con anclaje, el margen es un círculo de radio igual al cable más 5 m, centrado en el punto de anclaje.'],
+ ['Reglamentación','¿Quién puede estar dentro de la zona terrestre controlada?',['Solo personas que participan, informadas de los riesgos y que han aceptado participar','Cualquier persona','Nadie, ni el piloto','Solo la policía'],'Las personas dentro de la zona deben estar informadas, instruidas y haber aceptado participar.'],
+ ['Procedimientos','En un escenario estándar, ¿se puede pilotar desde un vehículo en movimiento?',['No','Sí, siempre','Sí, en STS-02','Sí, a menos de 30 km/h'],'El piloto no puede operar desde un vehículo en movimiento, ni pasar el control durante el vuelo, y solo vuela un dron a la vez.'],
+ ['Procedimientos','Si el dron puede salir del volumen de operación, ¿qué hace el piloto?',['Activa la terminación de vuelo','Sube a 150 m','Espera a que vuelva solo','Apaga la identificación remota'],'El reglamento obliga a activar la terminación de vuelo si el dron puede salir del volumen de operación.'],
  ['Factor humano','¿Qué técnica se recomienda para buscar otro tráfico en el cielo?',['Barrido visual por sectores de 10-15°','Mirar fijamente al dron','Giros rápidos de 360°','Sectores de 90°'],'Se barre el cielo por sectores de 10-15° en cada sentido, porque el otro tráfico es difícil de detectar.'],
  ['Factor humano','¿Por qué hay que tener en cuenta el ritmo circadiano?',['Porque influye en la fatiga del piloto','Porque cambia la presión atmosférica','Porque afecta al GPS','Porque marca la hora UTC'],'El ritmo circadiano afecta a la fatiga, igual que el estrés y la presión comercial.'],
  ['Factor humano','¿Qué puede provocar el frío extremo en el piloto?',['Pérdida de destreza en los dedos y menos conciencia situacional','Más atención','Mejor visión','Nada, solo afecta al dron'],'El frío puede causar hipotermia, deterioro de la motricidad fina y menos conciencia situacional.'],
