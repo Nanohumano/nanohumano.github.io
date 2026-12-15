@@ -1,5 +1,5 @@
 /* App STS fácil · funciona sin internet. Si cambias algo, sube VERSION. */
-const VERSION = 'sts-app-v1';
+const VERSION = 'sts-app-v2';
 const ARCHIVOS = ['./', './index.html', './lecciones.js', './banco.js', './videos.js', './manifest.webmanifest',
   './icono-192.png', './icono-512.png', './Manual_STS_facil.pdf'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())));
