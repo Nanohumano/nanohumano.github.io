@@ -5,7 +5,7 @@
    - Si no hay conexión, enseña la última versión guardada.
    - Si cambias este archivo, sube el número de VERSION.
    ============================================================ */
-const VERSION = 'nh-v3';
+const VERSION = 'nh-v4';
 const BASICOS = [
   '/',
   '/index.html',
@@ -22,7 +22,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(claves => Promise.all(claves.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(claves => Promise.all(claves.filter(k => k.startsWith('nh-') && k !== VERSION).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

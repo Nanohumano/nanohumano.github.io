@@ -1,0 +1,20 @@
+{
+  "id": "/app-sts/",
+  "name": "STS fácil · NANOHUMANO LABS",
+  "short_name": "STS fácil",
+  "description": "Prepara el examen STS de piloto de drones: lecciones, vídeos, manual y examen de prueba.",
+  "lang": "es",
+  "start_url": "/app-sts/",
+  "scope": "/app-sts/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B0F14",
+  "theme_color": "#0B0F14",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
