@@ -147,7 +147,7 @@
         <details><summary><span>M4</span>Tipos de mitigación</summary><p><b>Técnicas</b> y <b>operacionales</b>. <b>Estratégicas</b> (antes del vuelo) y <b>tácticas</b> (durante el vuelo).</p></details>
         <details><summary><span>M4</span>Riesgo en el aire en STS-01</summary><p>Sobre todo <b>VLOS: «ver y evitar»</b>, con ayuda opcional de un observador. Técnica: <b>FTS</b>.</p></details>
         <details><summary><span>M4</span>Riesgo en el aire en STS-02</summary><p><b>Observadores</b> del espacio aéreo o <b>trayectoria preprogramada</b>, visibilidad de <b>5 km o más</b>, <b>geocaging</b> y posición del dron.</p></details>
-        <details><summary><span>M5</span>Clase C5</summary><p>No puede ser de ala fija (salvo anclado). Modo lento de <b>5 m/s</b> como máximo. Da la altura al piloto. FTS independiente de la controladora + sistema que reduce el impacto (paracaídas).</p></details>
+        <details><summary><span>M5</span>Clase C5</summary><p>No puede ser de ala fija (salvo anclado). Modo lento de <b>5 m/s</b> como máximo. Da la altura al piloto. FTS independiente de la controladora + algo que reduce el impacto (por ejemplo, un paracaídas). Geoconsciencia y límite de 120 m no son obligatorios.</p></details>
         <details><summary><span>M5</span>Clase C6</summary><p><b>50 m/s</b> como máximo en vuelo nivelado. Da altura, velocidad y posición. <b>Geocaging</b>. FTS independiente de la controladora y del geocaging. El manual indica la distancia probable tras activar el FTS.</p></details>
         <details><summary><span>M5</span>C5 y C6: enlace de mando</summary><p>Informan de la calidad del enlace <b>C2</b>, con alerta si se va a degradar o perder, y si se pierde.</p></details>
         <details><summary><span>M5</span>Baterías y sensores</summary><p><b>Serie</b> = más voltaje. <b>Paralelo</b> = más capacidad (Ah). <b>IMU</b>: unidad de medición inercial. Diferencia entre velocidad indicada y verdadera.</p></details>
@@ -172,10 +172,10 @@
     <div class="wrap">
       <h2>Cifras que no puedes olvidar</h2>
       <ul class="cifras">
-        <li><b>≤ 3 meses</b>Antes de caducar puedes pedir la revalidación</li>
+        <li><b>4 meses</b>Antes de caducar ya puedes pedir la revalidación (hasta 72 h antes)</li>
         <li><b>75 %</b>De aciertos para aprobar</li>
         <li><b>+5 años</b>De validez si apruebas</li>
-        <li><b>30 días hábiles</b>Para hacer el examen tras la matrícula</li>
+        <li><b>30 días hábiles</b>Para hacer el examen desde el aviso de matrícula</li>
         <li><b>STS-01 · C5</b>VLOS sobre zona terrestre controlada</li>
         <li><b>STS-02 · C6</b>BVLOS en zona escasamente poblada</li>
         <li><b>5 m/s</b>Modo de baja velocidad del C5</li>
@@ -210,7 +210,7 @@
 <script>
 /* Banco de preguntas. La primera opción es la correcta; se barajan al mostrarlas. */
 const BANCO = [
- ['Trámite','¿Cuándo se puede pedir la revalidación del certificado STS?',['Cuando le quedan 3 meses o menos para caducar','En cualquier momento de los 5 años','Solo después de que caduque','Un año antes de caducar'],'La revalidación se pide con el certificado en vigor, dentro de los 3 meses anteriores a su caducidad. Si ya ha caducado, el trámite es una renovación.'],
+ ['Trámite','¿Cuándo se puede pedir la revalidación del certificado STS?',['En los 4 meses anteriores a la caducidad, hasta 72 horas antes','En cualquier momento de los 5 años','Solo después de que caduque','Un año antes de caducar'],'La revalidación se pide con el certificado en vigor, en los 4 meses anteriores a su caducidad y hasta 72 horas antes. Si ya ha caducado, el trámite es una renovación.'],
  ['Trámite','¿Qué porcentaje de aciertos hace falta para aprobar el examen de revalidación?',['75 %','50 %','60 %','90 %'],'AESA exige al menos un 75 % de respuestas correctas.'],
  ['Trámite','Si apruebas la revalidación antes de la caducidad, ¿cuánto se amplía tu certificado STS?',['5 años','1 año','2 años','10 años'],'El nuevo certificado amplía en 5 años la fecha de caducidad.'],
  ['Reglamentación','¿Qué escenario estándar se vuela siempre con el dron a la vista (VLOS)?',['STS-01','STS-02','Los dos son BVLOS','Ninguno de los dos'],'El STS-01 es VLOS sobre una zona terrestre controlada, que puede estar en un entorno poblado.'],
@@ -246,7 +246,7 @@ const BANCO = [
  ['Reglamentación','En STS-02, ¿quién se asegura de la colocación y el número de observadores a lo largo de la ruta?',['El operador de UAS','El piloto a distancia','Los propios observadores','AESA'],'Es una responsabilidad del operador antes de empezar la operación.'],
  ['Conocimientos del UAS','En un cuadricóptero, ¿cómo giran los rotores?',['Dos en un sentido y dos en el contrario, cambiando la velocidad para maniobrar','Todos en el mismo sentido','Todos a la misma velocidad siempre','Cada uno en un sentido distinto'],'Los pares opuestos giran en sentidos contrarios para anular el giro; variando su velocidad, el dron se mueve.'],
  ['Conocimientos del UAS','¿En qué bandas suelen trabajar las emisoras de los drones?',['2,4 GHz y 5,8 GHz','2,4 MHz y 5,8 MHz','433 kHz','27 MHz'],'Las bandas habituales son 2,4 GHz y 5,8 GHz.'],
- ['Conocimientos del UAS','¿Qué MTOM máxima tienen los drones C5 y C6?',['Menos de 25 kg','Menos de 4 kg','Menos de 900 g','150 kg'],'Los dos: MTOM menor de 25 kg y dimensión máxima de 3 m.'],
+ ['Conocimientos del UAS','¿Qué MTOM máxima tienen los drones C5 y C6?',['Menos de 25 kg','Menos de 4 kg','Menos de 900 g','150 kg'],'Los dos: MTOM menor de 25 kg y dimensión máxima menor de 3 m.'],
  ['Conocimientos del UAS','¿Qué datos emite la identificación remota directa?',['Registro del operador, número de serie, posición, altura, velocidad, trayectoria, posición del piloto y estado de emergencia','Solo el nombre del piloto','Solo la batería','Nada, solo enciende una luz'],'La identificación remota directa transmite en tiempo real esos datos, como una matrícula electrónica.'],
  ['Reglamentación','Un dron de 8 kg sin etiqueta de clase quiere hacer fotos en una zona muy poblada. ¿Cómo puede volar?',['Solo con una autorización operacional en la categoría específica','En categoría abierta A2','Con una declaración STS-01','No hace falta nada'],'Sin marca C5 no puede usar el STS-01: necesita una autorización operacional.'],
  ['Reglamentación','¿Qué PDRA reproduce el STS-02 para drones sin marca de clase?',['PDRA-S02','PDRA-S01','PDRA-G01','PDRA-G03'],'Las PDRA «S» derivan de los STS: S01 del STS-01 y S02 del STS-02. Las «G» son genéricas (G01, G02, G03).'],
