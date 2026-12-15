@@ -33,6 +33,9 @@
   .marca img{width:34px;height:34px;border-radius:50%}
   .marca b{color:var(--cian)}
   .volver{margin-left:auto;font:inherit;font-size:15px;font-weight:700;background:none;border:1px solid var(--linea);color:var(--texto);border-radius:10px;padding:6px 12px;cursor:pointer}
+  .instalar{margin-left:auto;font:inherit;font-size:14.5px;font-weight:800;background:var(--cian);color:var(--negro);border:0;border-radius:10px;padding:7px 12px;cursor:pointer;box-shadow:0 0 14px rgba(0,229,255,.45)}
+  .instalar + .volver{margin-left:8px}
+  .aviso-ios{position:fixed;left:12px;right:12px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:20;background:var(--placa);border:1px solid var(--cian2);border-radius:16px;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
   main{padding:18px 0 30px}
   .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(14,19,26,.97);border-top:1px solid var(--linea);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
   .tabbar a{flex:1;max-width:120px;text-align:center;text-decoration:none;color:var(--gris);font-size:12px;font-weight:600;padding:4px 2px;border-radius:10px}
@@ -99,6 +102,7 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="marca" href="#inicio"><img src="icono-192.png" alt="">STS <b>FÁCIL</b></a>
+  <button class="instalar oculto" id="instalar" type="button">⤓ Instalar</button>
   <button class="volver oculto" id="volver" type="button">‹ Volver</button>
 </div></header>
 
@@ -174,6 +178,7 @@ V.inicio = () => {
     <div class="grid" style="margin-top:16px">
       <a class="btn lleno ancho" href="#lecciones">${hechas ? 'Seguir estudiando' : 'Empezar la primera lección'}</a>
       <a class="btn ancho" href="#examen">Hacer un examen de prueba</a>
+      ${instalada() ? '' : '<button class="btn ancho" type="button" data-instalar>⤓ Instalar la app en este dispositivo</button>'}
     </div>
   </section>
   <h2>Las cifras que no puedes olvidar</h2>
@@ -320,7 +325,7 @@ V.manual = () => {
   <div class="grid" style="margin-top:16px"><a class="btn lleno ancho" href="Manual_STS_facil.pdf" target="_blank" rel="noopener">Abrir el manual</a><a class="btn ancho" href="Manual_STS_facil.pdf" download>Descargar</a></div>
   <p class="gris" style="margin-top:10px">Se guarda dentro de la app: lo puedes abrir sin internet.</p></div>
   <h2>Instalar la app</h2>
-  <div class="card contenido"><p><b>Android (Chrome):</b> menú ⋮ › «Instalar aplicación» o «Añadir a pantalla de inicio».</p><p><b>iPhone o iPad (Safari):</b> botón Compartir › «Añadir a pantalla de inicio».</p><p><b>Ordenador (Chrome):</b> el icono de instalar en la barra de direcciones.</p></div>`;
+  <div class="card contenido">${instalada() ? '<p><b style="color:var(--verde)">✓ Ya la tienes instalada.</b></p>' : '<button class="btn lleno ancho" type="button" data-instalar>⤓ Instalar ahora</button>'}<p><b>Android (Chrome):</b> menú ⋮ › «Instalar aplicación» o «Añadir a pantalla de inicio».</p><p><b>iPhone o iPad (Safari):</b> botón Compartir › «Añadir a pantalla de inicio».</p><p><b>Ordenador (Chrome):</b> el icono de instalar en la barra de direcciones.</p></div>`;
 };
 
 /* ---------- Navegación ---------- */
@@ -337,6 +342,27 @@ function render() {
 document.getElementById('volver').onclick = () => go('lecciones');
 window.addEventListener('hashchange', render);
 render();
+
+/* ---------- Instalar la app ---------- */
+let aviso = null;
+function instalada() { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
+const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+window.instalada = instalada;
+function pintarBoton() { document.getElementById('instalar').classList.toggle('oculto', instalada() || !(aviso || esIOS)); }
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); aviso = e; pintarBoton(); });
+window.addEventListener('appinstalled', () => { aviso = null; pintarBoton(); render(); });
+async function instalar() {
+  if (aviso) { aviso.prompt(); try { await aviso.userChoice; } catch (e) {} aviso = null; pintarBoton(); return; }
+  const v = document.createElement('div'); v.className = 'aviso-ios'; v.setAttribute('role', 'dialog');
+  v.innerHTML = esIOS
+    ? '<b style="color:var(--blanco)">Instalar en iPhone o iPad</b><p style="margin-top:6px">1. Abre esta página en <b>Safari</b>.<br>2. Pulsa el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).<br>3. Elige <b>«Añadir a pantalla de inicio»</b>.</p><button class="btn ancho" type="button" style="margin-top:12px">Entendido</button>'
+    : '<b style="color:var(--blanco)">Instalar la app</b><p style="margin-top:6px">En <b>Chrome</b>: menú <b>⋮</b> › <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.<br>En el ordenador: el icono de instalar en la barra de direcciones.</p><button class="btn ancho" type="button" style="margin-top:12px">Entendido</button>';
+  v.querySelector('button').onclick = () => v.remove();
+  document.body.appendChild(v);
+}
+document.getElementById('instalar').onclick = instalar;
+document.addEventListener('click', e => { if (e.target.closest('[data-instalar]')) instalar(); });
+pintarBoton();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
