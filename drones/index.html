@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drones · Certificado STS, test gratis y equipo · NANOHUMANO LABS</title>
+<meta name="description" content="Todo para pilotos de drones: test gratis del examen STS de AESA, manual fácil en PDF, cómo revalidar el certificado y el equipo que uso.">
+<meta name="theme-color" content="#0B0F14">
+<link rel="icon" href="/logo.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+<meta property="og:title" content="Drones · NANOHUMANO LABS">
+<meta property="og:description" content="Test STS gratis, manual en PDF, revalidación paso a paso y equipo para pilotos de drones.">
+<meta property="og:image" content="https://nanohumano.github.io/drones/portada.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --negro:#0B0F14; --placa:#1C2530; --placa-2:#141B23; --linea:#2A3644;
+    --cian:#00E5FF; --cian-osc:#00A9BD; --naranja:#FF7A00; --amarillo:#FFD233;
+    --blanco:#FFFFFF; --texto:#C9D3DD; --gris:#8A97A6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--negro);color:var(--texto);font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--cian);outline-offset:2px;border-radius:4px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.marca{font-family:'Orbitron',sans-serif;line-height:1.15;color:var(--blanco)}
+  h1,h2{text-transform:uppercase;letter-spacing:.02em}
+  .top{background:rgba(11,15,20,.92);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .marca{font-size:18px;font-weight:800;letter-spacing:.06em;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .marca img{height:44px;width:44px;border-radius:50%;object-fit:cover}
+  .marca b{color:var(--cian);font-weight:800}
+  .top nav{display:flex;gap:22px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--texto);white-space:nowrap}
+  .top nav a:hover,.top nav a[aria-current]{color:var(--cian)}
+  .cabeza{background:radial-gradient(ellipse at 80% 30%,rgba(0,229,255,.14),transparent 60%),var(--negro);border-bottom:1px solid var(--linea);padding:64px 0 48px}
+  .etiqueta{display:inline-block;font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--cian);margin-bottom:12px}
+  h1{font-size:clamp(34px,6vw,60px);font-weight:900}
+  h1 em{font-style:normal;color:var(--cian);text-shadow:0 0 18px rgba(0,229,255,.6)}
+  .cabeza p{font-size:19px;max-width:38em;margin-top:16px}
+  section{padding:56px 0;scroll-margin-top:70px}
+  h2{font-size:clamp(24px,4vw,34px);font-weight:800}
+  h2::after{content:"";display:block;width:64px;height:3px;background:var(--cian);margin-top:12px;box-shadow:0 0 10px var(--cian)}
+  .intro{color:var(--gris);max-width:40em;margin:14px 0 24px}
+  .tarjetas{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .tarjeta{background:var(--placa);border:1px solid var(--linea);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+  .tarjeta:hover{border-color:var(--cian-osc);box-shadow:0 0 26px rgba(0,229,255,.14)}
+  .tarjeta .ico{font-size:30px}
+  .tarjeta h3{font-size:18px}
+  .tarjeta p{font-size:15.5px;color:var(--gris)}
+  .tarjeta .ir{margin-top:auto;font-weight:700;color:var(--cian)}
+  .tarjeta.destacada{border-color:var(--amarillo);box-shadow:0 0 24px rgba(255,210,51,.15)}
+  .tarjeta.destacada .ir{color:var(--amarillo)}
+  .pasos{list-style:none;counter-reset:p;display:grid;gap:12px;max-width:760px}
+  .pasos li{counter-increment:p;background:var(--placa);border:1px solid var(--linea);border-radius:12px;padding:14px 16px 14px 62px;position:relative}
+  .pasos li::before{content:counter(p);position:absolute;left:16px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--cian);color:var(--negro);font-weight:800;display:grid;place-items:center;font-family:'Orbitron',sans-serif}
+  .pasos b{color:var(--blanco)}
+  .equipo{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .prod{background:var(--placa);border:1px solid var(--linea);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+  .prod .cat{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cian)}
+  .prod h3{font-family:'Inter',sans-serif;font-size:17px;font-weight:700;text-transform:none}
+  .prod p{font-size:15px;color:var(--gris)}
+  .comprar{margin-top:auto;display:flex;justify-content:center;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;border:2px solid var(--naranja);color:var(--naranja)}
+  .comprar:hover{box-shadow:0 0 16px rgba(255,122,0,.4)}
+  footer{padding:44px 0 52px;font-size:15px;color:var(--gris);border-top:1px solid var(--linea)}
+  footer .afiliados{max-width:46em;margin-bottom:22px}
+  footer .afiliados strong{color:var(--blanco)}
+  footer .fila{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  footer .fila a{margin-right:18px;color:var(--blanco);font-weight:600;text-decoration:none}
+  @media (max-width:720px){.top nav .opc{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="/"><img src="/logo.png" alt="" onerror="this.remove()">NANOHUMANO <b>LABS</b></a>
+    <nav aria-label="Principal">
+      <a href="/">Inicio</a>
+      <a href="/impresiones/" class="opc">Impresiones 3D</a>
+      <a href="/drones/" aria-current="page">Drones</a>
+      <a href="https://www.youtube.com/@Nanohumano" class="opc">YouTube</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="cabeza">
+    <div class="wrap">
+      <span class="etiqueta">// PILOTOS DE DRONES</span>
+      <h1>Zona <em>drones</em></h1>
+      <p>Todo lo que voy preparando para mi propio examen de revalidación del certificado STS de AESA: test gratis, un manual fácil en PDF, los vídeos de la serie y el equipo que uso para volar.</p>
+    </div>
+  </div>
+
+  <section id="estudiar">
+    <div class="wrap">
+      <h2>Para aprobar el STS</h2>
+      <p class="intro">Material de estudio hecho por un piloto que también se está preparando. No es oficial de AESA: consulta siempre la normativa vigente.</p>
+      <ul class="tarjetas">
+        <li><a class="tarjeta destacada" href="/test-sts/"><span class="ico">📝</span><h3>Test STS gratis</h3><p>85 preguntas de todas las materias, con explicación. Modo «Examen con A2» de 30 preguntas, como el real.</p><span class="ir">Hacer el test →</span></a></li>
+        <li><a class="tarjeta" href="/drones/Manual_STS_facil.pdf" download><span class="ico">📘</span><h3>Manual STS fácil (PDF)</h3><p>29 páginas para la tablet: chuleta de cifras, las materias explicadas con ejemplos y lo más importante marcado.</p><span class="ir">Descargar gratis →</span></a></li>
+        <li><a class="tarjeta" href="https://www.youtube.com/@Nanohumano" target="_blank" rel="noopener"><span class="ico">🎬</span><h3>Serie de vídeos STS</h3><p>Una materia por vídeo, explicada fácil, con preguntas tipo examen al final.</p><span class="ir">Ver en YouTube →</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="revalidar">
+    <div class="wrap">
+      <h2>Revalidar el STS paso a paso</h2>
+      <p class="intro">El certificado teórico STS caduca a los 5 años. Así se revalida en la sede electrónica de AESA.</p>
+      <ol class="pasos">
+        <li><b>Cuándo:</b> cuando a tu certificado le quedan 3 meses o menos para caducar. Tiene que estar en vigor y obtenido en España.</li>
+        <li><b>Dónde:</b> sede electrónica de AESA, procedimiento «Revalidación de los certificados teóricos de piloto a distancia en los STS». Entra con Cl@ve o certificado digital.</li>
+        <li><b>El formulario:</b> datos del solicitante, documentación (normalmente nada), cláusula de protección de datos y firma electrónica. Es gratis.</li>
+        <li><b>El examen:</b> online y vigilado (webcam, micrófono, pantalla y reconocimiento facial). Con A2: 30 preguntas de 5 materias. Aprobado con el 75 %.</li>
+        <li><b>Plazo:</b> 30 días hábiles desde la matrícula, y siempre antes de que caduque el certificado. Si apruebas, se amplía 5 años.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="equipo">
+    <div class="wrap">
+      <h2>Mi equipo para volar</h2>
+      <p class="intro">Los drones y accesorios que uso o recomiendo. Los enlaces llevan a la búsqueda en Amazon.</p>
+      <ul class="equipo" id="lista-equipo"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="afiliados"><strong>Enlaces de afiliado.</strong> Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. El precio para ti es el mismo. La compra, el pago y el envío los gestiona directamente Amazon.</p>
+    <div class="fila">
+      <span>© 2026 NANOHUMANO LABS</span>
+      <span>
+        <a href="/">Inicio</a>
+        <a href="/test-sts/">Test STS</a>
+        <a href="https://www.youtube.com/@Nanohumano">YouTube</a>
+        <a href="https://www.instagram.com/nanohumano/">Instagram</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const TAG = 'nanohumanolab-21';
+const EQUIPO = [
+  ['Dron', 'DJI Mini 4K', 'El que uso yo. Menos de 250 g, clase C0: ideal para empezar y para fotos rápidas.', 'DJI Mini 4K'],
+  ['Dron', 'DJI Mini 4 Pro', 'Un paso más: detección de obstáculos y mejor cámara, también por debajo de 250 g.', 'DJI Mini 4 Pro'],
+  ['Baterías', 'Baterías extra para DJI Mini', 'Con una sola batería se vuela poco. Con tres, una mañana de trabajo.', 'batería DJI Mini 4K'],
+  ['Accesorio', 'Plataforma de aterrizaje plegable', 'Despegar sin levantar polvo ni arena, y con un punto de referencia claro.', 'plataforma aterrizaje dron plegable'],
+  ['Accesorio', 'Filtros ND para DJI Mini', 'Para vídeo con movimiento natural en días de mucho sol.', 'filtros ND DJI Mini'],
+  ['Transporte', 'Maleta o funda rígida', 'Protege el dron, el mando y las baterías en la mochila o el coche.', 'funda rigida DJI Mini'],
+  ['Seguridad', 'Anemómetro de bolsillo', 'Comprobar el viento antes de despegar: parte del «MEUH» de antes de cada vuelo.', 'anemometro digital bolsillo'],
+  ['Seguridad', 'Chaleco reflectante de piloto', 'Que se vea quién está operando, sobre todo con gente alrededor.', 'chaleco reflectante piloto dron'],
+  ['Almacenamiento', 'Tarjeta microSD rápida', 'Una V30 o superior para grabar en 4K sin cortes.', 'tarjeta microSD V30 128GB'],
+  ['Pilotaje', 'Tablet para pilotar y estudiar', 'Pantalla grande para el vuelo, y para llevar el manual STS en PDF.', 'tablet 10 pulgadas'],
+];
+const ul = document.getElementById('lista-equipo');
+ul.innerHTML = EQUIPO.map(([cat, nombre, txt, q]) =>
+  '<li class="prod"><span class="cat">' + cat + '</span><h3>' + nombre + '</h3><p>' + txt + '</p>' +
+  '<a class="comprar" href="https://www.amazon.es/s?k=' + encodeURIComponent(q) + '&tag=' + TAG + '" target="_blank" rel="noopener sponsored">Ver en Amazon</a></li>'
+).join('');
+</script>
+</body>
+</html>
