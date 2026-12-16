@@ -314,7 +314,7 @@ function empezar(modo) {
 }
 
 V.videos = () => {
-  $app.innerHTML = `<h1>Vídeos</h1><p class="gris" style="margin:8px 0 16px">El vídeo completo y la serie por materias, con mi voz.</p>
+  $app.innerHTML = `<h1>Vídeos</h1><p class="gris" style="margin:8px 0 16px">El vídeo completo y la serie por materias, con mi voz. <a href="https://youtube.com/shorts/qFo3dM8DhFI" target="_blank" rel="noopener">Ver también el Short</a>.</p>
   <div class="grid">${window.VIDEOS.map((v, i) => `<div class="card video"><span class="play">▶</span><div style="flex:1"><b style="color:var(--blanco)">${esc(v.t)}</b><p class="gris" style="font-size:14.5px">${esc(v.d)}</p>${v.url ? `<a class="btn lleno" style="margin-top:8px;padding:8px 14px" href="${esc(v.url)}" target="_blank" rel="noopener">Ver en YouTube</a>` : `<p class="chip no" style="margin-top:8px">Se publica pronto</p>`}</div></div>`).join('')}</div>`;
 };
 
