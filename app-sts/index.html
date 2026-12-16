@@ -123,6 +123,7 @@
 (() => {
 'use strict';
 const $app = document.getElementById('app');
+const VID = {1:'sUsewSG9tuk',2:'sUsewSG9tuk',3:'sUsewSG9tuk',4:'sUsewSG9tuk',5:'sUsewSG9tuk',6:'sUsewSG9tuk',7:'qpEFnkrSZR0',8:'b0jyrzGEBSk',9:'00-Kh_s5Ohg',10:'KHkCi3HLkxc',11:'KHkCi3HLkxc',12:'55Yr87cjCBY?t=437',13:'55Yr87cjCBY?t=502',14:'55Yr87cjCBY?t=524',15:'55Yr87cjCBY?t=36'};
 const A2 = ['Reglamentación', 'Factor humano', 'Procedimientos', 'Riesgo en el aire', 'Conocimientos del UAS'];
 
 /* ---------- Progreso guardado en este dispositivo ---------- */
@@ -181,6 +182,7 @@ V.inicio = () => {
       ${instalada() ? '' : '<button class="btn ancho" type="button" data-instalar>⤓ Instalar la app en este dispositivo</button>'}
     </div>
   </section>
+  <a class="card video" style="margin-top:16px;text-decoration:none" href="https://youtu.be/55Yr87cjCBY" target="_blank" rel="noopener"><span class="play">▶</span><div style="flex:1"><b style="color:var(--blanco)">Vídeo completo en YouTube</b><p class="gris" style="font-size:14.5px">Todo el examen en 12 minutos. La serie por materias está en «Vídeos».</p></div></a>
   <h2>Las cifras que no puedes olvidar</h2>
   <div class="cifras">
     <div><b>120 m</b><span>Altura máxima (+30 m de volumen)</span></div>
@@ -229,6 +231,7 @@ V.leccion = id => {
   <p><span class="chip">${esc(l.materia)}</span> <span class="chip ${l.a2 ? 'a2' : 'no'}">${l.a2 ? 'Entra con A2' : 'Con A2 no entra'}</span></p>
   <h1 style="margin-top:12px;font-size:clamp(24px,5.5vw,34px)">${l.id}. ${esc(l.titulo)}</h1>
   <p style="margin-top:10px">${esc(l.intro)}</p>
+  ${VID[l.id] ? `<a class="btn" style="margin-top:12px" href="https://youtu.be/${VID[l.id]}" target="_blank" rel="noopener">▶ Ver el vídeo de esta lección en YouTube</a>` : ''}
   <div class="contenido">${l.secciones.map(s => `<h2>${esc(s[0])}</h2>${s[1]}`).join('')}</div>
   <div class="clave"><h3>Para el examen</h3><ul>${l.clave.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
   <h2>Test de la lección</h2>
