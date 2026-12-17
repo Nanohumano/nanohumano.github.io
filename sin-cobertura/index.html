@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SIN COBERTURA · Tu mochila de emergencia de 72 horas</title>
-<meta name="description" content="La mochila de emergencia según las guías oficiales de 10 gobiernos: qué recomienda cada país y qué cosas repiten todos.">
+<meta name="description" content="La mochila de emergencia según las guías oficiales de 11 gobiernos: qué recomienda cada país y qué cosas repiten todos.">
 <meta property="og:title" content="SIN COBERTURA · Mochila de emergencia 72 h">
 <meta property="og:description" content="¿Aguantarías 72 horas sin luz ni internet? Lo que recomiendan los gobiernos, artículo a artículo.">
 <meta name="theme-color" content="#e7ddbd">
@@ -350,8 +350,8 @@ body>footer{background:#e6ddc2;border-top:1px solid #827653}
           <span class="fuente">Apagón ibérico · 2025</span>
         </div>
         <div class="dato">
-          <div class="grande">10</div>
-          <p>Gobiernos y organismos que hemos consultado. Hay tres cosas que repiten <b>los diez</b>: agua, comida y una radio de pilas o de manivela.</p>
+          <div class="grande">11</div>
+          <p>Gobiernos y organismos que hemos consultado. Hay tres cosas que repiten <b>los once</b>: agua, comida y una radio de pilas o de manivela.</p>
           <span class="fuente">Ver la tabla más abajo</span>
         </div>
       </div>
@@ -361,7 +361,7 @@ body>footer{background:#e6ddc2;border-top:1px solid #827653}
   <section id="paises">
     <div class="wrap">
       <div class="etiqueta">// QUÉ DICE CADA PAÍS</div>
-      <h2>10 guías oficiales,<br>una misma idea</h2>
+      <h2>11 guías oficiales,<br>una misma idea</h2>
       <p class="intro">Cada país adapta el kit a sus riesgos: tormentas, inviernos duros, terremotos o apagones. Pulsa en la fuente para leer la guía original.</p>
       <div class="paises" id="lista-paises"></div>
 
@@ -424,11 +424,25 @@ body>footer{background:#e6ddc2;border-top:1px solid #827653}
           <a href="https://conred.gob.gt/preparacion-ante-emergencias-es-una-recomendacion-continua-de-la-se-conred/">Leer el original de SE-CONRED</a>
         </article>
         <article class="comunicado">
+          <p class="comunicado-meta"><time datetime="2026-11-02">2 nov 2026</time> <span>Japón</span></p>
+          <h3>Nueva Agencia Nacional de Gestión de Desastres</h3>
+          <p class="comunicado-organismo">Gobierno de Japón</p>
+          <p>El día que empieza a funcionar, el ministro responsable pide a la población guardar agua y comida para al menos tres días, mejor una semana, asegurar los muebles y comprobar su punto y ruta de evacuación.</p>
+          <a href="https://www.nippon.com/en/news/yjj2026092500414/">Leer la noticia (Jiji Press)</a>
+        </article>
+        <article class="comunicado">
           <p class="comunicado-meta"><time datetime="2026-10-30">30 oct 2026</time> <span>Unión Europea</span></p>
           <h3>Orientaciones para preparar a la población</h3>
           <p class="comunicado-organismo">Comisión Europea</p>
           <p>La Comisión publica directrices no vinculantes para los Estados, incluida la preparación de los hogares para cubrir sus necesidades básicas durante al menos 72 horas.</p>
           <a href="https://civil-protection-humanitarian-aid.ec.europa.eu/document/download/2782dadb-cb62-40d9-9999-4b891c35e5e6_en?filename=guidelines_population_preparedness_en.pdf">Leer el original de Comisión Europea</a>
+        </article>
+        <article class="comunicado">
+          <p class="comunicado-meta"><time datetime="2026-10-22">22 oct 2026</time> <span>Reino Unido</span></p>
+          <h3>Campaña «Be Ready»: estar listos para 3 días</h3>
+          <p class="comunicado-organismo">Gobierno del Reino Unido · Cabinet Office</p>
+          <p>Primera fase de una campaña de tres años. Pide a cada hogar poder apañarse solo tres días si fallan la luz, el agua, el teléfono o internet, e ir montando el kit poco a poco.</p>
+          <a href="https://beready.campaign.gov.uk/be-ready-for-emergencies/">Leer el original de GOV.UK</a>
         </article>
         <article class="comunicado">
           <p class="comunicado-meta"><time datetime="2026-09-17">17 sep 2026</time> <span>España · Comunidad de Madrid</span></p>
@@ -505,6 +519,9 @@ const PAISES = [
   {c:'FI', bandera:'🇫🇮', nombre:'Finlandia', org:'SPEK · campaña «72 tuntia»', dur:'72 horas',
    nota:'Radio de pilas, linterna, batería externa cargada, efectivo, botiquín y un cubo o garrafa limpia con tapa para ir a buscar agua.',
    url:'https://72tuntia.fi/wp-content/uploads/2025/01/spek_72_tuntia_varautuminen_kotona_2025_01_21_v01.pdf', fuente:'Varautuminen kotona · 72tuntia.fi'},
+  {c:'GB', bandera:'🇬🇧', nombre:'Reino Unido', org:'Gobierno · campaña «Be Ready»', dur:'3 días',
+   nota:'Campaña nueva (octubre de 2026): 3 litros de agua por persona y día, radio FM de pilas o manivela, batería cargada y efectivo en billetes y monedas. Aconseja apuntar en papel las emisoras de radio y revisar el kit cada seis meses.',
+   url:'https://beready.campaign.gov.uk/be-ready-for-emergencies/', fuente:'Be Ready for emergencies · GOV.UK'},
   {c:'NL', bandera:'🇳🇱', nombre:'Países Bajos', org:'Gobierno · campaña «Denk Vooruit»', dur:'72 horas',
    nota:'3 litros de agua por persona y día, y efectivo: unos 70 € por adulto y 30 € por niño. Recomienda guardarlo todo en una mochila impermeable.',
    url:'https://www.rijksoverheid.nl/onderwerpen/veiligheidsregios-en-crisisbeheersing/vraag-en-antwoord/wat-zit-er-in-een-noodpakket', fuente:'Wat zit er in een noodpakket? · Rijksoverheid'},
@@ -518,34 +535,34 @@ const PAISES = [
    nota:'Su bolsa de evacuación incluye casco, guantes de trabajo, mascarillas, batería para el móvil y comida que se come sin cocinar.',
    url:'https://www.city.nagasaki.lg.jp/bousai/210004/210003/p000445.html', fuente:'Bolsa de emergencia · Ayto. de Nagasaki'}
 ];
-const ISO = {UE:'eu',ES:'es',FR:'fr',DE:'de',SE:'se',FI:'fi',NL:'nl',NO:'no',US:'us',JP:'jp'};
+const ISO = {UE:'eu',GB:'gb',ES:'es',FR:'fr',DE:'de',SE:'se',FI:'fi',NL:'nl',NO:'no',US:'us',JP:'jp'};
 const flag = (c, w) => `<img class="flag" src="https://flagcdn.com/w80/${ISO[c]}.png" alt="${c}" width="${w}" height="${Math.round(w*0.66)}" loading="lazy">`;
 const B = Object.fromEntries(PAISES.map(p => [p.c, p.nombre]));
 
 const ARTICULOS = [
-  {id:'agua', nombre:'Agua', paises:['UE','ES','FR','DE','SE','FI','NL','NO','US','JP'],
+  {id:'agua', nombre:'Agua', paises:['GB','UE','ES','FR','DE','SE','FI','NL','NO','US','JP'],
    desc:'Entre 3 y 4 litros por persona y día según el país. Para el kit, Francia pide 6 litros por persona; Noruega, unos 20 litros para una semana.'},
-  {id:'comida', nombre:'Comida que no necesita nevera', paises:['UE','ES','FR','DE','SE','FI','NL','NO','US','JP'],
+  {id:'comida', nombre:'Comida que no necesita nevera', paises:['GB','UE','ES','FR','DE','SE','FI','NL','NO','US','JP'],
    desc:'Latas, galletas, frutos secos, barritas… mejor si se puede comer sin cocinar. Lo ideal es lo que ya coméis en casa.'},
-  {id:'radio', nombre:'Radio de pilas o de manivela', paises:['UE','ES','FR','DE','SE','FI','NL','NO','US','JP'],
+  {id:'radio', nombre:'Radio de pilas o de manivela', paises:['GB','UE','ES','FR','DE','SE','FI','NL','NO','US','JP'],
    desc:'Sin luz ni internet, la radio es la forma más fiable de saber qué pasa. Durante el apagón de 2025 mucha gente salió a buscar una.', compra:'radio emergencia manivela'},
-  {id:'efectivo', nombre:'Dinero en efectivo', paises:['UE','ES','FR','DE','SE','FI','NL','NO','JP'],
+  {id:'efectivo', nombre:'Dinero en efectivo', paises:['GB','UE','ES','FR','DE','SE','FI','NL','NO','JP'],
    desc:'Sin luz no funcionan datáfonos ni cajeros. Países Bajos recomienda unos 70 € por adulto y 30 € por niño, en billetes pequeños y monedas.'},
-  {id:'medicinas', nombre:'Tus medicamentos', paises:['UE','ES','FR','DE','SE','FI','NO','JP'],
+  {id:'medicinas', nombre:'Tus medicamentos', paises:['GB','UE','ES','FR','DE','SE','FI','NO','JP'],
    desc:'La medicación que tomes a diario, para varios días. Suecia recomienda tener para un mes.'},
-  {id:'linterna', nombre:'Linterna', paises:['ES','FR','DE','SE','FI','NL','US','JP'],
+  {id:'linterna', nombre:'Linterna', paises:['GB','ES','FR','DE','SE','FI','NL','US','JP'],
    desc:'De pilas, de dinamo o recargable. Una frontal deja las manos libres.', compra:'linterna frontal led'},
-  {id:'powerbank', nombre:'Batería externa y cargador', paises:['UE','ES','FR','SE','FI','NL','US','JP'],
+  {id:'powerbank', nombre:'Batería externa y cargador', paises:['GB','UE','ES','FR','SE','FI','NL','US','JP'],
    desc:'Para mantener el móvil con vida. Tiene que estar cargada: recárgala de vez en cuando aunque no la uses.', compra:'powerbank 20000mAh'},
-  {id:'botiquin', nombre:'Botiquín de primeros auxilios', paises:['ES','FR','DE','SE','FI','US','JP'],
+  {id:'botiquin', nombre:'Botiquín de primeros auxilios', paises:['GB','ES','FR','DE','SE','FI','US','JP'],
    desc:'Tiritas, gasas, vendas, desinfectante y tijeras.', compra:'botiquin primeros auxilios'},
-  {id:'pilas', nombre:'Pilas de repuesto', paises:['ES','FR','DE','SE','FI','US'],
+  {id:'pilas', nombre:'Pilas de repuesto', paises:['GB','ES','FR','DE','SE','FI','US'],
    desc:'Del tamaño que usen tu linterna y tu radio.', compra:'pilas AA alcalinas pack'},
-  {id:'abrigo', nombre:'Ropa de abrigo y manta o saco', paises:['ES','FR','DE','SE','FI','JP'],
+  {id:'abrigo', nombre:'Ropa de abrigo y manta o saco', paises:['GB','ES','FR','DE','SE','FI','JP'],
    desc:'Sin calefacción, una casa se enfría rápido. Alemania añade ropa para la lluvia y algo para la cabeza.'},
-  {id:'documentos', nombre:'Documentos y copias', paises:['UE','ES','FR','DE','JP'],
+  {id:'documentos', nombre:'Documentos y copias', paises:['GB','UE','ES','FR','DE','JP'],
    desc:'DNI, tarjeta sanitaria y papeles importantes (o sus copias) en una funda impermeable. Madrid sugiere también una copia digital en un pendrive.', compra:'funda documentos impermeable'},
-  {id:'higiene', nombre:'Higiene: papel, toallitas y bolsas', paises:['DE','SE','FI','US'],
+  {id:'higiene', nombre:'Higiene: papel, toallitas y bolsas', paises:['GB','DE','SE','FI','US'],
    desc:'Papel higiénico, toallitas húmedas y bolsas de basura resistentes (por si el váter no funciona).'},
   {id:'velas', nombre:'Velas y cerillas o mechero', paises:['FR','SE','FI','NL'],
    desc:'Luz de reserva cuando se acaban las pilas.', aviso:'Nunca las dejes encendidas sin vigilar ni cerca de cortinas.'},
@@ -553,7 +570,7 @@ const ARTICULOS = [
    desc:'Para abrir latas y mil apaños más. Mejor si la navaja ya trae abrelatas.', compra:'navaja multiusos abrelatas'},
   {id:'mascarilla', nombre:'Mascarilla', paises:['DE','US','JP'],
    desc:'Para el polvo, el humo o el aire contaminado. Alemania recomienda FFP2.', compra:'mascarillas ffp2'},
-  {id:'plan', nombre:'Plan familiar y teléfonos en papel', paises:['UE','NO'],
+  {id:'plan', nombre:'Plan familiar y teléfonos en papel', paises:['GB','UE','NO'],
    desc:'Dónde os encontráis si no hay cobertura y una lista en papel con los teléfonos importantes. No cuesta nada.'},
   {id:'llaves', nombre:'Copia de las llaves', paises:['ES','FR'],
    desc:'De casa y del coche.'},
@@ -565,7 +582,7 @@ const ARTICULOS = [
    desc:'Para tapar una ventana rota o sellar una habitación si lo piden las autoridades.', compra:'cinta americana'},
   {id:'mochila', nombre:'Una mochila', paises:['NL','JP'],
    desc:'Para tenerlo todo junto y salir rápido si hay que evacuar. Mejor impermeable y que deje las manos libres.'},
-  {id:'especiales', nombre:'Bebés, mayores y mascotas', paises:['ES','NO'],
+  {id:'especiales', nombre:'Bebés, mayores y mascotas', paises:['GB','ES','NO'],
    desc:'Pañales, comida especial, medicación o comida para tus animales: lo que necesite cada uno en tu casa.'},
   {id:'recipiente', nombre:'Cubo o garrafa con tapa', paises:['FI'],
    desc:'Una garrafa limpia con tapa sirve para transportar agua. Una bolsa para bañera permite preparar una reserva en casa si aún sale agua potable, siguiendo las instrucciones del fabricante.'},
