@@ -10,35 +10,45 @@ const dentro=(pt,p)=>{let r=false;for(let i=0,j=p.length-1;i<p.length;j=i++){con
 const circulo=(x,y,r,n=32,ry=r)=>Array.from({length:n},(_,i)=>{const a=i/n*2*Math.PI;return[x+r*Math.cos(a),y+ry*Math.sin(a)]});
 const rect=(x0,y0,x1,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
 
+// Triángulos de una cara plana. Cada punto se mueve unas milésimas: con muchos huecos alineados, si no, se pierden puntos
+function tapaTri(cont,huecos){
+  let k=0;const V=a=>{k++;return new THREE.Vector2(a[0]+.0015*Math.sin(k*12.9898),a[1]+.0015*Math.sin(k*78.233))};
+  const vc=cont.map(V),vh=huecos.map(h=>h.map(V)),J=[vc,...vh].flat();
+  return THREE.ShapeUtils.triangulateShape(vc,vh).map(([a,b,c])=>{const p=J[a],q=J[b],r=J[c];return(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x)<0?[a,c,b]:[a,b,c]});
+}
+// Sólido entre varias secciones con los mismos puntos: [[polígono, altura], ...]. "map" lo coloca en el espacio
+function loft(out,secs,map=(u,v,w)=>[u,v,w]){
+  (out.partes??=[]).push(out.length);
+  if(area(secs[0][0])<0)secs=secs.map(([p,w])=>[p.slice().reverse(),w]);
+  const P=secs.map(([p,w])=>p.map(q=>map(q[0],q[1],w))),n=P[0].length,f=P[P.length-1];
+  for(const[a,b,c]of tapaTri(secs[0][0],[]))out.push(...P[0][a],...P[0][c],...P[0][b],...f[a],...f[b],...f[c]);
+  for(let k=0;k<P.length-1;k++)for(let i=0;i<n;i++){const j=(i+1)%n,a=P[k][i],b=P[k][j],c=P[k+1][j],d=P[k+1][i];out.push(...a,...b,...c,...a,...c,...d)}
+}
+
 // Añade a "out" un prisma cerrado (contorno con agujeros) entre z0 y z1
 function prisma(out,cont,huecos,z0,z1){
   cont=limpia(cont);huecos=huecos.map(limpia);
   if(area(cont)<0)cont=cont.slice().reverse();
   huecos=huecos.map(h=>area(h)>0?h.slice().reverse():h);
   (out.partes??=[]).push(out.length);
-  // Para triangular se mueve cada punto unas milésimas: con muchos huecos alineados, si no, se pierden puntos
-  let k=0;const V=a=>{k++;return new THREE.Vector2(a[0]+.0015*Math.sin(k*12.9898),a[1]+.0015*Math.sin(k*78.233))};
-  const todos=[cont,...huecos].flat(),vc=cont.map(V),vh=huecos.map(h=>h.map(V)),J=[vc,...vh].flat();
-  for(let[a,b,c]of THREE.ShapeUtils.triangulateShape(vc,vh)){
-    const p=J[a],q=J[b],r=J[c];
-    if((q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x)<0)[b,c]=[c,b];
-    const A=todos[a],B=todos[b],C=todos[c];
-    out.push(...A,z1,...B,z1,...C,z1,...A,z0,...C,z0,...B,z0);
-  }
+  const todos=[cont,...huecos].flat();
+  for(const[a,b,c]of tapaTri(cont,huecos)){const A=todos[a],B=todos[b],C=todos[c];out.push(...A,z1,...B,z1,...C,z1,...A,z0,...C,z0,...B,z0)}
   for(const p of[cont,...huecos])for(let i=0;i<p.length;i++){
     const a=p[i],b=p[(i+1)%p.length];
     out.push(...a,z0,...b,z0,...b,z1,...a,z0,...b,z1,...a,z1);
   }
 }
 
+const chaf=m=>m.esquina==='poly'||m.esquina==='octo';
+function radio(esq,ex,ey){const X=ex/2,Y=ey/2;return esq==='octo'?Math.max(8,Math.min(Math.min(ex,ey)*.3,X-10,Y-3)):esq==='capsula'?Math.max(8,Math.min(Y-.6,X-10)):8}
 // Contorno de la caja metido "d" mm hacia dentro
 function contorno(m,d){
   const x=m.ex/2-d,y=m.ey/2-d;
   if(m.esquina==='recta')return rect(-x,-y,x,y);
-  const c=m.r-(m.esquina==='poly'?0.5858*d:d);
+  const c=m.r-(chaf(m)?0.5858*d:d);
   if(c<0.3)return rect(-x,-y,x,y);
-  if(m.esquina==='poly')return[[-x+c,-y],[x-c,-y],[x,-y+c],[x,y-c],[x-c,y],[-x+c,y],[-x,y-c],[-x,-y+c]];
-  const p=[],n=12;
+  if(chaf(m))return[[-x+c,-y],[x-c,-y],[x,-y+c],[x,y-c],[x-c,y],[-x+c,y],[-x,y-c],[-x,-y+c]];
+  const p=[],n=Math.max(12,Math.round(m.r*.6));
   [[x-c,-y+c,-90],[x-c,y-c,0],[-x+c,y-c,90],[-x+c,-y+c,180]].forEach(([cx,cy,g])=>{for(let i=0;i<=n;i++){const a=(g+90*i/n)*Math.PI/180;p.push([cx+c*Math.cos(a),cy+c*Math.sin(a)])}});
   return p;
 }
@@ -166,7 +176,7 @@ function interior(e,int,X,Y,postes){ // X, Y: medio largo y medio ancho
       for(let k=-K;k<=K;k++)for(let i=-N;i<=N;i++){let p=poligono((i+(k&1?.5:0))*w,k*h,r,6,30);
         for(let j=0;j<int.length;j++){const a=int[j],b=int[(j+1)%int.length],nx=b[1]-a[1],ny=a[0]-b[0];p=corta(p,nx,ny,nx*a[0]+ny*a[1])}
         if(p.length>2&&area(p)>.3*.866*e.celda**2)C.push(p)}break}
-    case'piezas':{let[,f,w,h,g=2]=PIEZAS[e.pieza];if(!w)w=h=e.celda;
+    case'piezas':{let[,f,w,h,g=2]=Array.isArray(e.pieza)?e.pieza:PIEZAS[e.pieza];if(!w)w=h=e.celda;
       const ok=p=>p.every(q=>int.every((a,j)=>{const b=int[(j+1)%int.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return l<1e-6||((b[1]-a[1])*(q[0]-a[0])-(b[0]-a[0])*(q[1]-a[1]))/l<-.8})&&postes.every(o=>Math.hypot(q[0]-o[0],q[1]-o[1])>5));
       const red=(w,h)=>{const nx=Math.floor((L-1.6+g)/(w+g)),ny=Math.floor((A-1.6+g)/(h+g)),R=[];
         const px=nx>1?Math.min((L-1.7-w)/(nx-1),(w+g)*1.35):0,py=ny>1?Math.min((A-1.7-h)/(ny-1),(h+g)*1.35):0;
@@ -205,7 +215,7 @@ function ponTapa(tapa,arte,fuera,art,agujeros,capas){
 
 // ---------- secretos ----------
 const HONDO=12, BANDEJA=1.6; // hueco escondido y suelo de la bandeja que lo tapa
-const conFondo=e=>/fondo|ambos/.test(e.secreto)&&!(e.forma==='caja'&&e.cierre==='tornillos');
+const conFondo=e=>/fondo|ambos/.test(e.secreto)&&e.interior!=='movil'&&!(e.forma==='caja'&&e.cierre==='tornillos');
 const conHucha=e=>/hucha|ambos/.test(e.secreto)&&(e.forma==='bote'?e.largo>=50:e.largo>=(e.cierre==='tornillos'?56:44));
 const ranura=y=>rect(-14.5,y-1.8,14.5,y+1.8); // cabe la moneda de 2 euros
 function ponBandeja(out,fuera,celdas,e){ // bandeja suelta, apoyada en z=0
@@ -214,10 +224,94 @@ function ponBandeja(out,fuera,celdas,e){ // bandeja suelta, apoyada en z=0
   if(celdas.length)prisma(out,fuera,celdas,BANDEJA-.02,BANDEJA+e.alto*e.nivel/100);
 }
 
-function construye(e){return e.forma==='bote'?bote(e):e.forma==='cubeta'?cubeta(e):cajon(e)}
+// ---------- separadores de quita y pon: guías en las paredes y placas sueltas ----------
+const PLACA=1.6;
+function moviles(e,caja,ix,yr,z0,z1){ // ix: medio largo interior; yr: hasta dónde llega la zona recta
+  const n=Math.max(1,Math.floor(2*Math.max(0,yr)/14)+1),y=i=>n>1?-yr+2*yr*i/(n-1):0,k=Math.min(e.partes-1,n),sueltos=[],puestos=[];
+  for(let i=0;i<n;i++)for(const s of[1,-1])for(const t of[1,-1])prisma(caja,rect(s>0?ix-1.6:-ix-.5,y(i)+(t>0?1.05:-2.25),s>0?ix+.5:-ix+1.6,y(i)+(t>0?2.25:-1.05)),[],z0-.02,z1);
+  const h=z1-z0-.4;
+  for(let i=0;i<k;i++){const j=Math.min(n-1,Math.max(0,Math.round((i+1)*(n+1)/(k+1))-1));
+    prisma(sueltos,rect(-ix+.3,i*(h+5),ix-.3,i*(h+5)+h),[],0,PLACA);
+    prisma(puestos,rect(-ix+.3,y(j)-PLACA/2,ix-.3,y(j)+PLACA/2),[],z0+.02,z0+h)}
+  return{sueltos,puestos,guias:n,placas:k};
+}
+
+// ---------- relieves de las paredes. Cada cara: región convexa (u,v) y cómo se lleva al espacio ----------
+const RV=1.2; // lo que sobresalen, con bordes a 45 grados para imprimir sin soportes
+function encoge(p,d){ // mete d mm un polígono convexo; null si no cabe
+  const n=p.length,L=p.map((a,i)=>{const b=p[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1]),x=(b[1]-a[1])/l,y=(a[0]-b[0])/l;return[x,y,x*a[0]+y*a[1]-d]});
+  const q=p.map((_,i)=>{const[a,b,c]=L[(i+n-1)%n],[f,g,h]=L[i],D=a*g-b*f;return[(c*g-b*h)/D,(a*h-c*f)/D]});
+  for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n],c=q[i],f=q[(i+1)%n];if(!((b[0]-a[0])*(f[0]-c[0])+(b[1]-a[1])*(f[1]-c[1])>.02))return null}
+  return q;
+}
+function relieve(out,caras,tipo){
+  const pon=(p,map)=>{p=limpia(p);if(p.length<3)return;if(area(p)<0)p.reverse();const q=encoge(p,RV);if(q)loft(out,[[p,-.8],[p,0],[q,RV]],map)};
+  for(const{reg,map}of caras){
+    const b=caja2([reg]),w=b[2]-b[0],h=b[3]-b[1];if(w<9||h<8)continue;
+    if(tipo==='hex'){
+      const t=10.4,R=8.4/Math.sqrt(3),cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,nk=Math.ceil(h/9),ni=Math.ceil(w/t)+1;
+      const en=q=>reg.every((a,i)=>{const c=reg[(i+1)%reg.length];return(c[0]-a[0])*(q[1]-a[1])-(c[1]-a[1])*(q[0]-a[0])>=0});
+      for(let k=-nk;k<=nk;k++)for(let i=-ni;i<=ni;i++){const p=poligono(cx+(i+(k&1?.5:0))*t,cy+k*t*.866,R,6,30);if(p.every(en))pon(p,map)}
+    }else{ // panel con esquinas cortadas y tres barras inclinadas
+      const c=Math.min(6,h*.28),s=Math.min(11,h*.45),esq=(p,izq)=>{p=corta(p,-1,-1,-(b[0]+b[1]+c));p=corta(p,-1,1,-b[0]+b[3]-c);return izq?p:corta(corta(p,1,1,b[2]+b[3]-c),1,-1,b[2]-b[1]-c)};
+      if(w<46){pon(esq(reg),map);continue}
+      const vc=(b[1]+b[3])/2,m=s/h,uR=b[2]-s/2,lin=(p,u,sg)=>corta(p,sg,-sg*m,sg*(u-m*vc));
+      pon(esq(lin(reg,uR-22,1),true),map);
+      for(let i=0;i<3;i++)pon(lin(lin(reg,uR-19+7*i,-1),uR-14.5+7*i,1),map);
+    }
+  }
+}
+const tramos=(a,b,ocup)=>{ // trozos libres de [a,b] quitando lo ocupado
+  let t=[[a,b]];for(const[x,y]of ocup)t=t.flatMap(([p,q])=>[[p,Math.min(q,x)],[Math.max(p,y),q]].filter(([m,n])=>n-m>9));return t};
+const lateral=(X,s)=>s>0?(u,v,w)=>[X+w,u,v]:(u,v,w)=>[-X-w,-u,v];
+const frontal=(Y,s)=>s>0?(u,v,w)=>[-u,Y+w,v]:(u,v,w)=>[u,-Y-w,v];
+// Refuerzo de una esquina (primer cuadrante), d mm hacia fuera; por dentro se mete 1 mm en la pared
+function escuadra(m,L,d,sx,sy){
+  const X=m.ex/2,Y=m.ey/2,arc=d=>{const x=X+d,y=Y+d;if(m.esquina==='recta')return[[x,y]];const c=m.r+(chaf(m)?.5858*d:d);
+    return chaf(m)?[[x,y-c],[x-c,y]]:Array.from({length:13},(_,i)=>{const a=i*Math.PI/24;return[x-c+c*Math.cos(a),y-c+c*Math.sin(a)]})};
+  return[[X+d,Y-L],...arc(d),[X-L,Y+d],[X-L,Y-1],...arc(-1).reverse(),[X-1,Y-L]].map(([x,y])=>[sx*x,sy*y]);
+}
+const AR=2.2; // grueso del refuerzo
+function blindaje(out,m,L,H,tapa){
+  for(const sx of[1,-1])for(const sy of[1,-1]){const S=l=>loft(out,l.map(([z,d])=>[escuadra(m,L,d,sx,sy),z]));
+    if(tapa)S([[0,AR-1],[1,AR],[TAPA,AR]]);
+    else if(H<26)S([[0,AR-1],[1,AR],[H-.01,AR]]);
+    else{const a=H*.4,b=H*.6;S([[0,AR-1],[1,AR],[a-AR,AR],[a,.05]]);S([[b,.05],[b+AR,AR],[H-.01,AR]])}}
+}
+
+function construye(e){return e.forma==='bote'?bote(e):e.forma==='cubeta'?cubeta(e):e.forma==='mesa'?mesa(e):cajon(e)}
 
 // ---------- cubeta apilable: abierta por delante, con etiqueta de quita y pon ----------
 const PC=2.4, SC=3.2, TAC=[10,1.6], ETQ=1.6; // pared, suelo, taco para apilar (largo, alto) y grueso de la etiqueta
+// Guías y etiqueta: entra desde arriba
+function ponEtiqueta(caja,tapa,arte,e,X,Y,hf){
+  const xe=Math.min(X-10.5,55),h=hf-2,xr=xe+.25;
+  prisma(caja,rect(-xr-1.8,-Y-3.15,xr+1.8,-Y+1),[],0,2);
+  for(const s of[1,-1])prisma(caja,[[xr,-Y+1],[xr,-Y-1.95],[xr-1.8,-Y-1.95],[xr-1.8,-Y-3.15],[xr+1.8,-Y-3.15],[xr+1.8,-Y+1]].map(([x,y])=>[s*x,y]),[],1.98,hf-.03);
+  const art=dibujo(e,2*xe-7,h-3);
+  ponTapa(tapa,arte,rect(-xe,-h/2,xe,h/2),art,()=>[],[0,DIBUJO,ETQ]);
+  return{art,y:-Y-ETQ-.17,z:2.02+h/2};
+}
+
+// ---------- organizador de mesa: tres filas en escalera ----------
+const FILAS={huecos:['Huecos'],lapices:['Lápices','o',10.5,10.5,3],destor:['Destornilladores','o',8,8,16],alicates:['Alicates','r',46,14,8],puntas:['Puntas','h',7,7,2.5],movil:['Móvil','r',92,14,4],tarjetas:['Tarjetas SD','r',25,3,4]};
+function mesa(e){
+  const S=.02,m={...e,ex:e.largo+2*PC,ey:e.ancho+2*PC,r:8},X=m.ex/2,Y=m.ey/2,caja=[],macizos=[],tapa=[],arte=[];
+  const fuera=contorno(m,0),int=contorno(m,PC),alt=[e.alto,e.alto*.62,Math.max(18,e.alto*.32)].map(h=>SC+h);
+  alt[2]=Math.min(alt[2],alt[1]-4);
+  prisma(caja,fuera,[],0,SC);
+  const cor=[Y,Y-m.ey*.31,Y-m.ey*.64,-Y],k=PC/2;let huecos=0;const cabe=[];
+  for(let f=0;f<3;f++){
+    const y1=cor[f]+(f?k:0),y0=cor[f+1]-(f<2?k:0),banda=corta(corta(fuera,0,1,y1),0,-1,-y0);
+    const i1=f?cor[f]-k:Y,i0=f<2?cor[f+1]+k:-Y,sala=corta(corta(int,0,1,i1),0,-1,-i0),b=caja2([sala]),cy=(b[1]+b[3])/2,loc=sala.map(([x,y])=>[x,y-cy]);
+    const t=e['t'+(f+1)],P=FILAS[t],hx=(b[2]-b[0])/2,hy=(b[3]-b[1])/2;
+    const c=(P[1]?interior({interior:'piezas',pieza:P},loc,hx,hy,[]):interior({interior:'rejilla',cols:e['n'+(f+1)],filas:1},loc,hx,hy,[])).map(p=>p.map(([x,y])=>[x,y+cy]));
+    prisma(P[1]?macizos:caja,banda,c,SC-S-f*.003,alt[f]);huecos+=c.length;cabe.push(c.length);
+  }
+  const E=ponEtiqueta(caja,tapa,arte,e,X,Y,alt[2]);
+  return{caja,dentro:macizos,tapa,arte,letra:E.art.letra,modulo:E.art.modulo,alto:alt[0],etq:E,cabe,fuera:[m.ex,m.ey+3.15,alt[0]],huecos};
+}
+
 function cubeta(e){
   const S=.02,m={...e,ex:e.largo+2*PC,ey:e.ancho+2*PC,r:8},X=m.ex/2,Y=m.ey/2,H=SC+e.alto;
   const hf=Math.min(H-10,Math.max(18,SC+e.alto*e.frente/100)); // alto del frente
@@ -241,24 +335,26 @@ function cubeta(e){
   const rej=e.interior==='rejilla',cols=rej?e.cols:1,filas=rej?e.filas:1;
   for(let i=1;i<cols;i++){const x=-e.largo/2+e.largo*i/cols,t=H-.4;prismaX(caja,[[-Y+1,SC-S],[Y-1,SC-S],[Y-1,t],[y0,t],[y1,hf-S],[-Y+1,hf-S]],[],x-SEP/2,x+SEP/2,0,1)}
   for(let i=1;i<filas;i++){const y=-e.ancho/2+e.ancho*i/filas;prisma(caja,rect(-X+1,y-SEP/2,X-1,y+SEP/2),[],SC-S,hf-.05)}
+  // otros repartos: a la altura del frente
+  let otros=0;if(!['vacio','rejilla','movil'].includes(e.interior)){const cel=interior(e,int,e.largo/2,e.ancho/2,[]);otros=cel.length;if(otros)prisma(caja,contorno(m,PC-1),cel,SC-S,SC+(hf-SC)*e.nivel/100-.05)}
+  const mov=e.interior==='movil'?moviles(e,caja,e.largo/2,e.ancho/2-8,SC,hf-.05):null;
+  if(e.costillas==='futuro'||e.costillas==='hex'){
+    const g=[[y1+3,4.5],[Y-11,4.5],[Y-11,H-4.5],[y0+2,H-4.5],[y1+3,Math.max(10,hf-3)]];
+    relieve(caja,[{reg:g,map:lateral(X,1)},{reg:g.map(([u,v])=>[-u,v]).reverse(),map:lateral(X,-1)},{reg:rect(-X+10,4.5,X-10,H-4.5),map:frontal(Y,1)}],e.costillas);
+  }
   // costillas, sin tapar los huecos de apilar
-  if(e.costillas){const w=[],k=(L,f)=>{const u=L-22,c=Math.max(2,Math.round(u/24)+1);for(let i=0;i<c;i++)f(-u/2+u*i/(c-1))};
+  if(e.costillas===true){const w=[],k=(L,f)=>{const u=L-22,c=Math.max(2,Math.round(u/24)+1);for(let i=0;i<c;i++)f(-u/2+u*i/(c-1))};
     k(m.ex,x=>w.push([[[x-3,Y-1],[x+3,Y-1],[x+1.6,Y+1.8],[x-1.6,Y+1.8]],H]));
     k(m.ey,y=>{if(tacos.some(t=>Math.abs(t-y)<TAC[0]/2+4))return;const z=y-3>=y0?H:y+3<=y1?hf:hf+(H-hf)*Math.max(0,y-3-y1)/(y0-y1);
       for(const s of[1,-1])w.push([[[s*(X-1),y-3],[s*(X-1),y+3],[s*(X+1.8),y+1.6],[s*(X+1.8),y-1.6]],z])});
     for(const[c,z]of w)prisma(caja,c,[],0,z-.05)}
-  // guías de la etiqueta: entra desde arriba
-  const xe=Math.min(X-10.5,55),h=hf-2,xr=xe+.25;
-  prisma(caja,rect(-xr-1.8,-Y-3.15,xr+1.8,-Y+1),[],0,2);
-  for(const s of[1,-1])prisma(caja,[[xr,-Y+1],[xr,-Y-1.95],[xr-1.8,-Y-1.95],[xr-1.8,-Y-3.15],[xr+1.8,-Y-3.15],[xr+1.8,-Y+1]].map(([x,y])=>[s*x,y]),[],2-S,hf-.03);
-  const art=dibujo(e,2*xe-7,h-3);
-  ponTapa(tapa,arte,rect(-xe,-h/2,xe,h/2),art,()=>[],[0,DIBUJO,ETQ]);
-  return{caja,dentro:[],tapa,arte,letra:art.letra,modulo:art.modulo,alto:H,cubeta:{y:-Y-ETQ-.17,z:2.02+h/2},fuera:[m.ex+(e.costillas?3.6:0),m.ey+3.15+(e.costillas?1.8:0),H+TAC[1]],huecos:cols*filas};
+  const E=ponEtiqueta(caja,tapa,arte,e,X,Y,hf),art=E.art;
+  return{caja,dentro:[],tapa,arte,letra:art.letra,modulo:art.modulo,alto:H,cubeta:true,...mov,etq:E,fuera:[m.ex+(e.costillas?3.6:0),m.ey+3.15+(e.costillas?1.8:0),H+TAC[1]],huecos:mov?mov.placas+1:otros||cols*filas};
 }
 
 function bote(e){
   const caja=[],dentroP=[],tapa=[],arte=[],S=.02,ri=e.largo/2,Rn=ri+2.4,h=e.holgura+.15,Rl=Rn+DIENTE+h,alto=SUELO+(conFondo(e)?HONDO+BANDEJA:0)+e.alto,falda=12.5,ff=conFondo(e),B=ff?HONDO+BANDEJA:0,hu=conHucha(e);
-  const lados={redonda:NV,poly:12,recta:6}[e.esquina],anillo=(ap)=>lados===NV?circulo(0,0,ap,NV):poligono(0,0,ap/Math.cos(Math.PI/lados),lados,90+180/lados);
+  const lados={redonda:NV,poly:12,recta:6,octo:8}[e.esquina]||NV,anillo=(ap)=>lados===NV?circulo(0,0,ap,NV):poligono(0,0,ap/Math.cos(Math.PI/lados),lados,90+180/lados);
   const cuello=circulo(0,0,Rn,NV),hueco=circulo(0,0,ri,NV);
   prisma(caja,cuello,[],0,SUELO);prisma(caja,cuello,[hueco],SUELO-S,alto);
   if(lados!==NV)prisma(caja,anillo(Rn),[circulo(0,0,Rn-1,NV)],0,alto-falda-1.5);
@@ -266,18 +362,28 @@ function bote(e){
   const cel=ff?interior(e,circulo(0,0,ri-1.6,NV),ri-1.6,ri-1.6,[]):interior(e,hueco,ri,ri,[]);
   if(ff){ponBandeja(dentroP,circulo(0,0,ri-.4,NV),cel,e);const g=circulo(0,0,ri+1,NV);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])prisma(caja,corta(g,-a,-b,-(ri-3)),[],SUELO-S,SUELO+HONDO)}
   else if(cel.length)prisma(dentroP,circulo(0,0,ri+1,NV),cel,SUELO-S,SUELO+e.alto*e.nivel/100);
-  const ext=anillo(Rl+2.4),RT=Rl+2.4,yr=Math.min(.55*ri,Math.sqrt((ri-3)**2-14.5**2)-2),art=hu?dibujo(e,1.3*RT,yr-4+.68*RT,(yr-4-.68*RT)/2):dibujo(e,1.5*RT,1.05*RT);
+  const ext=anillo(Rl+2.4),RT=Rl+2.4,yr=Math.min(.55*ri,Math.sqrt((ri-3)**2-14.5**2)-2),aro=e.costillas==='futuro'&&RT>=34&&e.icono!=='qr',ka=aro?.86:1,art=hu?dibujo(e,1.3*RT*ka,yr-4+.68*RT*ka,(yr-4-.68*RT*ka)/2):dibujo(e,1.5*RT*ka,1.05*RT*ka);
+  if(aro&&(!hu||Math.hypot(14.5,yr+1.8)<RT-9))for(let i=0;i<4;i++){const A=R=>Array.from({length:17},(_,j)=>{const t=(45+90*i-33+66*j/16)*Math.PI/180;return[R*Math.cos(t),R*Math.sin(t)]});art.cs.push([...A(RT-4.6),...A(RT-6.4).reverse()])}
   ponTapa(tapa,arte,ext,art,()=>hu?[ranura(yr)]:[],[0,DIBUJO,TAPA]);
   prisma(tapa,ext,[circulo(0,0,Rl,NV)],TAPA-S,TAPA+falda);
   rosca(tapa,Rl,-1,TAPA+.5,Math.round(NV*.4),Math.round(NV*1.7));
-  const cost=e.costillas&&lados===NV;
-  if(cost){
-    const costilla=(o,R,n,a,b,z0,z1)=>{for(let i=0;i<n;i++)prisma(o,giro([[R-1,-a],[R+1.4,-b],[R+1.4,b],[R-1,a]],360*i/n),[],z0,z1)};
-    costilla(tapa,Rl+2.4,Math.max(12,Math.round(Rl*.7)),2,.8,0,TAPA+falda-.01);
-    costilla(caja,Rn,Math.max(8,Math.round(Rn*.25)),3,1.4,0,alto-falda-1.5);
+  const ac=e.costillas,red=lados===NV,hc=alto-falda-1.5,cost=ac&&red;
+  const costilla=(o,R,n,a,b,z0,z1)=>{for(let i=0;i<n;i++)prisma(o,giro([[R-1,-a],[R+1.4,-b],[R+1.4,b],[R-1,a]],360*i/n),[],z0,z1)};
+  if(cost&&ac!=='futuro')costilla(tapa,Rl+2.4,Math.max(12,Math.round(Rl*.7)),2,.8,0,TAPA+falda-.01);
+  if(red&&ac===true)costilla(caja,Rn,Math.max(8,Math.round(Rn*.25)),3,1.4,0,hc);
+  if(red&&ac==='futuro'){
+    // tapa con ocho agarres anchos y cuerpo con aletas en espiral
+    const arcR=(R,a)=>Array.from({length:7},(_,i)=>{const t=-a+2*a*i/6;return[R*Math.cos(t),R*Math.sin(t)]});
+    for(let i=0;i<8;i++){const T=R2=>giro([...arcR(R2,.24),...arcR(RT-1,.29).reverse()],45*i+22.5);loft(tapa,[[T(RT+.6),0],[T(RT+1.4),.8],[T(RT+1.4),TAPA+falda-.01]])}
+    const n=Math.max(8,Math.round(Rn*.24)),tw=Math.min(50,hc/Rn*38),ps=Math.max(2,Math.ceil(hc/3));
+    if(hc>8)for(let i=0;i<n;i++)loft(caja,Array.from({length:ps+1},(_,k)=>[giro([[Rn-1,-2.6],[Rn+1.4,-1.1],[Rn+1.4,1.1],[Rn-1,2.6]],360*i/n+tw*k/ps),hc*k/ps]));
   }
+  if(red&&ac==='hex'){const n=Math.floor(2*Math.PI*Rn/10.4),K=Math.floor((hc-9)/9.2);
+    for(let k=0;k<=K;k++)for(let i=0;i<n;i++){const g=2*Math.PI*(i+(k&1?.5:0))/n,c=Math.cos(g),q=Math.sin(g),z=5+(hc-9-K*9.2)/2+k*9.2,p=poligono(0,0,8.2/Math.sqrt(3),6,30);
+      loft(caja,[[p,-1],[p,0],[encoge(p,RV),RV]],(u,v,w)=>[(Rn+w)*c-u*q,(Rn+w)*q+u*c,z+v])}}
+  if(!red&&(ac==='futuro'||ac==='hex'))relieve(caja,Array.from({length:lados},(_,k)=>{const g=Math.PI/2+2*Math.PI*k/lados,c=Math.cos(g),q=Math.sin(g),w=Rn*Math.tan(Math.PI/lados)-2;return{reg:rect(-w,4,w,hc-3),map:(u,v,o)=>[(Rn+o)*c-u*q,(Rn+o)*q+u*c,v]}}),ac);
   const D=Math.max(...ext.map(p=>p[0]))*2+(cost?2.8:0),D2=Math.max(...ext.map(p=>p[1]))*2+(cost?2.8:0);
-  return{caja,dentro:dentroP,tapa,arte,bandeja:ff&&SUELO+HONDO,modulo:art.modulo,letra:art.letra,alto,fuera:[D,D2,alto+TAPA],huecos:cel.length||1};
+  return{caja,dentro:dentroP,tapa,arte,hucha:hu,bandeja:ff&&SUELO+HONDO,modulo:art.modulo,letra:art.letra,alto,fuera:[D,D2,alto+TAPA],huecos:cel.length||1};
 }
 
 // ---------- maletín: bisagras y cierres con pasadores de filamento de 1,75 ----------
@@ -304,48 +410,71 @@ function perfilCierre(){ // origen en el pasador de abajo; arriba, pinza que ent
   return[...arcoP(0,0,3,180,360,16),[3,D-7],[8.5,D-4.2],[8.5,D-3],[5.6,D-2.4],[5.6,D+1.8],[5,D+2.4],[-2.2,D+2.4],[-2.8,D+1.8],[-2.8,D+1.4],
     ...arcoP(0,D,q,g,g2,10),[4,D+s],[4,D-s],...arcoP(0,D,q,-g2,-g,10),[-2.8,D-1.4],[-2.8,D-2.6]];
 }
-const sitios=ex=>{const x=Math.min(ex/2-17.8,ex*.32);return x>=11?[-x,x]:[0]};
+const sitios=(ex,m=9.8)=>{const x=Math.min(ex/2-8-m,ex*.32);return x>=m+1.2?[-x,x]:[0]};
+// Bisagras: doble (pasador de filamento), piano (todo el largo) y tornillo (3 x 12 por cada lado)
+const bisagraDe=e=>e.bisagra==='tornillo'&&e.largo<40?'doble':e.bisagra;
+function bisagra(tipo,ex){ // tramos en x de la caja y de la tapa, diámetros y pasadores
+  if(tipo==='piano'){const L=ex-17,n=2*Math.floor((L/12+1)/2)+1,w=L/n,c=[],t=[];for(let i=0;i<n;i++)(i%2?t:c).push([-L/2+i*w+(i?.2:0),-L/2+(i+1)*w-(i<n-1?.2:0)]);return{c,t,dc:2.2,dt:2.5,p:[[-L/2-.1,L/2+.1]],libre:()=>false}}
+  const T=tipo==='tornillo',xs=sitios(ex,T?13.6:9.8),o=T?[[-13.4,-9.4],[9.4,13.4]]:OREJA,k=T?[[-9,9]]:CENTRO,l=T?13.5:9.5,f=a=>xs.flatMap(x=>a.map(([p,q])=>[x+p,x+q]));
+  return{c:f(o),t:f(k),dc:T?3.4:2.1,dt:T?2.5:2.4,p:f([[-l,l]]),libre:x=>xs.every(a=>Math.abs(a-x)>l+3.5),n:xs.length};
+}
 
 function cajon(e){
-  const m={...e,ex:e.largo+2*PARED,ey:e.ancho+2*PARED,r:8};
-  const ix=e.largo/2,iy=e.ancho/2,ff=conFondo(e),hu=conHucha(e),alto=SUELO+(ff?HONDO+BANDEJA:0)+e.alto+LABIO,tor=e.cierre==='tornillos',mal=e.cierre==='maletin';
+  const m={...e,ex:e.largo+2*PARED,ey:e.ancho+2*PARED};m.r=radio(e.esquina,m.ex,m.ey);
+  const ix=e.largo/2,iy=e.ancho/2,ff=conFondo(e),hu=conHucha(e)&&[-14.5,14.5].every(x=>dentro([x,iy-5.2],contorno(m,PARED+2.5))),alto=SUELO+(ff?HONDO+BANDEJA:0)+e.alto+LABIO,tor=e.cierre==='tornillos',mal=e.cierre==='maletin';
   const caja=[],dentroP=[],tapa=[],arte=[],S=0.02;
   const fuera=contorno(m,0),int=contorno(m,PARED);
   // postes de los tornillos, pegados a cada esquina
-  const c=m.esquina==='recta'?0:m.r-(m.esquina==='poly'?.5858*PARED:PARED),q=3.4;
-  const d=m.esquina==='poly'?Math.max(q,(q*Math.SQRT2+c)/2):Math.max(q,c-(c-q)/Math.SQRT2);
+  const c=m.esquina==='recta'?0:m.r-(chaf(m)?.5858*PARED:PARED),q=3.4;
+  const d=chaf(m)?Math.max(q,(q*Math.SQRT2+c)/2):Math.max(q,c-(c-q)/Math.SQRT2);
   const postes=tor?[[1,1],[1,-1],[-1,1],[-1,-1]].map(([a,b])=>[a*(ix-d),b*(iy-d)]):[];
   prisma(caja,fuera,[],0,SUELO);
   prisma(caja,fuera,[int],SUELO-S,alto);
   for(const[x,y]of postes){const z=Math.max(SUELO,alto-11);prisma(caja,circulo(x,y,4),[],SUELO-S,z);prisma(caja,circulo(x,y,4),[circulo(x,y,1.25,24)],z-S,alto)}
   const cel=ff?interior(e,contorno(m,PARED+1.6),ix-1.6,iy-1.6,[]):interior(e,int,ix,iy,postes);
-  if(ff){ponBandeja(dentroP,contorno(m,PARED+.4),cel,e);const g=contorno(m,PARED-1);for(const[a,b]of[[1,1],[1,-1],[-1,1],[-1,-1]])prisma(caja,corta(corta(g,-a,0,-(ix-7)),0,-b,-(iy-7)),[],SUELO-S,SUELO+HONDO)}
+  if(ff){ponBandeja(dentroP,contorno(m,PARED+.4),cel,e);const g=contorno(m,PARED-1);if(m.r>8)for(const a of[1,-1])prisma(caja,corta(g,-a,0,-(ix-5)),[],SUELO-S,SUELO+HONDO);
+    else for(const[a,b]of[[1,1],[1,-1],[-1,1],[-1,-1]])prisma(caja,corta(corta(g,-a,0,-(ix-7)),0,-b,-(iy-7)),[],SUELO-S,SUELO+HONDO)}
   else if(cel.length)prisma(dentroP,contorno(m,PARED-1),cel,SUELO-S,SUELO+e.alto*e.nivel/100);
-  const xs=mal?sitios(m.ex):[],libre=x=>xs.every(a=>Math.abs(a-x)>13);
+  // bisagras (detrás) y cierres (delante). exE: largo equivalente, descontando esquinas y refuerzos
+  const X=m.ex/2,ac=e.costillas,LE=Math.max(12,m.r+4),arma=ac==='futuro'&&X-LE>10.2&&m.ey/2-LE>1,rec=arma?LE+.6:m.r>8?m.r+.4:8,exE=2*(X-rec)+16;
+  const tipoB=e.bisagra==='tornillo'&&X-rec<13.5?'doble':e.bisagra,xs=mal?sitios(exE):[],bis=mal&&bisagra(tipoB,exE),libre=(x,s)=>s>0?bis.libre(x):xs.every(a=>Math.abs(a-x)>13);
+  const mov=e.interior==='movil'?moviles(e,caja,ix,Math.min(iy-(m.esquina==='recta'?0:c)-3,tor?iy-d-7:1e9),SUELO,SUELO+e.alto):null;
   // costillas exteriores
   const cost=[];
-  if(e.costillas){
+  if(ac==='futuro'||ac==='hex'){
+    const Y=m.ey/2,v0=4.5,v1=alto-4.5,k=(arma?LE:m.r)+2,oc=s=>!mal?[]:s>0?[...bis.c,...bis.t].map(([p,q])=>[-q-1,-p+1]):xs.map(x=>[x-10.4,x+10.4]);
+    const caras=Y-k<4.5?[]:[1,-1].map(s=>({reg:rect(-Y+k,v0,Y-k,v1),map:lateral(X,s)}));
+    if(X-k>4.5)for(const s of[1,-1])for(const[a,b]of tramos(-X+k,X-k,oc(s)))caras.push({reg:rect(a,v0,b,v1),map:frontal(Y,s)});
+    relieve(caja,caras,ac);if(arma)blindaje(caja,m,LE,alto);
+  }
+  if(ac===true){
     const lado=(L,f)=>{const util=L-2*m.r-6,n=Math.max(2,Math.round(util/24)+1);if(util<10)return;for(let i=0;i<n;i++)f(-util/2+util*i/(n-1))};
-    const X=m.ex/2,Y=m.ey/2;
-    lado(m.ex,x=>{for(const s of[1,-1]){if(mal?!libre(x):s<0&&!tor&&Math.abs(x)<12)continue;cost.push([[x-3,s*(Y-1)],[x+3,s*(Y-1)],[x+1.6,s*(Y+1.8)],[x-1.6,s*(Y+1.8)]])}});
+    const Y=m.ey/2;
+    lado(m.ex,x=>{for(const s of[1,-1]){if(mal?!libre(x,s):s<0&&!tor&&Math.abs(x)<12)continue;cost.push([[x-3,s*(Y-1)],[x+3,s*(Y-1)],[x+1.6,s*(Y+1.8)],[x-1.6,s*(Y+1.8)]])}});
     lado(m.ey,y=>{for(const s of[1,-1])cost.push([[s*(X-1),y-3],[s*(X-1),y+3],[s*(X+1.8),y+1.6],[s*(X+1.8),y-1.6]])});
   }
   for(const p of cost)prisma(caja,p,[],0,alto-.01);
-  const mar=tor?Math.min(d+PARED+5,m.ey*.28):5,yr=iy-7,ab=-m.ey/2+mar,ar=yr-3.5,AW=m.ex-2*(tor?d+PARED+5:6),art=hu?dibujo(e,AW,ar-ab,(ar+ab)/2):dibujo(e,AW,m.ey-2*mar);
+  const mar=tor?Math.min(d+PARED+5,m.ey*.28):5,yr=iy-7,ab=-m.ey/2+mar,ar=yr-3.5,marca=arma&&!tor&&m.r===8&&m.ex>=64&&m.ey>=50&&e.icono!=='qr',b0=ab+(marca?5:0),b1=hu?ar:-b0;
+  let AW=m.ex-2*(tor?d+PARED+5:marca?11:6),AH=b1-b0;const ac0=(b0+b1)/2,lim=contorno(m,4);
+  while([[1,1],[1,-1],[-1,1],[-1,-1]].some(([a,b])=>!dentro([a*AW/2,ac0+b*AH/2],lim))&&AW>5){AW*=.95;AH*=.95}
+  const art=dibujo(e,AW,AH,ac0);
+  if(marca){const a=X-5.5,b=m.ey/2-5.5,l=Math.min(16,X*.28),n=Math.min(11,m.ey*.13),w=1.8; // esquinas dibujadas en la tapa
+    for(const sx of[1,-1])for(const sy of[1,-1])if(!(hu&&sy>0&&a-l<17))art.cs.push([[a-l,b],[a-3,b],[a,b-3],[a,b-n],[a-w,b-n],[a-w,b-3.75],[a-3.75,b-w],[a-l,b-w]].map(([x,y])=>[sx*x,sy*y]))}
   ponTapa(tapa,arte,fuera,art,z=>[...postes.map(([x,y])=>circulo(x,y,Math.max(1.7,3.3-z))),...(hu?[ranura(yr)]:[])],tor?[0,.3,.6,.9,1.2,1.5,TAPA]:[0,DIBUJO,TAPA]);
   const h=mal?.35:e.holgura,fin=TAPA+(mal?2.4:LABIO-.4);
   const cierres=[],pin=[],pinT=[],Y=m.ey/2,zh=alto+TAPA-RB,zl=zh-SALTO;
   if(mal){
+    for(const[a,b]of bis.c)prismaX(caja,orejaCaja(zh,alto-.01),[agujero(zh,bis.dc)],a,b,Y,1);
+    for(const[a,b]of bis.t)prismaX(tapa,orejaTapa(),[agujero(RB,bis.dt)],a,b,Y,1);
+    for(const[a,b]of bis.p)prismaX(pin,circulo(EJE,zh,bis.dc/2-.18,16),[],a,b,Y,1);
     prisma(tapa,contorno(m,PARED+h),[contorno(m,PARED+h+1.6)],TAPA-S,fin);
     for(const x of xs){
       for(const[a,b]of OREJA){
-        prismaX(caja,orejaCaja(zh,alto-.01),[agujero(zh,2.1)],x+a,x+b,Y,1);
         prismaX(caja,orejaCaja(zl),[agujero(zl,2.1)],x+a,x+b,Y,-1);
         prismaX(tapa,orejaTapa(),[agujero(RB,2.1)],x+a,x+b,Y,-1);
       }
-      for(const[a,b]of CENTRO)prismaX(tapa,orejaTapa(),[agujero(RB,2.4)],x+a,x+b,Y,1);
       const f=z=>circulo(EJE,z,.87,16);
-      prismaX(pin,f(zh),[],x-9.5,x+9.5,Y,1);prismaX(pin,f(zl),[],x-9.5,x+9.5,Y,-1);prismaX(pinT,f(RB),[],x-9.5,x+9.5,Y,-1);
+      prismaX(pin,f(zl),[],x-9.5,x+9.5,Y,-1);prismaX(pinT,f(RB),[],x-9.5,x+9.5,Y,-1);
       // cada cierre se imprime tumbado
       const n=cierres.partes?.length||0;prisma(cierres,perfilCierre().map(([u,z])=>[u+n*16,z]),[circulo(n*16,0,1.05,20)],0,9.8);
     }
@@ -353,13 +482,14 @@ function cajon(e){
     prisma(tapa,contorno(m,PARED+h),[contorno(m,PARED+h+1.6)],TAPA-S,fin);
     const y=-m.ey/2;prisma(tapa,[[-9,y+1],[9,y+1],[9,y-2],[6,y-5],[-6,y-5],[-9,y-2]],[],0,TAPA-.01); // pestaña para abrir
   }else{
-    const a=ix-d-5,b=iy-d-5;
+    const a=Math.min(ix-d-5,ix-c-1),b=Math.min(iy-d-5,iy-c-1);
     if(a>4)for(const s of[1,-1])prisma(tapa,rect(-a,s*(iy-h)-(s>0?1.6:0),a,s*(iy-h)+(s>0?0:1.6)),[],TAPA-S,fin);
     if(b>4)for(const s of[1,-1])prisma(tapa,rect(s*(ix-h)-(s>0?1.6:0),-b,s*(ix-h)+(s>0?0:1.6),b),[],TAPA-S,fin);
   }
   for(const p of cost)prisma(tapa,p.map(([x,y])=>[-x,y]),[],0,TAPA-.01);
-  const vuelo=cost.length?3.6:0;
-  return{caja,dentro:dentroP,tapa,arte,letra:art.letra,alto,maletin:mal&&{xs,Y,eje:EJE,zh,zl},cierres,pin,pinT,bandeja:ff&&SUELO+HONDO,modulo:art.modulo,fuera:[m.ex+vuelo,mal?m.ey+2*EJE+RB+8.5:m.ey+vuelo+(tor?0:cost.length?3.2:5),alto+TAPA],huecos:cel.length||1};
+  if(arma)blindaje(tapa,m,LE,0,true);
+  const vuelo=arma?2*AR:cost.length?3.6:ac==='hex'||ac==='futuro'?2*RV:0;
+  return{...mov,hucha:hu,caja,dentro:dentroP,tapa,arte,letra:art.letra,alto,maletin:mal&&{xs,tipo:tipoB,nb:bis.n,lp:Math.round(exE-17),Y,eje:EJE,zh,zl},cierres,pin,pinT,bandeja:ff&&SUELO+HONDO,modulo:art.modulo,fuera:[m.ex+vuelo,mal?m.ey+2*EJE+RB+8.5:m.ey+vuelo+(tor?0:cost.length?3.2:5),alto+TAPA],huecos:mov?mov.placas+1:cel.length||1};
 }
 
 const volumen=t=>{let v=0;for(let i=0;i<t.length;i+=9){const[a,b,c,d,e,f,g,h,k]=t.slice(i,i+9);v+=a*(e*k-f*h)-b*(d*k-f*g)+c*(d*h-e*g)}return v/6};
@@ -371,4 +501,39 @@ function stl(t){
     const N=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...N)||1;
     N.forEach((x,j)=>v.setFloat32(o+4*j,x/l,true));p.forEach((x,j)=>v.setFloat32(o+12+4*j,x,true))}
   return b;
+}
+
+// ---------- un solo archivo: ZIP sin comprimir y 3MF con todas las piezas y sus colores ----------
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+function zip(archivos){ // [[nombre, texto o bytes], ...]
+  const T=new TextEncoder(),ps=[],dir=[];let off=0;
+  for(const[nom,dat]of archivos){
+    const n=T.encode(nom),d=typeof dat==='string'?T.encode(dat):new Uint8Array(dat);let c=~0;for(const b of d)c=CRC[(c^b)&255]^(c>>>8);c=~c>>>0;
+    const cab=D=>{const v=new DataView(new ArrayBuffer(D?46:30));let p=0;const w=(x,l)=>{l===4?v.setUint32(p,x,true):v.setUint16(p,x,true);p+=l};
+      w(D?0x02014b50:0x04034b50,4);if(D)w(20,2);w(20,2);w(0x800,2);w(0,2);w(0,2);w(0x5d96,2);w(c,4);w(d.length,4);w(d.length,4);w(n.length,2);w(0,2);if(D){w(0,2);w(0,2);w(0,2);w(0,4);w(off,4)}return new Uint8Array(v.buffer)};
+    dir.push(cab(true),n);const h=cab(false);ps.push(h,n,d);off+=h.length+n.length+d.length;
+  }
+  const L=dir.reduce((a,b)=>a+b.length,0),v=new DataView(new ArrayBuffer(22));v.setUint32(0,0x06054b50,true);v.setUint16(8,archivos.length,true);v.setUint16(10,archivos.length,true);v.setUint32(12,L,true);v.setUint32(16,off,true);
+  return new Blob([...ps,...dir,new Uint8Array(v.buffer)]);
+}
+// piezas: [{nombre, partes:[{nombre, mallas, color}]}]. Las partes de una pieza van juntas, una por color
+function modelo3mf(piezas){
+  const col=[...new Set(piezas.flatMap(p=>p.partes.map(q=>q.color)))],obj=[],items=[],f=x=>+x.toFixed(4)+'';let id=2;
+  const malla=ms=>{const V=[],F=[];for(const t of ms)(t.partes||[0]).forEach((a,i,P)=>{const K=new Map(),fin=P[i+1]??t.length;
+      for(let j=a;j<fin;j+=9){const q=[0,3,6].map(o=>{const c=[t[j+o],t[j+o+1],t[j+o+2]],k=c.map(x=>Math.round(x*1e4)).join();if(!K.has(k)){K.set(k,V.length);V.push(`<vertex x="${f(c[0])}" y="${f(c[1])}" z="${f(c[2])}"/>`)}return K.get(k)});
+        if(q[0]!==q[1]&&q[1]!==q[2]&&q[0]!==q[2])F.push(`<triangle v1="${q[0]}" v2="${q[1]}" v3="${q[2]}"/>`)}});
+    return`<mesh><vertices>${V.join('')}</vertices><triangles>${F.join('')}</triangles></mesh>`};
+  let x=0,y=0,fila=0;
+  for(const p of piezas){
+    const b=[1e9,1e9,-1e9,-1e9];for(const q of p.partes)for(const t of q.mallas)for(let i=0;i<t.length;i+=3){b[0]=Math.min(b[0],t[i]);b[1]=Math.min(b[1],t[i+1]);b[2]=Math.max(b[2],t[i]);b[3]=Math.max(b[3],t[i+1])}
+    const w=b[2]-b[0],h=b[3]-b[1];if(x&&x+w>250){x=0;y+=fila+6;fila=0}
+    const ids=p.partes.map(q=>{const n=id++;obj.push(`<object id="${n}" name="${q.nombre}" type="model" pid="1" pindex="${col.indexOf(q.color)}">${malla(q.mallas)}</object>`);return n});
+    let raiz=ids[0];if(ids.length>1){raiz=id++;obj.push(`<object id="${raiz}" name="${p.nombre}" type="model"><components>${ids.map(n=>`<component objectid="${n}"/>`).join('')}</components></object>`)}
+    items.push(`<item objectid="${raiz}" transform="1 0 0 0 1 0 0 0 1 ${f(x-b[0])} ${f(y-b[1])} 0"/>`);
+    x+=w+6;fila=Math.max(fila,h);
+  }
+  const X='<?xml version="1.0" encoding="UTF-8"?>\n';
+  return zip([['[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>'],
+    ['_rels/.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>'],
+    ['3D/3dmodel.model',X+`<model unit="millimeter" xml:lang="es" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Cajas a tu gusto</metadata><metadata name="Designer">NANOHUMANO LABS</metadata><resources><basematerials id="1">${col.map((c,i)=>`<base name="Color ${i+1}" displaycolor="${c.toUpperCase()}FF"/>`).join('')}</basematerials>${obj.join('')}</resources><build>${items.join('')}</build></model>`]]);
 }
