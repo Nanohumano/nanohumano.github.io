@@ -149,8 +149,13 @@ function dibujo(e,W,H,cy=0){ // coloca icono y texto en un hueco de W x H
 }
 
 // ---------- interiores: cada hueco es un polígono convexo recortado a la forma interior ----------
-const PIEZAS={ // nombre, forma, ancho, fondo (ya con holgura)
-  aa:['Pilas AA','o',15,15],aaa:['Pilas AAA','o',11,11],p18650:['Pilas 18650','o',19,19],
+// Pilas: nombre, forma, ancho y fondo del hueco (ya con holgura), separación y lo que mide la pila de alto
+const PILAS={
+  aa:['AA','o',15,15,2,50.5],aaa:['AAA','o',11,11,2,44.5],pc:['C','o',27,27,2,50],pd:['D','o',35,35,2,61.5],p9v:['9 V','r',27.3,18.3,2,48.5],aaaa:['AAAA','o',8.9,8.9,2,42.5],a23:['A23 (mandos)','o',10.9,10.9,2,28.5],
+  cr123:['CR123A','o',17.6,17.6,2,34.5],cr2:['CR2','o',16.2,16.2,2,27],p14500:['14500','o',14.8,14.8,2,53],p18650:['18650','o',19,19,2,70],p21700:['21700','o',21.9,21.9,2,75],p26650:['26650','o',27.2,27.2,2,70],
+  cr2032:['CR2032','r',21,3.9,3,20],cr2025:['CR2025','r',21,3.2,3,20],cr2016:['CR2016','r',21,2.3,3,20],lr44:['LR44','r',12.6,6.1,3,11.6]};
+const BOTON=['cr2032','cr2025','cr2016','lr44'],LITIO=['p14500','p18650','p21700','p26650'];
+const PIEZAS={...PILAS, // nombre, forma, ancho, fondo (ya con holgura) y separación
   puntas:['Puntas de atornillador','h',7,7],brocas:['Brocas finas','o',5,5],pinceles:['Lápices y pinceles','o',9,9],
   sd:['Tarjetas SD','r',25,3],microsd:['Tarjetas microSD','r',12,1.8],usba:['Pendrives USB-A','r',12.8,5.2,9],usbc:['Pendrives USB-C','r',9.4,3.4,11],
   switch:['Juegos de Switch','r',22.2,4.2,3],gameboy:['Cartuchos de Game Boy','r',58.5,9,3],medida:['A tu medida','o',0,0]};
@@ -161,9 +166,12 @@ const corta=(p,a,b,c)=>{ // se queda con a·x+b·y<=c
 const marco=(p,x0,y0,x1,y1)=>corta(corta(corta(corta(p,-1,0,-x0),1,0,x1),0,-1,-y0),0,1,y1);
 const poligono=(x,y,r,n,g=0)=>Array.from({length:n},(_,i)=>{const a=(g+360*i/n)*Math.PI/180;return[x+r*Math.cos(a),y+r*Math.sin(a)]});
 
+let ULTIMO=null; // lo que ha cabido en el último reparto, para contarlo en pantalla
 function interior(e,int,X,Y,postes){ // X, Y: medio largo y medio ancho
-  const s=SEP/2,C=[],L=2*X,A=2*Y;
+  const s=SEP/2,C=[],L=2*X,A=2*Y;let cuenta=null;
   const celda=(x0,x1,y0,y1)=>C.push(marco(int,x0<=0?-X:-X+L*x0+s,y0<=0?-Y:-Y+A*y0+s,x1>=1?X:-X+L*x1-s,y1>=1?Y:-Y+A*y1-s));
+  const ok=p=>p.every(q=>int.every((a,j)=>{const b=int[(j+1)%int.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return l<1e-6||((b[1]-a[1])*(q[0]-a[0])-(b[0]-a[0])*(q[1]-a[1]))/l<-.8})&&postes.every(o=>Math.hypot(q[0]-o[0],q[1]-o[1])>5));
+  const hueco=(f,x,y,w,h)=>f==='o'?circulo(x,y,w/2,28):f==='h'?poligono(x,y,w/Math.sqrt(3),6,30):rect(x-w/2,y-h/2,x+w/2,y+h/2);
   const n=e.partes,col=(x0,x1,k)=>{for(let i=0;i<k;i++)celda(x0,x1,i/k,(i+1)/k)};
   switch(e.interior){
     case'rejilla':for(let i=0;i<e.cols;i++)for(let j=0;j<e.filas;j++)celda(i/e.cols,(i+1)/e.cols,j/e.filas,(j+1)/e.filas);break;
@@ -176,15 +184,25 @@ function interior(e,int,X,Y,postes){ // X, Y: medio largo y medio ancho
       for(let k=-K;k<=K;k++)for(let i=-N;i<=N;i++){let p=poligono((i+(k&1?.5:0))*w,k*h,r,6,30);
         for(let j=0;j<int.length;j++){const a=int[j],b=int[(j+1)%int.length],nx=b[1]-a[1],ny=a[0]-b[0];p=corta(p,nx,ny,nx*a[0]+ny*a[1])}
         if(p.length>2&&area(p)>.3*.866*e.celda**2)C.push(p)}break}
+    case'mezcla':{ // una fila de cada tipo, repitiendo mientras quepan
+      const filas=[],orden=['aa','aaa','p9v','aa','aaa','pc','aa','aaa'];let s=0;
+      for(let i=0;i<40;i++){const P=PILAS[orden[i%orden.length]];if(s+P[3]>A-1.7){if(i<3)continue;break}filas.push([orden[i%orden.length],P]);s+=P[3]+2}
+      const g=filas.length>1?Math.min((A-1.7-(s-2*filas.length))/(filas.length-1),9):0,alto=s-2*filas.length+g*(filas.length-1);let y=-alto/2;cuenta={};
+      for(const[k,[,f,w,h]]of filas){const nx=Math.floor((L-1.6+2)/(w+2)),px=nx>1?Math.min((L-1.7-w)/(nx-1),(w+2)*1.35):0;
+        for(let i=0;i<nx;i++){const p=hueco(f,(i-(nx-1)/2)*px,y+h/2,w,h);if(ok(p)){C.push(p);cuenta[k]=(cuenta[k]||0)+1}}y+=h+g}
+      break}
     case'piezas':{let[,f,w,h,g=2]=Array.isArray(e.pieza)?e.pieza:PIEZAS[e.pieza];if(!w)w=h=e.celda;
-      const ok=p=>p.every(q=>int.every((a,j)=>{const b=int[(j+1)%int.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return l<1e-6||((b[1]-a[1])*(q[0]-a[0])-(b[0]-a[0])*(q[1]-a[1]))/l<-.8})&&postes.every(o=>Math.hypot(q[0]-o[0],q[1]-o[1])>5));
-      const red=(w,h)=>{const nx=Math.floor((L-1.6+g)/(w+g)),ny=Math.floor((A-1.6+g)/(h+g)),R=[];
-        const px=nx>1?Math.min((L-1.7-w)/(nx-1),(w+g)*1.35):0,py=ny>1?Math.min((A-1.7-h)/(ny-1),(h+g)*1.35):0;
-        for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=(i-(nx-1)/2)*px,y=(j-(ny-1)/2)*py;
-          const p=f==='o'?circulo(x,y,w/2,28):f==='h'?poligono(x,y,w/Math.sqrt(3),6,30):rect(x-w/2,y-h/2,x+w/2,y+h/2);if(ok(p))R.push(p)}return R};
+      // prueba varios repartos (más o menos filas, juntas o separadas, al tresbolillo) y se queda con el que más mete
+      const red=(w,h)=>{const NX=Math.floor((L-1.6+g)/(w+g)),NY=Math.floor((A-1.6+g)/(h+g));let mejor=[];
+        for(const tres of f==='r'?[0]:[0,1])for(const ab of[1.35,1])for(let nx=NX;nx>0&&nx>NX-3;nx--)for(let ny=NY+tres;ny>0&&ny>NY-3;ny--){
+          const px=nx>1?Math.min((L-1.7-w)/(nx-1),(w+g)*ab):0,py=ny>1?Math.min((A-1.7-h)/(ny-1),(h+g)*ab):0,R=[];
+          if(tres&&(ny<2||Math.hypot(px/2,py)<w+g-.01))continue;
+          for(let j=0;j<ny;j++)for(let i=0;i<nx-(tres&&j&1?1:0);i++){const x=(i-(nx-1)/2+(tres&&j&1?.5:0))*px,y=(j-(ny-1)/2)*py,p=hueco(f,x,y,w,h);if(ok(p))R.push(p)}
+          if(R.length>mejor.length)mejor=R}
+        return mejor};
       const a=red(w,h),b=f==='r'?red(h,w):[];C.push(...(b.length>a.length?b:a));break}
   }
-  return C.map(limpia).filter(p=>p.length>2&&area(p)>4);
+  const F=C.map(limpia).filter(p=>p.length>2&&area(p)>4);ULTIMO={n:F.length,cuenta};return F;
 }
 const macizo=e=>e.interior==='piezas';
 
@@ -279,7 +297,7 @@ function blindaje(out,m,L,H,tapa){
     else{const a=H*.4,b=H*.6;S([[0,AR-1],[1,AR],[a-AR,AR],[a,.05]]);S([[b,.05],[b+AR,AR],[H-.01,AR]])}}
 }
 
-function construye(e){return e.forma==='bote'?bote(e):e.forma==='cubeta'?cubeta(e):e.forma==='mesa'?mesa(e):cajon(e)}
+function construye(e){ULTIMO=null;const p=e.forma==='bote'?bote(e):e.forma==='cubeta'?cubeta(e):e.forma==='mesa'?mesa(e):cajon(e);p.cabe=ULTIMO;return p}
 
 // ---------- cubeta apilable: abierta por delante, con etiqueta de quita y pon ----------
 const PC=2.4, SC=3.2, TAC=[10,1.6], ETQ=1.6; // pared, suelo, taco para apilar (largo, alto) y grueso de la etiqueta
