@@ -214,7 +214,47 @@ function ponBandeja(out,fuera,celdas,e){ // bandeja suelta, apoyada en z=0
   if(celdas.length)prisma(out,fuera,celdas,BANDEJA-.02,BANDEJA+e.alto*e.nivel/100);
 }
 
-function construye(e){return e.forma==='bote'?bote(e):cajon(e)}
+function construye(e){return e.forma==='bote'?bote(e):e.forma==='cubeta'?cubeta(e):cajon(e)}
+
+// ---------- cubeta apilable: abierta por delante, con etiqueta de quita y pon ----------
+const PC=2.4, SC=3.2, TAC=[10,1.6], ETQ=1.6; // pared, suelo, taco para apilar (largo, alto) y grueso de la etiqueta
+function cubeta(e){
+  const S=.02,m={...e,ex:e.largo+2*PC,ey:e.ancho+2*PC,r:8},X=m.ex/2,Y=m.ey/2,H=SC+e.alto;
+  const hf=Math.min(H-10,Math.max(18,SC+e.alto*e.frente/100)); // alto del frente
+  const y1=-Y+9,y0=Math.max(y1+6,Math.min(y1+(H-hf)*.8,Y*.3));   // la rampa va de y1 (abajo) a y0 (arriba)
+  const caja=[],tapa=[],arte=[],fuera=contorno(m,0),int=contorno(m,PC);
+  // tacos en el borde de arriba y sus huecos en el suelo
+  const a=y0+3+TAC[0]/2,b=Y-9-TAC[0]/2,tacos=b-a>TAC[0]+6?[a,b]:[(a+b)/2],n=TAC[0]/2+.4,q=2.3;
+  const suelo=[];
+  fuera.forEach((p,i)=>{suelo.push(p);const o=fuera[(i+1)%fuera.length];
+    if(Math.abs(p[0]-o[0])<1e-6&&Math.abs(p[1]-o[1])>5){const s=Math.sign(p[0]),l=s>0?tacos:[...tacos].reverse();
+      for(const y of l)suelo.push([p[0],y-s*n],[p[0]-s*q,y-s*n],[p[0]-s*q,y+s*n],[p[0],y+s*n])}});
+  prisma(caja,suelo,[],0,2);prisma(caja,fuera,[],2-S,SC);
+  prisma(caja,fuera,[int],SC-S,hf);
+  // parte alta: una U por detrás y dos rampas a los lados
+  const U=c=>{const k=corta(c,0,-1,-y0),i=k.findIndex((p,j)=>{const o=k[(j+k.length-1)%k.length];return Math.abs(p[1]-y0)<1e-6&&p[0]>0&&Math.abs(o[1]-y0)<1e-6});return[...k.slice(i),...k.slice(0,i)]};
+  prisma(caja,[...U(fuera),...U(int).reverse()],[],hf-S,H);
+  const perfil=(z,y,t)=>[[y,z],[y0+1,z],[y0+1,t],[y0,t],[y1,hf],...(y<y1?[[y,hf]]:[])];
+  for(const s of[1,-1])prismaX(caja,perfil(hf-.5,y1,H),[],s>0?X-PC:-X,s>0?X:-X+PC,0,1);
+  for(const s of[1,-1])for(const y of tacos)prisma(caja,rect(s>0?X-2:-X,y-TAC[0]/2,s>0?X:-X+2,y+TAC[0]/2),[],H-S,H+TAC[1]);
+  // separadores: los largos siguen la rampa, los cruzados llegan a la altura del frente
+  const rej=e.interior==='rejilla',cols=rej?e.cols:1,filas=rej?e.filas:1;
+  for(let i=1;i<cols;i++){const x=-e.largo/2+e.largo*i/cols,t=H-.4;prismaX(caja,[[-Y+1,SC-S],[Y-1,SC-S],[Y-1,t],[y0,t],[y1,hf-S],[-Y+1,hf-S]],[],x-SEP/2,x+SEP/2,0,1)}
+  for(let i=1;i<filas;i++){const y=-e.ancho/2+e.ancho*i/filas;prisma(caja,rect(-X+1,y-SEP/2,X-1,y+SEP/2),[],SC-S,hf-.05)}
+  // costillas, sin tapar los huecos de apilar
+  if(e.costillas){const w=[],k=(L,f)=>{const u=L-22,c=Math.max(2,Math.round(u/24)+1);for(let i=0;i<c;i++)f(-u/2+u*i/(c-1))};
+    k(m.ex,x=>w.push([[[x-3,Y-1],[x+3,Y-1],[x+1.6,Y+1.8],[x-1.6,Y+1.8]],H]));
+    k(m.ey,y=>{if(tacos.some(t=>Math.abs(t-y)<TAC[0]/2+4))return;const z=y-3>=y0?H:y+3<=y1?hf:hf+(H-hf)*Math.max(0,y-3-y1)/(y0-y1);
+      for(const s of[1,-1])w.push([[[s*(X-1),y-3],[s*(X-1),y+3],[s*(X+1.8),y+1.6],[s*(X+1.8),y-1.6]],z])});
+    for(const[c,z]of w)prisma(caja,c,[],0,z-.05)}
+  // guías de la etiqueta: entra desde arriba
+  const xe=Math.min(X-10.5,55),h=hf-2,xr=xe+.25;
+  prisma(caja,rect(-xr-1.8,-Y-3.15,xr+1.8,-Y+1),[],0,2);
+  for(const s of[1,-1])prisma(caja,[[xr,-Y+1],[xr,-Y-1.95],[xr-1.8,-Y-1.95],[xr-1.8,-Y-3.15],[xr+1.8,-Y-3.15],[xr+1.8,-Y+1]].map(([x,y])=>[s*x,y]),[],2-S,hf-.03);
+  const art=dibujo(e,2*xe-7,h-3);
+  ponTapa(tapa,arte,rect(-xe,-h/2,xe,h/2),art,()=>[],[0,DIBUJO,ETQ]);
+  return{caja,dentro:[],tapa,arte,letra:art.letra,modulo:art.modulo,alto:H,cubeta:{y:-Y-ETQ-.17,z:2.02+h/2},fuera:[m.ex+(e.costillas?3.6:0),m.ey+3.15+(e.costillas?1.8:0),H+TAC[1]],huecos:cols*filas};
+}
 
 function bote(e){
   const caja=[],dentroP=[],tapa=[],arte=[],S=.02,ri=e.largo/2,Rn=ri+2.4,h=e.holgura+.15,Rl=Rn+DIENTE+h,alto=SUELO+(conFondo(e)?HONDO+BANDEJA:0)+e.alto,falda=12.5,ff=conFondo(e),B=ff?HONDO+BANDEJA:0,hu=conHucha(e);
