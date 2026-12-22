@@ -1,0 +1,334 @@
+// Geometría de la caja: solo cálculos, sin pantalla. Medidas en mm.
+const PARED=2, SUELO=2, TAPA=2.4, LABIO=4, SEP=1.6, DIBUJO=0.6;
+
+const area=p=>{let s=0;for(let i=0,n=p.length;i<n;i++){const a=p[i],b=p[(i+1)%n];s+=a[0]*b[1]-b[0]*a[1]}return s/2};
+const limpia=p=>{ // quita puntos repetidos o alineados
+  let q=p.filter((a,i)=>{const b=p[(i+1)%p.length];return Math.hypot(a[0]-b[0],a[1]-b[1])>0.012});
+  return q.filter((b,i)=>{const a=q[(i+q.length-1)%q.length],c=q[(i+1)%q.length];return Math.abs((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]))>1e-5});
+};
+const dentro=(pt,p)=>{let r=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>pt[1])!==(b[1]>pt[1])&&pt[0]<(b[0]-a[0])*(pt[1]-a[1])/(b[1]-a[1])+a[0])r=!r}return r};
+const circulo=(x,y,r,n=32,ry=r)=>Array.from({length:n},(_,i)=>{const a=i/n*2*Math.PI;return[x+r*Math.cos(a),y+ry*Math.sin(a)]});
+const rect=(x0,y0,x1,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+
+// Añade a "out" un prisma cerrado (contorno con agujeros) entre z0 y z1
+function prisma(out,cont,huecos,z0,z1){
+  cont=limpia(cont);huecos=huecos.map(limpia);
+  if(area(cont)<0)cont=cont.slice().reverse();
+  huecos=huecos.map(h=>area(h)>0?h.slice().reverse():h);
+  (out.partes??=[]).push(out.length);
+  // Para triangular se mueve cada punto unas milésimas: con muchos huecos alineados, si no, se pierden puntos
+  let k=0;const V=a=>{k++;return new THREE.Vector2(a[0]+.0015*Math.sin(k*12.9898),a[1]+.0015*Math.sin(k*78.233))};
+  const todos=[cont,...huecos].flat(),vc=cont.map(V),vh=huecos.map(h=>h.map(V)),J=[vc,...vh].flat();
+  for(let[a,b,c]of THREE.ShapeUtils.triangulateShape(vc,vh)){
+    const p=J[a],q=J[b],r=J[c];
+    if((q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x)<0)[b,c]=[c,b];
+    const A=todos[a],B=todos[b],C=todos[c];
+    out.push(...A,z1,...B,z1,...C,z1,...A,z0,...C,z0,...B,z0);
+  }
+  for(const p of[cont,...huecos])for(let i=0;i<p.length;i++){
+    const a=p[i],b=p[(i+1)%p.length];
+    out.push(...a,z0,...b,z0,...b,z1,...a,z0,...b,z1,...a,z1);
+  }
+}
+
+// Contorno de la caja metido "d" mm hacia dentro
+function contorno(m,d){
+  const x=m.ex/2-d,y=m.ey/2-d;
+  if(m.esquina==='recta')return rect(-x,-y,x,y);
+  const c=m.r-(m.esquina==='poly'?0.5858*d:d);
+  if(c<0.3)return rect(-x,-y,x,y);
+  if(m.esquina==='poly')return[[-x+c,-y],[x-c,-y],[x,-y+c],[x,y-c],[x-c,y],[-x+c,y],[-x,y-c],[-x,-y+c]];
+  const p=[],n=12;
+  [[x-c,-y+c,-90],[x-c,y-c,0],[-x+c,y-c,90],[-x+c,-y+c,180]].forEach(([cx,cy,g])=>{for(let i=0;i<=n;i++){const a=(g+90*i/n)*Math.PI/180;p.push([cx+c*Math.cos(a),cy+c*Math.sin(a)])}});
+  return p;
+}
+
+// Dibujos de la tapa, en un cuadro de -1 a 1
+const giro=(p,g)=>{const c=Math.cos(g*Math.PI/180),s=Math.sin(g*Math.PI/180);return p.map(([x,y])=>[x*c-y*s,x*s+y*c])};
+const arco=(r0,r1,cy)=>{const p=[];for(let i=0;i<=20;i++){const a=(45+90*i/20)*Math.PI/180;p.push([r1*Math.cos(a),cy+r1*Math.sin(a)])}for(let i=20;i>=0;i--){const a=(45+90*i/20)*Math.PI/180;p.push([r0*Math.cos(a),cy+r0*Math.sin(a)])}return p};
+const ICONOS={
+  nada:['Sin dibujo',[]],
+  destornillador:['Destornillador',[giro([[-.22,.2],[.22,.2],[.3,.35],[.3,1.05],[.2,1.2],[-.2,1.2],[-.3,1.05],[-.3,.35]],-45),giro([[-.1,.08],[-.1,-.8],[-.2,-.95],[-.2,-1.2],[.2,-1.2],[.2,-.95],[.1,-.8],[.1,.08]],-45)]],
+  rayo:['Rayo',[[[.25,1],[-.65,-.12],[-.08,-.12],[-.3,-1],[.65,.22],[.08,.22]]]],
+  engranaje:['Engranaje',[Array.from({length:32},(_,i)=>{const a=(i-.5)/32*2*Math.PI,r=(i%4<2)?1:.74;return[r*Math.cos(a),r*Math.sin(a)]}),circulo(0,0,.34)]],
+  senal:['Señal',[circulo(0,-.72,.2,24),arco(.45,.75,-.72),arco(1,1.3,-.72),arco(1.5,1.72,-.72)]],
+  pila:['Pila',[[[-1,-.5],[.78,-.5],[.78,-.2],[1,-.2],[1,.2],[.78,.2],[.78,.5],[-1,.5]],rect(-.8,-.3,.58,.3),rect(-.68,-.18,-.38,.18),rect(-.22,-.18,.08,.18)]],
+  estrella:['Estrella',[Array.from({length:10},(_,i)=>{const a=(90+36*i)*Math.PI/180,r=i%2?.45:1;return[r*Math.cos(a),r*Math.sin(a)]})]],
+  corazon:['Corazón',[Array.from({length:48},(_,i)=>{const t=(i+.5)/48*2*Math.PI;return[Math.sin(t)**3,(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/17+.1]})]],
+  huella:['Huella',[circulo(0,-.42,.52,32,.42),circulo(-.76,.1,.2,24,.27),circulo(-.29,.58,.21,24,.3),circulo(.29,.58,.21,24,.3),circulo(.76,.1,.2,24,.27)]],
+  flor:['Flor',[...Array.from({length:6},(_,i)=>giro(circulo(0,.66,.27,24,.32),i*60)),circulo(0,0,.26)]],
+  arbol:['Árbol',[[[0,1.05],[.42,.45],[.2,.45],[.62,-.1],[.34,-.1],[.8,-.72],[.15,-.72],[.15,-1.05],[-.15,-1.05],[-.15,-.72],[-.8,-.72],[-.34,-.1],[-.62,-.1],[-.2,.45],[-.42,.45]]]],
+  regalo:['Regalo',[rect(-.95,.12,-.17,.45),rect(.17,.12,.95,.45),rect(-.82,-.95,-.17,0),rect(.17,-.95,.82,0),rect(-.05,-.95,.05,.45),[[-.06,.57],[-.7,.62],[-.78,.95],[-.45,1.05]],[[.06,.57],[.45,1.05],[.78,.95],[.7,.62]]]],
+  corona:['Corona',[[[-.95,-.35],[.95,-.35],[1,.65],[.48,.1],[0,.85],[-.48,.1],[-1,.65]],rect(-.95,-.75,.95,-.5)]],
+  lapiz:['Lápiz',[giro([[-.25,-.5],[.25,-.5],[0,-1.15]],-45),giro(rect(-.25,-.38,.25,.62),-45),giro(rect(-.25,.74,.25,1.1),-45)]],
+  calabaza:['Calabaza',[circulo(0,-.12,1,48,.78),[[-.55,.02],[-.15,.02],[-.35,.35]],[[.15,.02],[.55,.02],[.35,.35]],[[-.6,-.25],[-.3,-.35],[-.15,-.25],[0,-.36],[.15,-.25],[.3,-.35],[.6,-.25],[.3,-.62],[-.3,-.62]],[[-.12,.76],[.12,.76],[.2,1.08],[-.02,1.08]]]],
+  tarta:['Tarta',[rect(-.95,-.9,.95,-.35),rect(-.7,-.23,.7,.2),rect(-.08,.32,.08,.7),circulo(0,.92,.1,20,.14)]],
+  casa:['Casa',[[[0,.95],[1,.08],[.72,.08],[.72,-.85],[-.72,-.85],[-.72,.08],[-1,.08]],rect(-.2,-.6,.2,-.05)]]
+};
+
+function trazos(texto,fuente){ // letras con altura de mayúscula 1
+  const F=FUENTES[fuente],k=1/F.cap,res=[];let x=0;
+  for(const ch of texto){
+    const g=F.g[ch];if(!g)continue;
+    const t=g[1].split(' ');let i=0,p=[],n=()=>+t[i++];
+    while(i<t.length){const o=t[i++];
+      if(o==='M')p=[[n(),n()]];
+      else if(o==='L')p.push([n(),n()]);
+      else if(o==='Q'){const a=p[p.length-1],qx=n(),qy=n(),ex=n(),ey=n();for(let j=1;j<=5;j++){const s=j/5,u=1-s;p.push([u*u*a[0]+2*u*s*qx+s*s*ex,u*u*a[1]+2*u*s*qy+s*s*ey])}}
+      else if(o==='C'){const a=p[p.length-1],q=[n(),n(),n(),n(),n(),n()];for(let j=1;j<=7;j++){const s=j/7,u=1-s;p.push([0,1].map(d=>u**3*a[d]+3*u*u*s*q[d]+3*u*s*s*q[d+2]+s**3*q[d+4]))}}
+      else if(o==='Z'&&p.length>2&&Math.abs(area(p))*k*k>.003)res.push(p.map(([a,b])=>[(a+x)*k,b*k]));
+    }
+    x+=g[0]+F.cap*.05;
+  }
+  return res;
+}
+const caja2=cs=>{let a=[1e9,1e9,-1e9,-1e9];for(const c of cs)for(const[x,y]of c)a=[Math.min(a[0],x),Math.min(a[1],y),Math.max(a[2],x),Math.max(a[3],y)];return a};
+const mueve=(cs,k,dx,dy)=>cs.map(c=>c.map(([x,y])=>[x*k+dx,y*k+dy]));
+const centra=(cs,alto,cx,cy)=>{const b=caja2(cs),k=alto/(b[3]-b[1]);return mueve(cs,k,cx-k*(b[0]+b[2])/2,cy-k*(b[1]+b[3])/2)};
+
+// Saca los contornos de una imagen de blancos y negros. px(x,y) dice si hay tinta.
+// recto=true respeta los cuadraditos (QR); si no, suaviza las líneas.
+function contornos(px,w,h,recto){
+  const m=new Map(),pon=(x,y,dx,dy)=>{const k=y*(w+1)+x;(m.get(k)||m.set(k,[]).get(k)).push([dx,dy])},t=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&px(x,y),res=[];
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(t(x,y)){if(!t(x,y-1))pon(x,y,1,0);if(!t(x+1,y))pon(x+1,y,0,1);if(!t(x,y+1))pon(x+1,y+1,-1,0);if(!t(x-1,y))pon(x,y+1,0,-1)}
+  for(const[k0]of m)while(m.get(k0).length){
+    let x=k0%(w+1),y=(k0-x)/(w+1),d=m.get(k0).pop(),p=[];const v=[];
+    for(;;){v.push([x,y,...d]);x+=d[0];y+=d[1];const l=m.get(y*(w+1)+x);if(!l.length)break;
+      const i=l.length>1?l.findIndex(q=>q[0]===-d[1]&&q[1]===d[0]):0;d=l.splice(Math.max(0,i),1)[0]}
+    if(recto){ // solo esquinas, un pelín achaflanadas para que dos cuadros en diagonal no se toquen
+      const c=v.filter((q,i)=>{const a=v[(i+v.length-1)%v.length];return a[2]!==q[2]||a[3]!==q[3]});
+      c.forEach((q,i)=>{const a=c[(i+c.length-1)%c.length],e=.04;p.push([q[0]-a[2]*e,q[1]-a[3]*e],[q[0]+q[2]*e,q[1]+q[3]*e])});
+    }else{
+      if(v.length<10)continue;
+      p=v.map(q=>[q[0]+q[2]/2,q[1]+q[3]/2]);p=p.map((q,i)=>{const a=p[(i+p.length-1)%p.length],b=p[(i+1)%p.length];return[(a[0]+2*q[0]+b[0])/4,(a[1]+2*q[1]+b[1])/4]});
+      if(Math.abs(area(p))<7)continue;p=simplifica(p,.28);
+    }
+    if(p.length>2)res.push(p.map(([a,b])=>[a,h-b]));
+  }
+  return res;
+}
+function simplifica(p,tol){
+  const f=(a,b)=>{let m=0,k=0;const A=p[a],B=p[b%p.length],l=Math.hypot(B[0]-A[0],B[1]-A[1])||1e-9;
+    for(let i=a+1;i<b;i++){const d=Math.abs((B[0]-A[0])*(p[i][1]-A[1])-(B[1]-A[1])*(p[i][0]-A[0]))/l;if(d>m){m=d;k=i}}
+    return m>tol?[...f(a,k),...f(k,b)]:[A]};
+  let j=0,m=0;p.forEach((q,i)=>{const d=Math.hypot(q[0]-p[0][0],q[1]-p[0][1]);if(d>m){m=d;j=i}});
+  return j?[...f(0,j),...f(j,p.length)]:p;
+}
+let qrMemo=['',null];
+function qr(e){ // {cs, n} o null si está vacío o no cabe
+  const esc=t=>t.replace(/([\\;,:"])/g,'\\$1'),t=e.qrTipo==='wifi'?(e.red?`WIFI:T:${e.clave?'WPA':'nopass'};S:${esc(e.red)};${e.clave?`P:${esc(e.clave)};`:''};`:''):e.qrTexto.trim();
+  if(!t)return null;if(qrMemo[0]===t)return qrMemo[1];
+  let q=null;try{qrcode.stringToBytes=x=>[...new TextEncoder().encode(x)];const c=qrcode(0,'M');c.addData(t);c.make();const n=c.getModuleCount();q={n,cs:contornos((x,y)=>c.isDark(y,x),n,n,true)}}catch{}
+  qrMemo=[t,q];return q;
+}
+function iconoDe(e){return e.icono==='qr'?qr(e)?.cs||[]:e.icono==='propio'?e.propio:ICONOS[e.icono][1]}
+
+function dibujo(e,W,H,cy=0){ // coloca icono y texto en un hueco de W x H
+  const ic=iconoDe(e),tx=trazos(e.texto.trim(),e.letra),Q=e.icono==='qr';
+  if(!ic.length&&!tx.length)return{cs:[],letra:0};
+  const an=c=>{const b=caja2(c);return(b[2]-b[0])/(b[3]-b[1])};
+  let cs,altoTxt=0,altoIc=0;
+  if(!tx.length||!ic.length){const c=ic.length?ic:tx,h=Math.min(H*(ic.length?.85:.6),W/an(c));cs=centra(c,h,0,cy);altoTxt=tx.length?h:0;altoIc=h}
+  else{
+    const ai=an(ic),at=an(tx),f=Q?4.5:1.7,g=Q?6:2.2;
+    const k1=Math.min(W/(f*ai+.5+at),H/(f+.2)),k2=Math.min(W/Math.max(at,g*ai),H/(g+1.6));
+    if(k1*f>=k2*g||!Q&&k1>=k2){const w=k1*(f*ai+.5+at);cs=[...centra(ic,f*k1,-w/2+f/2*ai*k1,cy),...centra(tx,k1,w/2-at*k1/2,cy)];altoTxt=k1;altoIc=f*k1}
+    else{cs=[...centra(ic,g*k2,0,cy+.8*k2),...centra(tx,k2,0,cy-(g+.6)/2*k2)];altoTxt=k2;altoIc=g*k2}
+  }
+  return{cs:cs.map(limpia).filter(c=>c.length>2),letra:altoTxt,modulo:Q&&ic.length?altoIc/qr(e).n:0};
+}
+
+// ---------- interiores: cada hueco es un polígono convexo recortado a la forma interior ----------
+const PIEZAS={ // nombre, forma, ancho, fondo (ya con holgura)
+  aa:['Pilas AA','o',15,15],aaa:['Pilas AAA','o',11,11],p18650:['Pilas 18650','o',19,19],
+  puntas:['Puntas de atornillador','h',7,7],brocas:['Brocas finas','o',5,5],pinceles:['Lápices y pinceles','o',9,9],
+  sd:['Tarjetas SD','r',25,3],microsd:['Tarjetas microSD','r',12,1.8],usba:['Pendrives USB-A','r',12.8,5.2,9],usbc:['Pendrives USB-C','r',9.4,3.4,11],
+  switch:['Juegos de Switch','r',22.2,4.2,3],gameboy:['Cartuchos de Game Boy','r',58.5,9,3],medida:['A tu medida','o',0,0]};
+const corta=(p,a,b,c)=>{ // se queda con a·x+b·y<=c
+  const r=[];for(let i=0;i<p.length;i++){const u=p[i],v=p[(i+1)%p.length],du=a*u[0]+b*u[1]-c,dv=a*v[0]+b*v[1]-c;
+    if(du<=0)r.push(u);if(du<0&&dv>0||du>0&&dv<0){const t=du/(du-dv);r.push([u[0]+t*(v[0]-u[0]),u[1]+t*(v[1]-u[1])])}}
+  return r};
+const marco=(p,x0,y0,x1,y1)=>corta(corta(corta(corta(p,-1,0,-x0),1,0,x1),0,-1,-y0),0,1,y1);
+const poligono=(x,y,r,n,g=0)=>Array.from({length:n},(_,i)=>{const a=(g+360*i/n)*Math.PI/180;return[x+r*Math.cos(a),y+r*Math.sin(a)]});
+
+function interior(e,int,X,Y,postes){ // X, Y: medio largo y medio ancho
+  const s=SEP/2,C=[],L=2*X,A=2*Y;
+  const celda=(x0,x1,y0,y1)=>C.push(marco(int,x0<=0?-X:-X+L*x0+s,y0<=0?-Y:-Y+A*y0+s,x1>=1?X:-X+L*x1-s,y1>=1?Y:-Y+A*y1-s));
+  const n=e.partes,col=(x0,x1,k)=>{for(let i=0;i<k;i++)celda(x0,x1,i/k,(i+1)/k)};
+  switch(e.interior){
+    case'rejilla':for(let i=0;i<e.cols;i++)for(let j=0;j<e.filas;j++)celda(i/e.cols,(i+1)/e.cols,j/e.filas,(j+1)/e.filas);break;
+    case'grande':celda(0,.62,0,1);col(.62,1,n);break;
+    case'largo':celda(0,1,0,.42);for(let i=0;i<n;i++)celda(i/n,(i+1)/n,.42,1);break;
+    case'mosaico':col(0,.4,1);col(.4,.72,2);col(.72,1,3);break;
+    case'porciones':for(let i=0;i<n;i++){const a=(90+360*i/n)*Math.PI/180,b=(90+360*(i+1)/n)*Math.PI/180;
+      C.push(corta(corta(int,Math.sin(a),-Math.cos(a),-s),-Math.sin(b),Math.cos(b),-s))}break;
+    case'panal':{const w=e.celda+SEP,h=w*Math.sqrt(3)/2,r=e.celda/Math.sqrt(3),N=Math.ceil(X/w)+1,K=Math.ceil(Y/h)+1;
+      for(let k=-K;k<=K;k++)for(let i=-N;i<=N;i++){let p=poligono((i+(k&1?.5:0))*w,k*h,r,6,30);
+        for(let j=0;j<int.length;j++){const a=int[j],b=int[(j+1)%int.length],nx=b[1]-a[1],ny=a[0]-b[0];p=corta(p,nx,ny,nx*a[0]+ny*a[1])}
+        if(p.length>2&&area(p)>.3*.866*e.celda**2)C.push(p)}break}
+    case'piezas':{let[,f,w,h,g=2]=PIEZAS[e.pieza];if(!w)w=h=e.celda;
+      const ok=p=>p.every(q=>int.every((a,j)=>{const b=int[(j+1)%int.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return l<1e-6||((b[1]-a[1])*(q[0]-a[0])-(b[0]-a[0])*(q[1]-a[1]))/l<-.8})&&postes.every(o=>Math.hypot(q[0]-o[0],q[1]-o[1])>5));
+      const red=(w,h)=>{const nx=Math.floor((L-1.6+g)/(w+g)),ny=Math.floor((A-1.6+g)/(h+g)),R=[];
+        const px=nx>1?Math.min((L-1.7-w)/(nx-1),(w+g)*1.35):0,py=ny>1?Math.min((A-1.7-h)/(ny-1),(h+g)*1.35):0;
+        for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=(i-(nx-1)/2)*px,y=(j-(ny-1)/2)*py;
+          const p=f==='o'?circulo(x,y,w/2,28):f==='h'?poligono(x,y,w/Math.sqrt(3),6,30):rect(x-w/2,y-h/2,x+w/2,y+h/2);if(ok(p))R.push(p)}return R};
+      const a=red(w,h),b=f==='r'?red(h,w):[];C.push(...(b.length>a.length?b:a));break}
+  }
+  return C.map(limpia).filter(p=>p.length>2&&area(p)>4);
+}
+const macizo=e=>e.interior==='piezas';
+
+// Rosca: perfil trapezoidal a 45 grados que sube en hélice. s=1 hacia fuera (bote), s=-1 hacia dentro (tapa)
+const PASO=5,DIENTE=1.6,NV=96;
+function rosca(out,R,s,z0,i0,i1){
+  (out.partes??=[]).push(out.length);
+  const sec=i=>{const a=2*Math.PI*i/NV,k=Math.min(1,(i-i0)/8,(i1-i)/8),z=z0+PASO*i/NV,d=-.3+k*(DIENTE+.3),w=2-Math.max(0,d);
+    return[[-.7,-2],[-.31,-2],[d,-w],[d,w],[-.31,2],[-.7,2]].map(([r,h])=>[(R+s*r)*Math.cos(a),(R+s*r)*Math.sin(a),z+h])};
+  const tri=(a,b,c)=>s>0?out.push(...a,...b,...c):out.push(...a,...c,...b);
+  let p=sec(i0);for(let j=1;j<5;j++)tri(p[0],p[j],p[j+1]);
+  for(let i=i0+1;i<=i1;i++){const q=sec(i);for(let j=0;j<6;j++){const k=(j+1)%6;tri(p[j],q[j],q[k]);tri(p[j],q[k],p[k])}p=q}
+  for(let j=1;j<5;j++)tri(p[0],p[j+1],p[j]);
+}
+
+// Tapa cara vista abajo, con el dibujo encajado en la primera capa
+function ponTapa(tapa,arte,fuera,art,agujeros,capas){
+  const cs=art.cs.map(p=>p.map(([x,y])=>[-x,y]));
+  const nivel=cs.map((p,i)=>cs.filter((o,j)=>j!==i&&dentro(p[0],o)).length);
+  const hijos=i=>cs.filter((p,j)=>nivel[j]===nivel[i]+1&&dentro(p[0],cs[i]));
+  for(let i=0;i<capas.length-1;i++){
+    const z=capas[i],z1=capas[i+1]+(i<capas.length-2?.02:0),con=z<DIBUJO-1e-6;
+    prisma(tapa,fuera,[...agujeros(z),...(con?cs.filter((_,j)=>!nivel[j]):[])],z,z1);
+    if(con)cs.forEach((p,j)=>{if(nivel[j]%2)prisma(tapa,p,hijos(j),z,z1)});
+  }
+  cs.forEach((p,j)=>{if(nivel[j]%2===0)prisma(arte,p,hijos(j),0,DIBUJO)});
+}
+
+// ---------- secretos ----------
+const HONDO=12, BANDEJA=1.6; // hueco escondido y suelo de la bandeja que lo tapa
+const conFondo=e=>/fondo|ambos/.test(e.secreto)&&!(e.forma==='caja'&&e.cierre==='tornillos');
+const conHucha=e=>/hucha|ambos/.test(e.secreto)&&(e.forma==='bote'?e.largo>=50:e.largo>=(e.cierre==='tornillos'?56:44));
+const ranura=y=>rect(-14.5,y-1.8,14.5,y+1.8); // cabe la moneda de 2 euros
+function ponBandeja(out,fuera,celdas,e){ // bandeja suelta, apoyada en z=0
+  const x=fuera[0],m=Math.min(...fuera.map(p=>p[1]));
+  prisma(out,fuera,[circulo(0,m+7,2.5,24)],0,BANDEJA);
+  if(celdas.length)prisma(out,fuera,celdas,BANDEJA-.02,BANDEJA+e.alto*e.nivel/100);
+}
+
+function construye(e){return e.forma==='bote'?bote(e):cajon(e)}
+
+function bote(e){
+  const caja=[],dentroP=[],tapa=[],arte=[],S=.02,ri=e.largo/2,Rn=ri+2.4,h=e.holgura+.15,Rl=Rn+DIENTE+h,alto=SUELO+(conFondo(e)?HONDO+BANDEJA:0)+e.alto,falda=12.5,ff=conFondo(e),B=ff?HONDO+BANDEJA:0,hu=conHucha(e);
+  const lados={redonda:NV,poly:12,recta:6}[e.esquina],anillo=(ap)=>lados===NV?circulo(0,0,ap,NV):poligono(0,0,ap/Math.cos(Math.PI/lados),lados,90+180/lados);
+  const cuello=circulo(0,0,Rn,NV),hueco=circulo(0,0,ri,NV);
+  prisma(caja,cuello,[],0,SUELO);prisma(caja,cuello,[hueco],SUELO-S,alto);
+  if(lados!==NV)prisma(caja,anillo(Rn),[circulo(0,0,Rn-1,NV)],0,alto-falda-1.5);
+  rosca(caja,Rn,1,alto-10.5,0,NV*1.5);
+  const cel=ff?interior(e,circulo(0,0,ri-1.6,NV),ri-1.6,ri-1.6,[]):interior(e,hueco,ri,ri,[]);
+  if(ff){ponBandeja(dentroP,circulo(0,0,ri-.4,NV),cel,e);const g=circulo(0,0,ri+1,NV);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])prisma(caja,corta(g,-a,-b,-(ri-3)),[],SUELO-S,SUELO+HONDO)}
+  else if(cel.length)prisma(dentroP,circulo(0,0,ri+1,NV),cel,SUELO-S,SUELO+e.alto*e.nivel/100);
+  const ext=anillo(Rl+2.4),RT=Rl+2.4,yr=Math.min(.55*ri,Math.sqrt((ri-3)**2-14.5**2)-2),art=hu?dibujo(e,1.3*RT,yr-4+.68*RT,(yr-4-.68*RT)/2):dibujo(e,1.5*RT,1.05*RT);
+  ponTapa(tapa,arte,ext,art,()=>hu?[ranura(yr)]:[],[0,DIBUJO,TAPA]);
+  prisma(tapa,ext,[circulo(0,0,Rl,NV)],TAPA-S,TAPA+falda);
+  rosca(tapa,Rl,-1,TAPA+.5,Math.round(NV*.4),Math.round(NV*1.7));
+  const cost=e.costillas&&lados===NV;
+  if(cost){
+    const costilla=(o,R,n,a,b,z0,z1)=>{for(let i=0;i<n;i++)prisma(o,giro([[R-1,-a],[R+1.4,-b],[R+1.4,b],[R-1,a]],360*i/n),[],z0,z1)};
+    costilla(tapa,Rl+2.4,Math.max(12,Math.round(Rl*.7)),2,.8,0,TAPA+falda-.01);
+    costilla(caja,Rn,Math.max(8,Math.round(Rn*.25)),3,1.4,0,alto-falda-1.5);
+  }
+  const D=Math.max(...ext.map(p=>p[0]))*2+(cost?2.8:0),D2=Math.max(...ext.map(p=>p[1]))*2+(cost?2.8:0);
+  return{caja,dentro:dentroP,tapa,arte,bandeja:ff&&SUELO+HONDO,modulo:art.modulo,letra:art.letra,alto,fuera:[D,D2,alto+TAPA],huecos:cel.length||1};
+}
+
+// ---------- maletín: bisagras y cierres con pasadores de filamento de 1,75 ----------
+// Perfiles en (u,z): u = distancia a la pared hacia fuera. El eje de giro queda a EJE de la pared.
+const RB=3.2, EJE=RB+.5, SALTO=14, OREJA=[[-9.4,-5.4],[5.4,9.4]], CENTRO=[[-5,5]];
+const arcoP=(x,y,r,g0,g1,n=14)=>Array.from({length:n+1},(_,i)=>{const a=(g0+(g1-g0)*i/n)*Math.PI/180;return[x+r*Math.cos(a),y+r*Math.sin(a)]});
+// Prisma tumbado a lo largo de x. lado=1 pared de atrás, lado=-1 pared de delante
+function prismaX(out,cont,huecos,x0,x1,Y,lado){
+  const t=[];prisma(t,cont,huecos,x0,x1);(out.partes??=[]).push(out.length);
+  for(let i=0;i<t.length;i+=3)out.push(lado*t[i+2],lado*(Y+t[i]),t[i+1]);
+}
+function orejaCaja(z,tope){ // con apoyo a 45 grados para imprimir sin soportes
+  const k=RB*Math.SQRT1_2,p=[];
+  if(tope){const dz=tope-z,g=180-Math.asin(dz/RB)*180/Math.PI;p.push([-1,tope],...arcoP(EJE,z,RB,g,-45,24))}
+  else p.push([-1,z+RB],...arcoP(EJE,z,RB,90,-45,18));
+  const zt=z-k,bajo=zt-(EJE+k+1);
+  if(bajo>=0)p.push([-1,bajo]);else p.push([EJE+k-zt,0],[-1,0]);
+  return p;
+}
+const orejaTapa=()=>[[-1,0],[EJE+RB*.41,0],[EJE+RB,RB*.59],...arcoP(EJE,RB,RB,0,180-Math.asin((TAPA-RB)/RB)*180/Math.PI,20),[-1,TAPA]];
+const agujero=(z,d)=>circulo(EJE,z,d/2,20);
+function perfilCierre(){ // origen en el pasador de abajo; arriba, pinza que entra a presión en el pasador de la tapa
+  const D=SALTO,q=.98,t=.82,u=Math.sqrt(q*q-t*t),g=Math.atan2(t,-u)*180/Math.PI,s=.4,g2=Math.asin(s/q)*180/Math.PI;
+  return[...arcoP(0,0,3,180,360,16),[3,D-7],[8.5,D-4.2],[8.5,D-3],[5.6,D-2.4],[5.6,D+1.8],[5,D+2.4],[-2.2,D+2.4],[-2.8,D+1.8],[-2.8,D+1.4],
+    ...arcoP(0,D,q,g,g2,10),[4,D+s],[4,D-s],...arcoP(0,D,q,-g2,-g,10),[-2.8,D-1.4],[-2.8,D-2.6]];
+}
+const sitios=ex=>{const x=Math.min(ex/2-17.8,ex*.32);return x>=11?[-x,x]:[0]};
+
+function cajon(e){
+  const m={...e,ex:e.largo+2*PARED,ey:e.ancho+2*PARED,r:8};
+  const ix=e.largo/2,iy=e.ancho/2,ff=conFondo(e),hu=conHucha(e),alto=SUELO+(ff?HONDO+BANDEJA:0)+e.alto+LABIO,tor=e.cierre==='tornillos',mal=e.cierre==='maletin';
+  const caja=[],dentroP=[],tapa=[],arte=[],S=0.02;
+  const fuera=contorno(m,0),int=contorno(m,PARED);
+  // postes de los tornillos, pegados a cada esquina
+  const c=m.esquina==='recta'?0:m.r-(m.esquina==='poly'?.5858*PARED:PARED),q=3.4;
+  const d=m.esquina==='poly'?Math.max(q,(q*Math.SQRT2+c)/2):Math.max(q,c-(c-q)/Math.SQRT2);
+  const postes=tor?[[1,1],[1,-1],[-1,1],[-1,-1]].map(([a,b])=>[a*(ix-d),b*(iy-d)]):[];
+  prisma(caja,fuera,[],0,SUELO);
+  prisma(caja,fuera,[int],SUELO-S,alto);
+  for(const[x,y]of postes){const z=Math.max(SUELO,alto-11);prisma(caja,circulo(x,y,4),[],SUELO-S,z);prisma(caja,circulo(x,y,4),[circulo(x,y,1.25,24)],z-S,alto)}
+  const cel=ff?interior(e,contorno(m,PARED+1.6),ix-1.6,iy-1.6,[]):interior(e,int,ix,iy,postes);
+  if(ff){ponBandeja(dentroP,contorno(m,PARED+.4),cel,e);const g=contorno(m,PARED-1);for(const[a,b]of[[1,1],[1,-1],[-1,1],[-1,-1]])prisma(caja,corta(corta(g,-a,0,-(ix-7)),0,-b,-(iy-7)),[],SUELO-S,SUELO+HONDO)}
+  else if(cel.length)prisma(dentroP,contorno(m,PARED-1),cel,SUELO-S,SUELO+e.alto*e.nivel/100);
+  const xs=mal?sitios(m.ex):[],libre=x=>xs.every(a=>Math.abs(a-x)>13);
+  // costillas exteriores
+  const cost=[];
+  if(e.costillas){
+    const lado=(L,f)=>{const util=L-2*m.r-6,n=Math.max(2,Math.round(util/24)+1);if(util<10)return;for(let i=0;i<n;i++)f(-util/2+util*i/(n-1))};
+    const X=m.ex/2,Y=m.ey/2;
+    lado(m.ex,x=>{for(const s of[1,-1]){if(mal?!libre(x):s<0&&!tor&&Math.abs(x)<12)continue;cost.push([[x-3,s*(Y-1)],[x+3,s*(Y-1)],[x+1.6,s*(Y+1.8)],[x-1.6,s*(Y+1.8)]])}});
+    lado(m.ey,y=>{for(const s of[1,-1])cost.push([[s*(X-1),y-3],[s*(X-1),y+3],[s*(X+1.8),y+1.6],[s*(X+1.8),y-1.6]])});
+  }
+  for(const p of cost)prisma(caja,p,[],0,alto-.01);
+  const mar=tor?Math.min(d+PARED+5,m.ey*.28):5,yr=iy-7,ab=-m.ey/2+mar,ar=yr-3.5,AW=m.ex-2*(tor?d+PARED+5:6),art=hu?dibujo(e,AW,ar-ab,(ar+ab)/2):dibujo(e,AW,m.ey-2*mar);
+  ponTapa(tapa,arte,fuera,art,z=>[...postes.map(([x,y])=>circulo(x,y,Math.max(1.7,3.3-z))),...(hu?[ranura(yr)]:[])],tor?[0,.3,.6,.9,1.2,1.5,TAPA]:[0,DIBUJO,TAPA]);
+  const h=mal?.35:e.holgura,fin=TAPA+(mal?2.4:LABIO-.4);
+  const cierres=[],pin=[],pinT=[],Y=m.ey/2,zh=alto+TAPA-RB,zl=zh-SALTO;
+  if(mal){
+    prisma(tapa,contorno(m,PARED+h),[contorno(m,PARED+h+1.6)],TAPA-S,fin);
+    for(const x of xs){
+      for(const[a,b]of OREJA){
+        prismaX(caja,orejaCaja(zh,alto-.01),[agujero(zh,2.1)],x+a,x+b,Y,1);
+        prismaX(caja,orejaCaja(zl),[agujero(zl,2.1)],x+a,x+b,Y,-1);
+        prismaX(tapa,orejaTapa(),[agujero(RB,2.1)],x+a,x+b,Y,-1);
+      }
+      for(const[a,b]of CENTRO)prismaX(tapa,orejaTapa(),[agujero(RB,2.4)],x+a,x+b,Y,1);
+      const f=z=>circulo(EJE,z,.87,16);
+      prismaX(pin,f(zh),[],x-9.5,x+9.5,Y,1);prismaX(pin,f(zl),[],x-9.5,x+9.5,Y,-1);prismaX(pinT,f(RB),[],x-9.5,x+9.5,Y,-1);
+      // cada cierre se imprime tumbado
+      const n=cierres.partes?.length||0;prisma(cierres,perfilCierre().map(([u,z])=>[u+n*16,z]),[circulo(n*16,0,1.05,20)],0,9.8);
+    }
+  }else if(!tor){
+    prisma(tapa,contorno(m,PARED+h),[contorno(m,PARED+h+1.6)],TAPA-S,fin);
+    const y=-m.ey/2;prisma(tapa,[[-9,y+1],[9,y+1],[9,y-2],[6,y-5],[-6,y-5],[-9,y-2]],[],0,TAPA-.01); // pestaña para abrir
+  }else{
+    const a=ix-d-5,b=iy-d-5;
+    if(a>4)for(const s of[1,-1])prisma(tapa,rect(-a,s*(iy-h)-(s>0?1.6:0),a,s*(iy-h)+(s>0?0:1.6)),[],TAPA-S,fin);
+    if(b>4)for(const s of[1,-1])prisma(tapa,rect(s*(ix-h)-(s>0?1.6:0),-b,s*(ix-h)+(s>0?0:1.6),b),[],TAPA-S,fin);
+  }
+  for(const p of cost)prisma(tapa,p.map(([x,y])=>[-x,y]),[],0,TAPA-.01);
+  const vuelo=cost.length?3.6:0;
+  return{caja,dentro:dentroP,tapa,arte,letra:art.letra,alto,maletin:mal&&{xs,Y,eje:EJE,zh,zl},cierres,pin,pinT,bandeja:ff&&SUELO+HONDO,modulo:art.modulo,fuera:[m.ex+vuelo,mal?m.ey+2*EJE+RB+8.5:m.ey+vuelo+(tor?0:cost.length?3.2:5),alto+TAPA],huecos:cel.length||1};
+}
+
+const volumen=t=>{let v=0;for(let i=0;i<t.length;i+=9){const[a,b,c,d,e,f,g,h,k]=t.slice(i,i+9);v+=a*(e*k-f*h)-b*(d*k-f*g)+c*(d*h-e*g)}return v/6};
+
+function stl(t){
+  const n=t.length/9,b=new ArrayBuffer(84+50*n),v=new DataView(b);v.setUint32(80,n,true);
+  for(let i=0;i<n;i++){const p=t.slice(i*9,i*9+9),o=84+50*i;
+    const u=[p[3]-p[0],p[4]-p[1],p[5]-p[2]],w=[p[6]-p[0],p[7]-p[1],p[8]-p[2]];
+    const N=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...N)||1;
+    N.forEach((x,j)=>v.setFloat32(o+4*j,x/l,true));p.forEach((x,j)=>v.setFloat32(o+12+4*j,x,true))}
+  return b;
+}
