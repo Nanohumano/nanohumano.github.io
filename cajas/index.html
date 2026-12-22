@@ -8,7 +8,7 @@
 <meta property="og:title" content="Cajas a tu gusto · NANOHUMANO LABS">
 <meta property="og:description" content="Haz tu caja a medida y descárgala gratis para imprimirla en 3D.">
 <meta property="og:url" content="https://nanohumano.github.io/cajas/"><meta property="og:type" content="website">
-<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=6"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=7"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -68,7 +68,7 @@ ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 <fieldset><legend>¿Qué quieres hacer?</legend><div class="fila" id="forma"></div></fieldset>
 <fieldset><legend>¿Qué vas a guardar?</legend><div class="tira" id="ideas"></div><p class="sub">Temas</p><div class="tira" id="temas"></div></fieldset>
 <fieldset><legend>Medidas por dentro (mm)</legend><div id="medidas"></div></fieldset>
-<fieldset id="p-mesa"><legend>Las tres filas</legend><p class="sub" style=margin-top:0>Fila de atrás, la alta</p><div class="fila" id="t1"></div><div class="pasos" id="p-n1" style="margin-top:8px"><span>Número de huecos</span><button type="button" class="op" id="n1-menos" aria-label="Quitar hueco: Fila de atrás, la alta">−</button><output id="n1"></output><button type="button" class="op" id="n1-mas" aria-label="Añadir hueco: Fila de atrás, la alta">+</button></div><p class="sub">Fila de en medio</p><div class="fila" id="t2"></div><div class="pasos" id="p-n2" style="margin-top:8px"><span>Número de huecos</span><button type="button" class="op" id="n2-menos" aria-label="Quitar hueco: Fila de en medio">−</button><output id="n2"></output><button type="button" class="op" id="n2-mas" aria-label="Añadir hueco: Fila de en medio">+</button></div><p class="sub">Fila de delante, la baja</p><div class="fila" id="t3"></div><div class="pasos" id="p-n3" style="margin-top:8px"><span>Número de huecos</span><button type="button" class="op" id="n3-menos" aria-label="Quitar hueco: Fila de delante, la baja">−</button><output id="n3"></output><button type="button" class="op" id="n3-mas" aria-label="Añadir hueco: Fila de delante, la baja">+</button></div><p class="nota" id="notamesa"></p></fieldset>
+<fieldset id="p-mesa"><legend>Las tres filas</legend><p class="sub" style=margin-top:0>Fila de atrás, la alta</p><div class="fila" id="t1"></div><div class="pasos" id="p-n1" style="margin-top:8px"><span>Número de huecos</span><button type="button" class="op" id="n1-menos" aria-label="Quitar hueco: Fila de atrás, la alta">−</button><output id="n1"></output><button type="button" class="op" id="n1-mas" aria-label="Añadir hueco: Fila de atrás, la alta">+</button></div><p class="sub">Fila de en medio</p><div class="fila" id="t2"></div><div class="pasos" id="p-n2" style="margin-top:8px"><span>Número de huecos</span><button type="button" class="op" id="n2-menos" aria-label="Quitar hueco: Fila de en medio">−</button><output id="n2"></output><button type="button" class="op" id="n2-mas" aria-label="Añadir hueco: Fila de en medio">+</button></div><p class="sub">Fila de delante, la baja</p><div class="fila" id="t3"></div><div class="pasos" id="p-n3" style="margin-top:8px"><span>Número de huecos</span><button type="button" class="op" id="n3-menos" aria-label="Quitar hueco: Fila de delante, la baja">−</button><output id="n3"></output><button type="button" class="op" id="n3-mas" aria-label="Añadir hueco: Fila de delante, la baja">+</button></div><p class="sub">Soporte de móvil</p><div class="fila" id="smovil"></div><p class="sub">Soporte de reloj</p><div class="fila" id="reloj"></div><p class="nota" id="notasop"></p><p class="nota" id="notamesa"></p></fieldset>
 <fieldset id="p-int"><legend>Interior</legend><div class="fila" id="interior"></div><div id="op-int">
 <div id="p-mezcla"><p class="sub">Qué pilas</p><div class="fila" id="mezcla" style="margin-bottom:8px"></div></div><div id="p-pieza"><p class="sub">Pilas</p><div class="fila" id="pilas"></div><p class="sub">Otras cosas</p><div class="fila" id="pieza"></div></div>
 <div class="pasos" id="p-cols"><span>Huecos a lo largo</span><button type="button" class="op" id="cols-menos" aria-label="Menos: Huecos a lo largo">−</button><output id="cols"></output><button type="button" class="op" id="cols-mas" aria-label="Más: Huecos a lo largo">+</button></div>
@@ -93,13 +93,13 @@ ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 <div id="ajuste"><p class="sub">Ajuste de la tapa</p><div class="fila" id="holgura"></div></div>
 <p class="nota" id="notacierre"></p></fieldset>
 <fieldset id="p-secreto"><legend>Secretos</legend><div class="fila" id="secreto"></div><p class="nota" id="notasecreto"></p></fieldset>
-<fieldset><legend>Forma</legend><div class="fila" id="esquina"></div><div id="p-cost"><p class="sub">Acabado</p><div class="fila" id="costillas"></div></div></fieldset>
+<fieldset><legend>Forma</legend><div class="fila" id="esquina"></div><div id="p-cost"><p class="sub">Textura</p><div class="fila" id="costillas"></div></div></fieldset>
 <fieldset><legend>Colores</legend><p class="sub" style="margin-top:0">Caja</p><div class="tira" id="cCaja"></div><p class="sub" id="t-ctapa">Tapa</p><div class="tira" id="cTapa"></div><p class="sub">Dibujo</p><div class="tira" id="cArte"></div><div id="p-ccierre"><p class="sub">Cierres</p><div class="tira" id="cCierre"></div></div></fieldset>
 <fieldset style="border:0"><legend>Descargar para imprimir</legend>
 <p id="aviso" role="status"></p>
 <div class="baja"><button type="button" id="b-todo">Descargar todo (3MF)</button></div>
 <p class="nota" id="notatodo"></p>
-<details><summary>Piezas sueltas en STL</summary><div class="baja"><button type="button" id="b-zip">Todos los STL juntos (ZIP)</button><button type="button" id="b-caja">Caja (STL)</button><button type="button" id="b-tapa">Tapa (STL)</button><button type="button" id="b-bandeja">Bandeja del doble fondo (STL)</button><button type="button" id="b-sueltos">Separadores (STL)</button><button type="button" id="b-cierres">Cierres (STL)</button><button type="button" id="b-arte">Dibujo en otro color (STL)</button></div></details>
+<details><summary>Piezas sueltas en STL</summary><div class="baja"><button type="button" id="b-zip">Todos los STL juntos (ZIP)</button><button type="button" id="b-caja">Caja (STL)</button><button type="button" id="b-tapa">Tapa (STL)</button><button type="button" id="b-bandeja">Bandeja del doble fondo (STL)</button><button type="button" id="b-smovil">Soporte de móvil (STL)</button><button type="button" id="b-reloj">Soporte de reloj (STL)</button><button type="button" id="b-sueltos">Separadores (STL)</button><button type="button" id="b-cierres">Cierres (STL)</button><button type="button" id="b-arte">Dibujo en otro color (STL)</button></div></details>
 <ol><li>Abre el 3MF en tu programa de impresión (Anycubic, Bambu, Orca, Cura...). Vienen todas las piezas, ya tumbadas y sin soportes.</li><li>La <span class="n-tapa">tapa</span> lleva el dibujo dentro como segunda pieza. Revisa el filamento de cada una, porque algunos programas no leen los colores.</li><li>Con un solo color, descarga las piezas sueltas y no uses la del dibujo: queda grabado.</li></ol></fieldset>
 <style>
 #consejos{list-style:none;padding:0;margin:0;display:grid;gap:10px}#consejos li{background:var(--placa);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:0;font-size:15px}#consejos b{display:block;color:var(--cian);margin-bottom:2px}
@@ -129,13 +129,13 @@ ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 </form></main>
 <script src="three.min.js?v=1"></script>
 <script src="qrcode.js?v=1"></script>
-<script src="fuentes.js?v=6"></script><script src="caja.js?v=6"></script>
+<script src="fuentes.js?v=7"></script><script src="caja.js?v=7"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
 // Café por PayPal: enlace y cantidades en euros
 const CAFE='https://paypal.me/Nanohumano',CAFES=[2,3,5];
-const BASE={mezcla:'dos',tapaF:'plana',domo:0,candado:false,material:'PLA',forma:'caja',bisagra:'doble',t1:'huecos',t2:'movil',t3:'huecos',n1:3,n2:2,n3:2,frente:40,secreto:'nada',propio:[],qrTipo:'texto',qrTexto:'',red:'',clave:'',largo:120,ancho:70,alto:30,interior:'grande',cols:3,filas:2,partes:3,celda:20,nivel:100,pieza:'aa',icono:'destornillador',texto:'Taller',letra:'redonda',cierre:'maletin',cCierre:'#8b8f94',holgura:.2,esquina:'redonda',costillas:'futuro',cCaja:'#d22f27',cTapa:'#d22f27',cArte:'#f7f4ec'};
+const BASE={reloj:false,smovil:false,mezcla:'dos',tapaF:'plana',domo:0,candado:false,material:'PLA',forma:'caja',bisagra:'doble',t1:'huecos',t2:'movil',t3:'huecos',n1:3,n2:2,n3:2,frente:40,secreto:'nada',propio:[],qrTipo:'texto',qrTexto:'',red:'',clave:'',largo:120,ancho:70,alto:30,interior:'grande',cols:3,filas:2,partes:3,celda:20,nivel:100,pieza:'aa',icono:'destornillador',texto:'Taller',letra:'redonda',cierre:'maletin',cCierre:'#8b8f94',holgura:.2,esquina:'redonda',costillas:'futuro',cCaja:'#d22f27',cTapa:'#d22f27',cArte:'#f7f4ec'};
 const IDEAS={
  'Herramientas':BASE,
  'Cofre del tesoro':{forma:'caja',largo:130,ancho:90,alto:42,domo:42,tapaF:'cofre',candado:true,cierre:'maletin',bisagra:'piano',esquina:'redonda',costillas:'hex',interior:'vacio',icono:'corona',texto:'Tesoro'},
@@ -150,7 +150,7 @@ const IDEAS={
  'Tarjetas SD':{forma:'caja',largo:60,ancho:50,alto:34,interior:'piezas',pieza:'sd',nivel:60,icono:'rayo',texto:'SD'},
  'Cartas':{forma:'caja',largo:94,ancho:69,alto:30,interior:'vacio',icono:'estrella',texto:'Cartas'},
  'Costura':{forma:'caja',largo:150,ancho:100,alto:35,interior:'largo',partes:4,nivel:100,icono:'flor',texto:'Costura'},
- 'Escritorio':{forma:'mesa',largo:170,ancho:120,alto:85,t1:'huecos',n1:3,t2:'movil',t3:'huecos',n3:2,esquina:'redonda',icono:'lapiz',texto:'Mi mesa'},
+ 'Escritorio':{forma:'mesa',largo:190,ancho:120,alto:75,t1:'lapices',smovil:true,reloj:true,costillas:'rombos',t2:'huecos',n2:3,t3:'huecos',n3:2,esquina:'redonda',icono:'lapiz',texto:'Mi mesa'},
  'Mesa de taller':{forma:'mesa',largo:190,ancho:120,alto:80,t1:'destor',t2:'alicates',t3:'puntas',esquina:'poly',icono:'destornillador',texto:'Taller'},
  'Cubeta de taller':{forma:'cubeta',largo:100,ancho:140,alto:60,interior:'rejilla',cols:3,filas:1,frente:40,esquina:'poly',costillas:'futuro',icono:'engranaje',texto:'Tuercas'},
  'Bote de botones':{forma:'bote',largo:80,alto:60,interior:'porciones',partes:4,nivel:70,esquina:'redonda',icono:'flor',texto:'Botones'},
@@ -170,7 +170,7 @@ const TEMAS={
  'Vuelta al cole':[9,10,{icono:'lapiz',texto:'Mi estuche',cCaja:'#19a7c4',cTapa:'#f5c400',cArte:'#2456b8',cCierre:'#d22f27'}],
  'Halloween':[10,31,{icono:'calabaza',texto:'Truco o trato',cCaja:'#26262a',cTapa:'#26262a',cArte:'#f07818',cCierre:'#f07818'}],
  'Cumpleaños':[0,0,{icono:'tarta',texto:'Felicidades',cCaja:'#19a7c4',cTapa:'#ee7fae',cArte:'#f7f4ec',cCierre:'#f5c400'}]};
-const LISTAS={mezcla:['dos','todas'],tapaF:['plana','cofre','facetas'],candado:[false,true],material:['PLA','PETG'],forma:['caja','bote','cubeta','mesa'],bisagra:['doble','piano','tornillo'],t1:Object.keys(FILAS),t2:Object.keys(FILAS),t3:Object.keys(FILAS),interior:Object.keys(INT),pieza:Object.keys(PIEZAS),icono:[...Object.keys(ICONOS),'propio','qr'],letra:Object.keys(FUENTES),cierre:['maletin','presion','tornillos'],holgura:[.1,.2,.3],esquina:['redonda','poly','recta','octo','capsula'],costillas:['futuro','hex',true,false],secreto:['nada','fondo','hucha','ambos'],qrTipo:['texto','wifi'],cCaja:Object.values(COL),cTapa:Object.values(COL),cArte:Object.values(COL),cCierre:Object.values(COL)};
+const LISTAS={reloj:[false,true],smovil:[false,true],mezcla:['dos','todas'],tapaF:['plana','cofre','facetas'],candado:[false,true],material:['PLA','PETG'],forma:['caja','bote','cubeta','mesa'],bisagra:['doble','piano','tornillo'],t1:Object.keys(FILAS),t2:Object.keys(FILAS),t3:Object.keys(FILAS),interior:Object.keys(INT),pieza:Object.keys(PIEZAS),icono:[...Object.keys(ICONOS),'propio','qr'],letra:Object.keys(FUENTES),cierre:['maletin','presion','tornillos'],holgura:[.1,.2,.3],esquina:['redonda','poly','recta','octo','capsula','concava','escalon'],costillas:['futuro','hex','rombos','puntos','ladrillo','estrias',true,false],secreto:['nada','fondo','hucha','ambos'],qrTipo:['texto','wifi'],cCaja:Object.values(COL),cTapa:Object.values(COL),cArte:Object.values(COL),cCierre:Object.values(COL)};
 const RANGOS={domo:[0,120],largo:[30,230],ancho:[30,230],alto:[12,150],cols:[1,10],filas:[1,10],partes:[2,8],celda:[4,60],nivel:[20,100],frente:[25,70],n1:[1,8],n2:[1,8],n3:[1,8]},TEXTOS={texto:18,qrTexto:150,red:32};
 // Lo que llega de un enlace o de otra visita se revisa: solo valores conocidos
 function sana(o){
@@ -203,6 +203,8 @@ const svg=cs=>`<svg viewBox="-1.25 -1.25 2.5 2.5"><path fill-rule="evenodd" d="$
 const pinta=[
  opciones('material',[['PLA','PLA'],['PETG','PETG']]),
  opciones('forma',[['caja','Caja'],['bote','Bote de rosca'],['cubeta','Cubeta apilable'],['mesa','Organizador de mesa']]),
+ opciones('reloj',[[false,'No'],[true,'Sí']]),
+ opciones('smovil',[[false,'No'],[true,'Sí']]),
  opciones('mezcla',[['dos','AA y AAA'],['todas','AA, AAA, 9 V y C']]),
  opciones('tapaF',[['plana','Recta'],['cofre','Cofre del tesoro'],['facetas','Cofre moderno']]),
  opciones('candado',[[false,'Sin candado'],[true,'Con argolla para candado']]),
@@ -217,11 +219,11 @@ const pinta=[
  opciones('letra',[['redonda','Redonda'],['fuerte','Fuerte'],['taller','Taller']]),
  opciones('cierre',[['maletin','Maletín con cierres'],['presion','A presión'],['tornillos','Con 4 tornillos']]),
  opciones('holgura',[[.1,'Apretada'],[.2,'Normal'],[.3,'Suelta']]),
- opciones('esquina',[['redonda','Redonda'],['poly','Low poly'],['recta','Recta'],['octo','Octogonal'],['capsula','Cápsula']]),
- opciones('costillas',[['futuro','Futurista'],['hex','Hexágonos'],[true,'Costillas'],[false,'Liso']]),
+ opciones('esquina',[['redonda','Redonda'],['poly','Low poly'],['recta','Recta'],['octo','Octogonal'],['capsula','Cápsula'],['concava','Esquina metida'],['escalon','Escalón']]),
+ opciones('costillas',[['futuro','Futurista'],['hex','Hexágonos'],['rombos','Rombos'],['puntos','Puntos'],['ladrillo','Ladrillo'],['estrias','Estrías'],[true,'Costillas'],[false,'Liso']]),
  ...['cCaja','cTapa','cArte','cCierre'].map(k=>opciones(k,Object.entries(COL).map(([n,c])=>[c,'',n]),'col'))];
 $('ideas').innerHTML=Object.keys(IDEAS).map(k=>`<button type="button" class="op">${k}</button>`).join('');
-$('ideas').onclick=x=>{const b=x.target.closest('button');if(b){const{cCaja,cTapa,cArte,cCierre,...r}=IDEAS[b.textContent];guarda();Object.assign(e,{domo:0,tapaF:'plana',candado:false},r);cambia()}};
+$('ideas').onclick=x=>{const b=x.target.closest('button');if(b){const{cCaja,cTapa,cArte,cCierre,...r}=IDEAS[b.textContent];guarda();Object.assign(e,{domo:0,tapaF:'plana',candado:false,reloj:false,smovil:false},r);cambia()}};
 $('mitad').onclick=()=>{guarda();const t=Math.min(230,Math.max(30,e.alto+e.domo));e.domo=Math.min(120,Math.round(t/2)+1);e.alto=Math.max(12,t-e.domo);cambia()}; // reparte el alto entre caja y tapa
 $('medidas').innerHTML=Object.entries(MED).map(([k,[n,a,b]])=>`<div class="med"><label for="r-${k}">${n}</label><input type="range" id="r-${k}" min="${a}" max="${b}"><input type="number" id="n-${k}" min="${a}" max="${b}" inputmode="numeric" aria-label="${n} en milímetros"></div>`).join('');
 const SL={...MED,domo:['',0,120],celda:['',4,60],nivel:['',20,100],frente:['',25,70]};
@@ -245,7 +247,7 @@ $('azar').onclick=()=>{guarda();
   const[icono,texto]=uno(n),cTapa=uno(c),lum=h=>{const v=parseInt(h.slice(1),16);return .3*(v>>16)+.59*(v>>8&255)+.11*(v&255)};
   const forma=uno(['caja','caja','bote','cubeta','mesa']),tf=()=>uno(['huecos','huecos','lapices','destor','movil','puntas']);
   Object.assign(e,{bisagra:uno(LISTAS.bisagra),tapaF:uno(['plana','cofre','facetas']),domo:uno([0,0,25,40]),candado:Math.random()<.3,t1:tf(),t2:tf(),t3:tf(),n1:uno([2,3,4]),n2:uno([1,2,3]),n3:uno([1,2,3]),forma,icono,texto,cTapa,cCaja:uno(c),cArte:uno(c.filter(x=>Math.abs(lum(x)-lum(cTapa))>75)),cCierre:uno(c),largo:forma==='bote'?entre(55,110):entre(70,150),ancho:forma==='cubeta'?entre(90,150):entre(50,100),alto:forma==='cubeta'?entre(45,80):entre(25,60),frente:uno([35,40,50]),
-    interior:forma==='cubeta'?uno(['rejilla','rejilla','grande','mosaico','panal','movil']):uno(Object.keys(INT).filter(x=>!['piezas','mezcla'].includes(x))),cols:uno([2,3,4]),filas:uno([1,2,3]),partes:uno([3,4,5,6]),celda:entre(15,30),nivel:uno([60,80,100]),letra:uno(LISTAS.letra),cierre:uno(['maletin','maletin','presion']),esquina:uno(forma==='caja'?LISTAS.esquina:['redonda','poly','recta']),costillas:uno(['futuro','futuro','hex','hex',true,false]),secreto:uno(['nada','nada','nada','fondo','hucha'])});
+    interior:forma==='cubeta'?uno(['rejilla','rejilla','grande','mosaico','panal','movil']):uno(Object.keys(INT).filter(x=>!['piezas','mezcla'].includes(x))),cols:uno([2,3,4]),filas:uno([1,2,3]),partes:uno([3,4,5,6]),celda:entre(15,30),nivel:uno([60,80,100]),letra:uno(LISTAS.letra),cierre:uno(['maletin','maletin','presion']),esquina:uno(forma==='caja'?LISTAS.esquina:forma==='bote'?['redonda','redonda','poly','recta','octo']:['redonda','poly','recta','concava','escalon']),reloj:Math.random()<.4,smovil:Math.random()<.5,costillas:uno(['futuro','futuro','hex','rombos','puntos','ladrillo','estrias',false]),secreto:uno(['nada','nada','nada','fondo','hucha'])});
   if(forma==='mesa')Object.assign(e,{largo:entre(130,190),ancho:entre(100,130),alto:entre(70,100)});
   cambia();if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const giroN=++giroId,fin=-1.95+2*Math.PI,a0=az%(2*Math.PI),t0=performance.now(),g=n=>{if(giroN!==giroId)return;const u=Math.min(1,(n-t0)/900);az=a0+(fin-a0)*(1-(1-u)**3);cuadro();if(u<1)requestAnimationFrame(g);else az=-1.95};requestAnimationFrame(g)}
 };
@@ -307,14 +309,14 @@ esc.add(new THREE.HemisphereLight(0xffffff,0x5d7387,1.9));
 const sol=new THREE.DirectionalLight(0xffffff,2.3);sol.castShadow=true;sol.shadow.mapSize.set(1024,1024);sol.shadow.bias=-.0006;sol.shadow.normalBias=.4;esc.add(sol,sol.target);
 const suelo=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),new THREE.ShadowMaterial({opacity:.42}));suelo.receiveShadow=true;esc.add(suelo);
 const malla=()=>{const m=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({roughness:.62}));m.castShadow=m.receiveShadow=true;return m};
-const mC=malla(),mT=malla(),mA=malla(),mI=malla(),mP=malla(),mQ=malla(),mL=[malla(),malla()],gT=new THREE.Group();gT.add(mT,mA,mQ);const mS=malla(),kS=malla();esc.add(mC,mI,mP,...mL,gT,mS);
+const mC=malla(),mT=malla(),mA=malla(),mI=malla(),mP=malla(),mQ=malla(),mL=[malla(),malla()],gT=new THREE.Group();gT.add(mT,mA,mQ);const mS=malla(),kS=malla(),mX=malla();esc.add(mX,mC,mI,mP,...mL,gT,mS);
 const gC=new THREE.Group(),kC=malla(),kT=malla(),kA=malla(),gE=new THREE.Group();gE.add(kT,kA);gC.add(kC,gE,kS);gC.visible=false;esc.add(gC); // segunda cubeta, para enseñar cómo se apilan
 const depie=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(-1,0,0),new THREE.Vector3(0,0,1),new THREE.Vector3(0,1,0)));
 let az=-1.95,el=.72,zoom=1,pend=false;
 const dibuja=()=>{if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;cuadro()})}};
 function cuadro(){
   if(!pieza)return;
-  const[X,Y,Z]=pieza.fuera,k=e.forma==='mesa'?0:t*t*(3-2*t);
+  const[X,Y,Z0]=pieza.fuera,Z=Z0+(pieza.extras?.length?85:0),k=e.forma==='mesa'?0:t*t*(3-2*t);
   // cerrada: sobre la caja; abierta: detrás, de pie, enseñando el dibujo
   mI.position.z=pieza.bandeja?pieza.bandeja+k*(pieza.alto*.75+6):0; // la bandeja sube para enseñar el secreto
   const M=pieza.maletin,Q=pieza.etq;gC.visible=!!pieza.cubeta&&k>.001;
@@ -387,17 +389,18 @@ function textoCabe(){
 function cambia(){
   if(e.forma==='mesa'){e.largo=Math.max(80,e.largo);e.ancho=Math.max(80,e.ancho);e.alto=Math.max(50,e.alto)}
   if(e.forma==='bote'&&e.interior==='movil')e.interior='vacio';
-  if(e.esquina==='capsula'&&e.forma!=='caja'||e.esquina==='octo'&&/cubeta|mesa/.test(e.forma))e.esquina='poly';
+  if(e.esquina==='capsula'&&/bote|cubeta/.test(e.forma)||e.esquina==='octo'&&e.forma==='cubeta'||e.forma==='bote'&&['concava','escalon'].includes(e.esquina))e.esquina='poly';
+  if(e.forma==='mesa'&&e.costillas===true)e.costillas='estrias';
   if(e.forma==='bote'&&e.costillas===true&&e.esquina!=='redonda')e.costillas='futuro';
   if(e.forma==='cubeta'){e.largo=Math.max(45,e.largo);e.ancho=Math.max(60,e.ancho);e.alto=Math.max(30,e.alto)}
   for(const k of['cols','filas','partes','n1','n2','n3']){const M=maxHuecos(k);e[k]=Math.max(k==='partes'?2:1,Math.min(M,e[k]));$(k).textContent=e[k];$(k+'-menos').disabled=e[k]<=(k==='partes'?2:1);$(k+'-mas').disabled=e[k]>=M}
   const bo=e.forma==='bote',me=e.forma==='mesa',cu=e.forma==='cubeta'||me,I=e.interior,pz=!me&&I==='piezas';
   $('p-domo').hidden=e.forma!=='caja'||e.cierre==='tornillos';$('notadomo').textContent=e.domo<6?'Tapa plana. Súbela para tener más sitio dentro.':pieza?'':'';
   $('p-mesa').hidden=!me;$('p-int').hidden=me;for(const i of[1,2,3])$('p-n'+i).hidden=e['t'+i]!=='huecos';$('abrir').hidden=me;$('p-bis').hidden=cu||bo||e.cierre!=='maletin';
-  $('interior').lastElementChild.hidden=bo;[...$('esquina').children].forEach((b,i)=>b.hidden=i===3?cu:i===4?cu||bo:false);$('costillas').children[2].hidden=bo&&e.esquina!=='redonda';$('p-frente').hidden=$('p-secreto').hidden=false;$('p-frente').hidden=!cu||me;$('p-secreto').hidden=cu;
+  $('interior').lastElementChild.hidden=bo;[...$('esquina').children].forEach((b,i)=>b.hidden=i===3?cu&&!me:i===4?cu&&!me||bo:i>4?bo:false);$('costillas').children[6].hidden=me||bo&&e.esquina!=='redonda';$('p-frente').hidden=$('p-secreto').hidden=false;$('p-frente').hidden=!cu||me;$('p-secreto').hidden=cu;
   $('t-tapa').textContent=$('t-ctapa').textContent=cu?'Etiqueta':'Tapa';document.querySelector('.n-tapa').textContent=cu?'etiqueta':'tapa';$('b-tapa').textContent=cu?'Etiqueta (STL)':'Tapa (STL)';rotulo();
   $('p-cols').hidden=$('p-filas').hidden=I!=='rejilla';$('p-partes').hidden=!['grande','largo','porciones','movil'].includes(I);$('p-pieza').hidden=!pz;$('p-mezcla').hidden=I!=='mezcla'||me;$('p-celda').hidden=!(I==='panal'||pz&&e.pieza==='medida');$('p-nivel').hidden=['vacio','movil'].includes(I)||cu&&I==='rejilla';
-  $('p-cierre').hidden=bo||cu;$('p-cost').hidden=me;$('r-ancho').parentNode.hidden=bo;$('r-ancho').parentNode.parentNode.querySelector('label').textContent=bo?'Ancho':'Largo';
+  $('p-cierre').hidden=bo||cu;$('p-cost').hidden=false;$('r-ancho').parentNode.hidden=bo;$('r-ancho').parentNode.parentNode.querySelector('label').textContent=bo?'Ancho':'Largo';
   $('esquina').children[2].textContent=bo?'Hexagonal':'Recta';
   for(const k in SL){$('r-'+k).value=e[k];$('n-'+k).value=e[k]}
   if($('texto').value!==e.texto)$('texto').value=e.texto;
@@ -405,11 +408,14 @@ function cambia(){
   pieza=construye(e);
   pon(mC,pieza.caja,e.cCaja);pon(mI,pieza.dentro,e.cCaja);mI.visible=pieza.dentro.length>0;pon(mT,pieza.tapa,e.cTapa);pon(mA,pieza.arte,e.cArte);mA.visible=pieza.arte.length>0;
   mS.visible=!!pieza.puestos;if(pieza.puestos)pon(mS,pieza.puestos,e.cArte);
+  mX.visible=!!pieza.extras?.length;if(mX.visible)pon(mX,[].concat(...pieza.extras.map(x=>x.puesto)),e.cTapa);
+  for(const k of['reloj','smovil'])$('b-'+k).hidden=!pieza.extras?.some(x=>x.id===k);
+  $('notasop').textContent=pieza.sinSitio?'Los dos soportes no caben a la vez. Ponla más larga para añadir el reloj.':pieza.extras?.length?'Los soportes salen sueltos, se imprimen de lado y encajan en la fila de atrás.':'';
   if(pieza.cubeta)[[kS,mS],[kC,mC],[kT,mT],[kA,mA]].forEach(([a,b])=>{a.geometry=b.geometry;a.material.color.copy(b.material.color);a.visible=b.visible!==false});
   if(e.forma==='caja'&&e.cierre!=='tornillos')$('notadomo').textContent=pieza.ht<8?(e.tapaF==='plana'?'Tapa plana. Súbela para tener más sitio dentro.':'Sube el alto de la tapa para que se vea la forma.'):(e.tapaF!=='plana'&&!pieza.perfil?'Con estas medidas la forma no cabe. Sube la tapa o ensancha la caja. ':'')+`La tapa suma ${Math.round(pieza.ht-TAPA)} mm por dentro: en total, ${e.alto+Math.round(pieza.ht-TAPA)} mm de alto.`;
   const M=pieza.maletin;mP.visible=mQ.visible=!!M;mL.forEach((m,i)=>m.visible=!!M&&i<M.xs.length);$('b-cierres').hidden=$('p-ccierre').hidden=!M;
   if(M){pon(mP,pieza.pin,'#55585c');pon(mQ,pieza.pinT,'#55585c');const c=[];prismaX(c,perfilCierre(),[circulo(0,0,1.05,20)],-4.9,4.9,0,-1);mL.forEach(m=>pon(m,c,e.cCierre))}
-  const g=Math.round((volumen(pieza.caja)+volumen(pieza.dentro)*(pz||me||I==='mezcla'?.45:1)+volumen(pieza.tapa)+volumen(pieza.arte)+volumen(pieza.cierres||[])+volumen(pieza.sueltos||[]))*.00124);
+  const g=Math.round((volumen(pieza.caja)+volumen(pieza.dentro)*(pz||me||I==='mezcla'?.45:1)+volumen(pieza.tapa)+volumen(pieza.arte)+volumen(pieza.cierres||[])+volumen(pieza.sueltos||[])+(pieza.extras||[]).reduce((a,x)=>a+volumen(x.malla)*.5,0))*.00124);
   $('medida').innerHTML=`Por fuera ${pieza.fuera.map(x=>Math.round(x)).join(' × ')} mm<br>Unos ${g} g de PLA`;
   $('hueco').textContent=pieza.sueltos?`${pieza.placas} separador${pieza.placas>1?'es':''} y ${pieza.guias} sitios donde ponerlos. Entran desde arriba y los cambias cuando quieras.`:I==='vacio'?'Un solo hueco, todo el espacio libre.':pz||I==='mezcla'?textoCabe():`${pieza.huecos} huecos.`;
   const tor=!bo&&!cu&&e.cierre==='tornillos';$('ajuste').hidden=cu||tor||!!M;
@@ -419,7 +425,7 @@ function cambia(){
   $('notasecreto').textContent=[qf&&(pieza.bandeja?`Debajo de la bandeja quedan ${HONDO} mm escondidos. Se levanta con un clip por el agujerito. Se imprime aparte.`:'El doble fondo no va con tornillos. Elige otro cierre.'),qh&&(pieza.hucha?'La ranura deja pasar monedas de hasta 2 €.':'Para la ranura hace falta una caja más larga.')].filter(Boolean).join(' ');
   $('notacierre').textContent=cu?'La etiqueta entra desde arriba por las guías, así puedes cambiarla cuando quieras.':bo?'La tapa cierra a rosca, con vuelta y media.':M?(pieza.candado?'La argolla admite candados con arco de hasta 7 mm. ':'')+(M.xs.length?`Cierres delante: corta ${M.xs.length*2} trozos de filamento de 1,75 mm, de unos 19 mm, como pasadores. `:'En esta medida cierra solo con el candado. ')+({doble:`Bisagra: ${M.nb} trozo${M.nb>1?'s':''} de filamento de unos 19 mm.`,piano:`Bisagra corrida, la que reparte mejor la fuerza: un solo trozo recto de unos ${M.lp} mm. También vale una varilla de 1,75.`,tornillo:`Bisagra con ${M.nb*2} tornillos autorroscantes de 3 × 12 mm, uno por cada lado. Es la más resistente. No los aprietes a tope.`}[M.tipo])+(e.bisagra!==M.tipo?' Para la de tornillos hace falta una caja más larga.':''):tor?'Usa 4 tornillos autorroscantes avellanados de 3 × 12 mm.':'La tapa entra a presión y lleva una pestaña para abrirla.';
   $('b-caja').textContent=me?'Organizador (STL)':cu?'Cubeta (STL)':bo?'Bote (STL)':'Caja (STL)';
-  if(me)$('notamesa').textContent=['Atrás','En medio','Delante'].map((t,i)=>{const k=e['t'+(i+1)],n=pieza.cabe[i];return k==='huecos'?'':`${t}: ${n?`${FILAS[k][0].toLowerCase()}, ${n}`:`no cabe ${FILAS[k][0].toLowerCase()}, agranda la medida`}.`}).filter(Boolean).join(' ');
+  if(me)$('notamesa').textContent=['Atrás','En medio','Delante'].map((t,i)=>{const k=e['t'+(i+1)],n=pieza.porFila[i];return k==='huecos'?'':`${t}: ${n?`${FILAS[k][0].toLowerCase()}, ${n}`:`no cabe ${FILAS[k][0].toLowerCase()}, agranda la medida`}.`}).filter(Boolean).join(' ');
   const av=[],lum=h=>{const v=parseInt(h.slice(1),16);return .3*(v>>16)+.59*(v>>8&255)+.11*(v&255)};
   if(e.icono==='qr'){
     const hay=e.qrTipo==='wifi'?e.red:e.qrTexto.trim();
@@ -441,8 +447,8 @@ async function entrega(b,nombre){
   else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 }
 async function baja(parte){
-  const p=parte==='bandeja'?pieza.dentro:parte==='caja'&&!pieza.bandeja?pieza.caja.concat(pieza.dentro):pieza[parte];
-  try{await entrega(new Blob([stl(p)],{type:'model/stl'}),`${{caja:e.forma==='mesa'?'organizador':e.forma,tapa:pieza.etq?'etiqueta':'tapa',cierres:'cierres',sueltos:'separadores',bandeja:'bandeja',arte:'dibujo'}[parte]}_${e.forma==='bote'?e.largo:e.largo+'x'+e.ancho}x${e.alto}.stl`)}
+  const p=parte==='bandeja'?pieza.dentro:parte==='caja'&&!pieza.bandeja?pieza.caja.concat(pieza.dentro):pieza[parte]||pieza.extras?.find(x=>x.id===parte)?.malla;
+  try{await entrega(new Blob([stl(p)],{type:'model/stl'}),`${{caja:e.forma==='mesa'?'organizador':e.forma,tapa:pieza.etq?'etiqueta':'tapa',cierres:'cierres',sueltos:'separadores',reloj:'soporte_reloj',smovil:'soporte_movil',bandeja:'bandeja',arte:'dibujo'}[parte]}_${e.forma==='bote'?e.largo:e.largo+'x'+e.ancho}x${e.alto}.stl`)}
   catch{$('aviso').textContent='No se ha descargado. Vuelve a pulsar el botón y acepta la descarga.'}
 }
 // todas las piezas de una vez
@@ -451,13 +457,14 @@ function piezas(){
   const l=[P(nom,[nom,pieza.bandeja||!pieza.dentro.length?[pieza.caja]:[pieza.caja,pieza.dentro],e.cCaja]),P(tap,[tap,[pieza.tapa],e.cTapa],...(pieza.arte.length?[['Dibujo',[pieza.arte],e.cArte]]:[]))];
   if(pieza.cierres?.length)l.push(P('Cierres',['Cierres',[pieza.cierres],e.cCierre]));
   if(pieza.sueltos)l.push(P('Separadores',['Separadores',[pieza.sueltos],e.cArte]));
+  for(const x of pieza.extras||[])l.push(P(x.nombre,[x.nombre,[x.malla],e.cTapa]));
   if(pieza.bandeja)l.push(P('Bandeja',['Bandeja',[pieza.dentro],e.cCaja]));
   return l;
 }
 const medidas=()=>`${e.forma==='bote'?e.largo:e.largo+'x'+e.ancho}x${e.alto}`,intenta=async f=>{try{await f();$('aviso').textContent=''}catch{$('aviso').textContent='No se ha descargado. Vuelve a pulsar el botón y acepta la descarga.'}};
 $('b-todo').onclick=()=>intenta(()=>entrega(modelo3mf(piezas()),`${e.forma}_${medidas()}.3mf`));
-$('b-zip').onclick=()=>intenta(()=>entrega(zip(piezas().flatMap(p=>p.partes).map(q=>[q.nombre.toLowerCase()+'.stl',stl([].concat(...q.mallas))])),`${e.forma}_${medidas()}.zip`));
-for(const p of['caja','tapa','cierres','sueltos','bandeja','arte'])$('b-'+p).onclick=()=>baja(p);
+$('b-zip').onclick=()=>intenta(()=>entrega(zip(piezas().flatMap(p=>p.partes).map(q=>[q.nombre.toLowerCase().normalize('NFD').replace(/[^a-z ]/g,'').replace(/ /g,'_')+'.stl',stl([].concat(...q.mallas))])),`${e.forma}_${medidas()}.zip`));
+for(const p of['caja','tapa','cierres','sueltos','bandeja','arte','reloj','smovil'])$('b-'+p).onclick=()=>baja(p);
 $('cafes').innerHTML=CAFES.map(n=>`<a href="${CAFE}/${n}EUR" target="_blank" rel="noopener" aria-label="Invitar con ${n} euros por PayPal">${n} €</a>`).join('');
 // ideas de la gente: por mensaje de Instagram, o por GitHub, sin servidor propio
 const SUGIERE=['Organizador de cajón','Caja para cables','Caja para mandos y consolas','Botiquín','Joyero','Caja con imanes'];
