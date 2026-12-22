@@ -8,7 +8,7 @@
 <meta property="og:title" content="Cajas a tu gusto · NANOHUMANO LABS">
 <meta property="og:description" content="Haz tu caja a medida y descárgala gratis para imprimirla en 3D.">
 <meta property="og:url" content="https://nanohumano.github.io/cajas/"><meta property="og:type" content="website">
-<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=5"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=6"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -70,7 +70,7 @@ ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 <fieldset><legend>Medidas por dentro (mm)</legend><div id="medidas"></div></fieldset>
 <fieldset id="p-mesa"><legend>Las tres filas</legend><p class="sub" style=margin-top:0>Fila de atrás, la alta</p><div class="fila" id="t1"></div><div class="pasos" id="p-n1" style="margin-top:8px"><span>Número de huecos</span><button type="button" class="op" id="n1-menos" aria-label="Quitar hueco: Fila de atrás, la alta">−</button><output id="n1"></output><button type="button" class="op" id="n1-mas" aria-label="Añadir hueco: Fila de atrás, la alta">+</button></div><p class="sub">Fila de en medio</p><div class="fila" id="t2"></div><div class="pasos" id="p-n2" style="margin-top:8px"><span>Número de huecos</span><button type="button" class="op" id="n2-menos" aria-label="Quitar hueco: Fila de en medio">−</button><output id="n2"></output><button type="button" class="op" id="n2-mas" aria-label="Añadir hueco: Fila de en medio">+</button></div><p class="sub">Fila de delante, la baja</p><div class="fila" id="t3"></div><div class="pasos" id="p-n3" style="margin-top:8px"><span>Número de huecos</span><button type="button" class="op" id="n3-menos" aria-label="Quitar hueco: Fila de delante, la baja">−</button><output id="n3"></output><button type="button" class="op" id="n3-mas" aria-label="Añadir hueco: Fila de delante, la baja">+</button></div><p class="nota" id="notamesa"></p></fieldset>
 <fieldset id="p-int"><legend>Interior</legend><div class="fila" id="interior"></div><div id="op-int">
-<div id="p-pieza"><p class="sub">Pilas</p><div class="fila" id="pilas"></div><p class="sub">Otras cosas</p><div class="fila" id="pieza"></div></div>
+<div id="p-mezcla"><p class="sub">Qué pilas</p><div class="fila" id="mezcla" style="margin-bottom:8px"></div></div><div id="p-pieza"><p class="sub">Pilas</p><div class="fila" id="pilas"></div><p class="sub">Otras cosas</p><div class="fila" id="pieza"></div></div>
 <div class="pasos" id="p-cols"><span>Huecos a lo largo</span><button type="button" class="op" id="cols-menos" aria-label="Menos: Huecos a lo largo">−</button><output id="cols"></output><button type="button" class="op" id="cols-mas" aria-label="Más: Huecos a lo largo">+</button></div>
 <div class="pasos" id="p-filas"><span>Huecos a lo ancho</span><button type="button" class="op" id="filas-menos" aria-label="Menos: Huecos a lo ancho">−</button><output id="filas"></output><button type="button" class="op" id="filas-mas" aria-label="Más: Huecos a lo ancho">+</button></div>
 <div class="pasos" id="p-partes"><span>Número de divisiones</span><button type="button" class="op" id="partes-menos" aria-label="Menos: Número de divisiones">−</button><output id="partes"></output><button type="button" class="op" id="partes-mas" aria-label="Más: Número de divisiones">+</button></div>
@@ -86,7 +86,10 @@ ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 <p class="sub"><label for="texto">Texto</label></p><input type="text" id="texto" maxlength="18" autocomplete="off" placeholder="Tu nombre, por ejemplo">
 <p class="sub">Letra</p><div class="fila" id="letra"></div>
 <div id="p-cierre"><p class="sub">Cierre</p><div class="fila" id="cierre"></div></div>
-<div id="p-bis"><p class="sub">Bisagra</p><div class="fila" id="bisagra"></div></div>
+<div id="p-domo"><p class="sub">Forma de la tapa</p><div class="fila" id="tapaF"></div>
+<div class="med" id="p-dalto" style="margin-top:8px"><label for="r-domo">Alto</label><input type="range" id="r-domo" min="0" max="120"><input type="number" id="n-domo" min="0" max="120" inputmode="numeric" aria-label="Alto de la tapa en milímetros"></div>
+<button type="button" class="op" id="mitad">Abrir por la mitad</button><p class="nota" id="notadomo"></p></div>
+<div id="p-bis"><p class="sub">Bisagra</p><div class="fila" id="bisagra"></div><p class="sub">Candado</p><div class="fila" id="candado"></div></div>
 <div id="ajuste"><p class="sub">Ajuste de la tapa</p><div class="fila" id="holgura"></div></div>
 <p class="nota" id="notacierre"></p></fieldset>
 <fieldset id="p-secreto"><legend>Secretos</legend><div class="fila" id="secreto"></div><p class="nota" id="notasecreto"></p></fieldset>
@@ -126,18 +129,22 @@ ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 </form></main>
 <script src="three.min.js?v=1"></script>
 <script src="qrcode.js?v=1"></script>
-<script src="fuentes.js?v=5"></script><script src="caja.js?v=5"></script>
+<script src="fuentes.js?v=6"></script><script src="caja.js?v=6"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
 // Café por PayPal: enlace y cantidades en euros
 const CAFE='https://paypal.me/Nanohumano',CAFES=[2,3,5];
-const BASE={material:'PLA',forma:'caja',bisagra:'doble',t1:'huecos',t2:'movil',t3:'huecos',n1:3,n2:2,n3:2,frente:40,secreto:'nada',propio:[],qrTipo:'texto',qrTexto:'',red:'',clave:'',largo:120,ancho:70,alto:30,interior:'grande',cols:3,filas:2,partes:3,celda:20,nivel:100,pieza:'aa',icono:'destornillador',texto:'Taller',letra:'redonda',cierre:'maletin',cCierre:'#8b8f94',holgura:.2,esquina:'redonda',costillas:'futuro',cCaja:'#d22f27',cTapa:'#d22f27',cArte:'#f7f4ec'};
+const BASE={mezcla:'dos',tapaF:'plana',domo:0,candado:false,material:'PLA',forma:'caja',bisagra:'doble',t1:'huecos',t2:'movil',t3:'huecos',n1:3,n2:2,n3:2,frente:40,secreto:'nada',propio:[],qrTipo:'texto',qrTexto:'',red:'',clave:'',largo:120,ancho:70,alto:30,interior:'grande',cols:3,filas:2,partes:3,celda:20,nivel:100,pieza:'aa',icono:'destornillador',texto:'Taller',letra:'redonda',cierre:'maletin',cCierre:'#8b8f94',holgura:.2,esquina:'redonda',costillas:'futuro',cCaja:'#d22f27',cTapa:'#d22f27',cArte:'#f7f4ec'};
 const IDEAS={
  'Herramientas':BASE,
+ 'Cofre del tesoro':{forma:'caja',largo:130,ancho:90,alto:42,domo:42,tapaF:'cofre',candado:true,cierre:'maletin',bisagra:'piano',esquina:'redonda',costillas:'hex',interior:'vacio',icono:'corona',texto:'Tesoro'},
+ 'Cofre moderno':{forma:'caja',largo:140,ancho:95,alto:45,domo:38,tapaF:'facetas',candado:true,cierre:'maletin',bisagra:'doble',esquina:'poly',costillas:'futuro',interior:'grande',icono:'rayo',texto:''},
  'Tornillos':{forma:'caja',largo:140,ancho:90,alto:22,interior:'rejilla',cols:4,filas:3,nivel:100,icono:'engranaje',texto:'Tornillos'},
  'Pilas AA':{forma:'caja',largo:92,ancho:58,alto:54,interior:'piezas',pieza:'aa',nivel:60,icono:'pila',texto:'AA'},
- 'Pilas variadas':{forma:'caja',largo:120,ancho:100,alto:54,interior:'mezcla',nivel:55,cierre:'maletin',esquina:'redonda',costillas:'futuro',icono:'pila',texto:'Pilas'},
+ 'Pilas AAA':{forma:'caja',largo:92,ancho:58,alto:46,interior:'piezas',pieza:'aaa',nivel:60,cierre:'maletin',icono:'pila',texto:'AAA'},
+ 'AA y AAA':{forma:'caja',largo:110,ancho:72,alto:52,interior:'mezcla',mezcla:'dos',nivel:60,cierre:'maletin',icono:'pila',texto:'AA + AAA'},
+ 'Pilas variadas':{forma:'caja',largo:120,ancho:100,alto:54,interior:'mezcla',mezcla:'todas',nivel:55,cierre:'maletin',esquina:'redonda',costillas:'futuro',icono:'pila',texto:'Pilas'},
  'Pilas de botón':{forma:'caja',largo:80,ancho:50,alto:24,interior:'piezas',pieza:'cr2032',nivel:50,cierre:'tornillos',icono:'pila',texto:'CR2032'},
  'Puntas':{forma:'caja',largo:90,ancho:40,alto:28,interior:'piezas',pieza:'puntas',nivel:50,icono:'destornillador',texto:'Puntas'},
  'Tarjetas SD':{forma:'caja',largo:60,ancho:50,alto:34,interior:'piezas',pieza:'sd',nivel:60,icono:'rayo',texto:'SD'},
@@ -163,8 +170,8 @@ const TEMAS={
  'Vuelta al cole':[9,10,{icono:'lapiz',texto:'Mi estuche',cCaja:'#19a7c4',cTapa:'#f5c400',cArte:'#2456b8',cCierre:'#d22f27'}],
  'Halloween':[10,31,{icono:'calabaza',texto:'Truco o trato',cCaja:'#26262a',cTapa:'#26262a',cArte:'#f07818',cCierre:'#f07818'}],
  'Cumpleaños':[0,0,{icono:'tarta',texto:'Felicidades',cCaja:'#19a7c4',cTapa:'#ee7fae',cArte:'#f7f4ec',cCierre:'#f5c400'}]};
-const LISTAS={material:['PLA','PETG'],forma:['caja','bote','cubeta','mesa'],bisagra:['doble','piano','tornillo'],t1:Object.keys(FILAS),t2:Object.keys(FILAS),t3:Object.keys(FILAS),interior:Object.keys(INT),pieza:Object.keys(PIEZAS),icono:[...Object.keys(ICONOS),'propio','qr'],letra:Object.keys(FUENTES),cierre:['maletin','presion','tornillos'],holgura:[.1,.2,.3],esquina:['redonda','poly','recta','octo','capsula'],costillas:['futuro','hex',true,false],secreto:['nada','fondo','hucha','ambos'],qrTipo:['texto','wifi'],cCaja:Object.values(COL),cTapa:Object.values(COL),cArte:Object.values(COL),cCierre:Object.values(COL)};
-const RANGOS={largo:[30,230],ancho:[30,230],alto:[12,150],cols:[1,10],filas:[1,10],partes:[2,8],celda:[4,60],nivel:[20,100],frente:[25,70],n1:[1,8],n2:[1,8],n3:[1,8]},TEXTOS={texto:18,qrTexto:150,red:32};
+const LISTAS={mezcla:['dos','todas'],tapaF:['plana','cofre','facetas'],candado:[false,true],material:['PLA','PETG'],forma:['caja','bote','cubeta','mesa'],bisagra:['doble','piano','tornillo'],t1:Object.keys(FILAS),t2:Object.keys(FILAS),t3:Object.keys(FILAS),interior:Object.keys(INT),pieza:Object.keys(PIEZAS),icono:[...Object.keys(ICONOS),'propio','qr'],letra:Object.keys(FUENTES),cierre:['maletin','presion','tornillos'],holgura:[.1,.2,.3],esquina:['redonda','poly','recta','octo','capsula'],costillas:['futuro','hex',true,false],secreto:['nada','fondo','hucha','ambos'],qrTipo:['texto','wifi'],cCaja:Object.values(COL),cTapa:Object.values(COL),cArte:Object.values(COL),cCierre:Object.values(COL)};
+const RANGOS={domo:[0,120],largo:[30,230],ancho:[30,230],alto:[12,150],cols:[1,10],filas:[1,10],partes:[2,8],celda:[4,60],nivel:[20,100],frente:[25,70],n1:[1,8],n2:[1,8],n3:[1,8]},TEXTOS={texto:18,qrTexto:150,red:32};
 // Lo que llega de un enlace o de otra visita se revisa: solo valores conocidos
 function sana(o){
   const s={...BASE};if(!o||typeof o!=='object')return s;
@@ -189,13 +196,16 @@ function ajustaPilas(){
 const opciones=(id,lista,clase='op',k=id)=>{ // lista: [valor, contenido, nombre]
   const c=$(id);
   c.innerHTML=lista.map(([v,h,n],i)=>`<button type="button" class="${clase}" data-i="${i}"${n?` aria-label="${n}" title="${n}"`:''}${clase==='col'?` style="background:${v}"`:''}>${h}</button>`).join('');
-  c.onclick=x=>{const b=x.target.closest('button');if(b){const v=lista[b.dataset.i][0];if(id==='icono'&&v==='qr'&&e.icono!=='qr'){e.cTapa=COL.Blanco;e.cArte=COL.Negro}e[k]=v;if(k==='pieza'||k==='interior')ajustaPilas();cambia()}};
+  c.onclick=x=>{const b=x.target.closest('button');if(b){const v=lista[b.dataset.i][0];if(id==='icono'&&v==='qr'&&e.icono!=='qr'){e.cTapa=COL.Blanco;e.cArte=COL.Negro}e[k]=v;if(k==='pieza'||k==='interior')ajustaPilas();if(k==='tapaF'&&v!=='plana'&&e.domo<30)e.domo=35;cambia()}};
   return()=>[...c.children].forEach((b,i)=>b.setAttribute('aria-pressed',e[k]===lista[i][0]));
 };
 const svg=cs=>`<svg viewBox="-1.25 -1.25 2.5 2.5"><path fill-rule="evenodd" d="${cs.map(c=>'M'+c.map(([x,y])=>x.toFixed(2)+' '+(-y).toFixed(2)).join('L')+'Z').join('')}"/></svg>`;
 const pinta=[
  opciones('material',[['PLA','PLA'],['PETG','PETG']]),
  opciones('forma',[['caja','Caja'],['bote','Bote de rosca'],['cubeta','Cubeta apilable'],['mesa','Organizador de mesa']]),
+ opciones('mezcla',[['dos','AA y AAA'],['todas','AA, AAA, 9 V y C']]),
+ opciones('tapaF',[['plana','Recta'],['cofre','Cofre del tesoro'],['facetas','Cofre moderno']]),
+ opciones('candado',[[false,'Sin candado'],[true,'Con argolla para candado']]),
  opciones('bisagra',[['doble','Doble'],['piano','Corrida'],['tornillo','Con tornillos']]),
  ...['t1','t2','t3'].map(k=>opciones(k,Object.entries(FILAS).map(([a,b])=>[a,b[0]]))),
  opciones('interior',Object.entries(INT)),
@@ -211,9 +221,10 @@ const pinta=[
  opciones('costillas',[['futuro','Futurista'],['hex','Hexágonos'],[true,'Costillas'],[false,'Liso']]),
  ...['cCaja','cTapa','cArte','cCierre'].map(k=>opciones(k,Object.entries(COL).map(([n,c])=>[c,'',n]),'col'))];
 $('ideas').innerHTML=Object.keys(IDEAS).map(k=>`<button type="button" class="op">${k}</button>`).join('');
-$('ideas').onclick=x=>{const b=x.target.closest('button');if(b){const{cCaja,cTapa,cArte,cCierre,...r}=IDEAS[b.textContent];guarda();Object.assign(e,r);cambia()}};
+$('ideas').onclick=x=>{const b=x.target.closest('button');if(b){const{cCaja,cTapa,cArte,cCierre,...r}=IDEAS[b.textContent];guarda();Object.assign(e,{domo:0,tapaF:'plana',candado:false},r);cambia()}};
+$('mitad').onclick=()=>{guarda();const t=Math.min(230,Math.max(30,e.alto+e.domo));e.domo=Math.min(120,Math.round(t/2)+1);e.alto=Math.max(12,t-e.domo);cambia()}; // reparte el alto entre caja y tapa
 $('medidas').innerHTML=Object.entries(MED).map(([k,[n,a,b]])=>`<div class="med"><label for="r-${k}">${n}</label><input type="range" id="r-${k}" min="${a}" max="${b}"><input type="number" id="n-${k}" min="${a}" max="${b}" inputmode="numeric" aria-label="${n} en milímetros"></div>`).join('');
-const SL={...MED,celda:['',4,60],nivel:['',20,100],frente:['',25,70]};
+const SL={...MED,domo:['',0,120],celda:['',4,60],nivel:['',20,100],frente:['',25,70]};
 for(const k in SL){
   $('r-'+k).oninput=x=>{e[k]=+x.target.value;cambia()};
   $('n-'+k).onchange=x=>{const[,a,b]=SL[k];e[k]=Math.min(b,Math.max(a,Math.round(+x.target.value)||a));cambia()};
@@ -233,7 +244,7 @@ $('azar').onclick=()=>{guarda();
   const c=Object.values(COL),n=[['estrella','Tesoros'],['corazon','Recuerdos'],['rayo','Peligro'],['engranaje','Inventos'],['huella','Premios'],['flor','Semillas'],['corona','Joyas'],['regalo','Sorpresa'],['pila','Energía'],['lapiz','Ideas'],['calabaza','Bu'],['casa','Llaves'],['senal','Antenas'],['destornillador','Chapuzas']];
   const[icono,texto]=uno(n),cTapa=uno(c),lum=h=>{const v=parseInt(h.slice(1),16);return .3*(v>>16)+.59*(v>>8&255)+.11*(v&255)};
   const forma=uno(['caja','caja','bote','cubeta','mesa']),tf=()=>uno(['huecos','huecos','lapices','destor','movil','puntas']);
-  Object.assign(e,{bisagra:uno(LISTAS.bisagra),t1:tf(),t2:tf(),t3:tf(),n1:uno([2,3,4]),n2:uno([1,2,3]),n3:uno([1,2,3]),forma,icono,texto,cTapa,cCaja:uno(c),cArte:uno(c.filter(x=>Math.abs(lum(x)-lum(cTapa))>75)),cCierre:uno(c),largo:forma==='bote'?entre(55,110):entre(70,150),ancho:forma==='cubeta'?entre(90,150):entre(50,100),alto:forma==='cubeta'?entre(45,80):entre(25,60),frente:uno([35,40,50]),
+  Object.assign(e,{bisagra:uno(LISTAS.bisagra),tapaF:uno(['plana','cofre','facetas']),domo:uno([0,0,25,40]),candado:Math.random()<.3,t1:tf(),t2:tf(),t3:tf(),n1:uno([2,3,4]),n2:uno([1,2,3]),n3:uno([1,2,3]),forma,icono,texto,cTapa,cCaja:uno(c),cArte:uno(c.filter(x=>Math.abs(lum(x)-lum(cTapa))>75)),cCierre:uno(c),largo:forma==='bote'?entre(55,110):entre(70,150),ancho:forma==='cubeta'?entre(90,150):entre(50,100),alto:forma==='cubeta'?entre(45,80):entre(25,60),frente:uno([35,40,50]),
     interior:forma==='cubeta'?uno(['rejilla','rejilla','grande','mosaico','panal','movil']):uno(Object.keys(INT).filter(x=>!['piezas','mezcla'].includes(x))),cols:uno([2,3,4]),filas:uno([1,2,3]),partes:uno([3,4,5,6]),celda:entre(15,30),nivel:uno([60,80,100]),letra:uno(LISTAS.letra),cierre:uno(['maletin','maletin','presion']),esquina:uno(forma==='caja'?LISTAS.esquina:['redonda','poly','recta']),costillas:uno(['futuro','futuro','hex','hex',true,false]),secreto:uno(['nada','nada','nada','fondo','hucha'])});
   if(forma==='mesa')Object.assign(e,{largo:entre(130,190),ancho:entre(100,130),alto:entre(70,100)});
   cambia();if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const giroN=++giroId,fin=-1.95+2*Math.PI,a0=az%(2*Math.PI),t0=performance.now(),g=n=>{if(giroN!==giroId)return;const u=Math.min(1,(n-t0)/900);az=a0+(fin-a0)*(1-(1-u)**3);cuadro();if(u<1)requestAnimationFrame(g);else az=-1.95};requestAnimationFrame(g)}
@@ -309,11 +320,11 @@ function cuadro(){
   const M=pieza.maletin,Q=pieza.etq;gC.visible=!!pieza.cubeta&&k>.001;
   if(Q){gT.quaternion.copy(depie);gT.position.set(0,Q.y,Q.z);gE.quaternion.copy(depie);gE.position.copy(gT.position);gC.position.z=pieza.alto+(1-k)*Z*1.2}
   else if(M){ // gira sobre la bisagra; antes se sueltan los cierres
-    const w=Math.max(0,(k-.25)/.75)*1.85,dy=-(M.Y+M.eje),dz=pieza.alto+TAPA-M.zh;
+    const w=Math.max(0,(k-.25)/.75)*1.85,dy=-(M.Y+M.eje),dz=pieza.alto+pieza.ht-M.zh;
     gT.rotation.set(-w,Math.PI,0,'XYZ');
     gT.position.set(0,M.Y+M.eje+dy*Math.cos(w)+dz*Math.sin(w),M.zh-dy*Math.sin(w)+dz*Math.cos(w));
     mL.forEach((m,i)=>{m.position.set(M.xs[i]||0,-(M.Y+M.eje),M.zl);m.rotation.x=Math.min(1,k/.35)*1.3});
-  }else{gT.rotation.set(k*1.05,Math.PI,0,'XYZ');gT.position.set(0,k*(Y*.86+8),pieza.alto+TAPA+k*Y*.34)}
+  }else{gT.rotation.set(k*1.05,Math.PI,0,'XYZ');gT.position.set(0,k*(Y*.86+8),pieza.alto+(pieza.ht||TAPA)+k*Y*.34)}
   const rad=(Q?Math.hypot(X,Y,Z*(1+k)):Math.hypot(X,Y*(1+.55*k),Z*(1+.3*k)))/2,a=cam.aspect,f=Math.tan(16*Math.PI/180)*Math.min(1,a);
   const D=rad/f*(1.2+.26*k)*zoom,cx=Q?0:k*Y*.38,cz=Q?Z*(.45+.5*k):Z*.45+k*Y*.24;
   cam.position.set(D*Math.cos(el)*Math.cos(az),cx+D*Math.cos(el)*Math.sin(az),cz+D*Math.sin(el));cam.lookAt(0,cx,cz);
@@ -349,13 +360,14 @@ const CONSEJOS=[
  [m=>m.presion,'Si la tapa no entra','Elige el ajuste «Suelta» y repite solo la tapa. Si baila, prueba con «Apretada».'],
  [m=>m.maletin,'Cierres que duran más','Imprímelos en PETG y tumbados: dobla mejor que el PLA. Calienta un poco las puntas de los pasadores de filamento para que no se salgan.'],
  [m=>m.apila,'No la cargues de más','Apila solo cubetas de la misma medida y pon abajo las que más pesan.'],
+ [m=>m.candado,'El candado ayuda, pero no es una caja fuerte','Es plástico: evita que la abran por curiosidad, no un robo. No guardes dentro medicinas ni nada peligroso pensando que está a salvo de los niños.'],
  [m=>m.fondo,'El doble fondo no es una caja fuerte','Sirve para esconder cosas pequeñas, no para proteger algo de valor.'],
  [m=>m.qr,'Prueba el QR antes de regalarla','Léelo con dos móviles distintos. Funciona mejor oscuro sobre una tapa clara y mate.'],
  [()=>1,'Lejos del calor','No dejes el PLA en el coche al sol, porque se deforma. Para eso, usa PETG.'],
  [()=>1,'No es estanca','Para el barco, la playa o la lluvia, mete lo delicado en una bolsa con cierre.']];
 const TAG='nanohumanolab-21',amz=q=>'https://www.amazon.es/s?k='+encodeURIComponent(q)+'&tag='+TAG;
 function ayudas(){
-  const M=pieza.maletin,caja=e.forma==='caja',I=e.interior,pl=e.forma!=='mesa'&&(I==='mezcla'||I==='piezas'&&!!PILAS[e.pieza]),m={bote:e.forma==='bote',apila:e.forma==='cubeta',maletin:!!M,presion:caja&&e.cierre==='presion',fondo:!!pieza.bandeja,qr:e.icono==='qr',pilas:e.icono==='pila'||pl&&!BOTON.includes(e.pieza),boton:pl&&I==='piezas'&&BOTON.includes(e.pieza),litio:pl&&I==='piezas'&&LITIO.includes(e.pieza)};
+  const M=pieza.maletin,caja=e.forma==='caja',I=e.interior,pl=e.forma!=='mesa'&&(I==='mezcla'||I==='piezas'&&!!PILAS[e.pieza]),m={candado:!!pieza.candado,bote:e.forma==='bote',apila:e.forma==='cubeta',maletin:!!M,presion:caja&&e.cierre==='presion',fondo:!!pieza.bandeja,qr:e.icono==='qr',pilas:e.icono==='pila'||pl&&!BOTON.includes(e.pieza),boton:pl&&I==='piezas'&&BOTON.includes(e.pieza),litio:pl&&I==='piezas'&&LITIO.includes(e.pieza)};
   $('consejos').innerHTML=CONSEJOS.filter(c=>c[0](m)).map(c=>`<li><b>${c[1]}</b>${c[2]}</li>`).join('');
   const nom=Object.fromEntries(Object.entries(COL).map(([n,c])=>[c,n.toLowerCase()])),cs=[...new Set([e.cCaja,e.cTapa,...(pieza.arte.length?[e.cArte]:[])])];
   const l=cs.map(c=>[c,`Filamento PLA ${nom[c]}, 1 kg`,'Uno de los colores de tu diseño',`filamento PLA ${nom[c]} 1.75 1kg`]);
@@ -363,12 +375,13 @@ function ayudas(){
   if(M?.tipo==='tornillo'||caja&&e.cierre==='tornillos')l.push(['#26262a','Tornillos autorroscantes 3 × 12 mm','Avellanados, para esta caja','tornillos autorroscantes avellanados 3x12 mm negro']);
   const a=(q,c,n)=>`<a href="${amz(q)}" target="_blank" rel="sponsored nofollow noopener"><i style="background:${c}"></i>${n}</a>`;
   $('paleta').innerHTML=Object.entries(COL).map(([n,c])=>a(`filamento ${e.material} ${n.toLowerCase()} 1.75 1kg`,c,n)).join('')+a(`pack filamento ${e.material} varios colores 1.75`,'conic-gradient(#d22f27,#f5c400,#2f9e4f,#19a7c4,#7a3fa8,#d22f27)','Pack');
+  if(pieza.candado)l.push(['#c9a13b','Candado pequeño','Con el arco de hasta 7 mm','candado pequeño arco 5 mm']);
   $('compras').innerHTML=l.map(([c,n,d,q])=>`<a href="${amz(q)}" target="_blank" rel="sponsored nofollow noopener"><i style="background:${c}"></i><span>${n}<small>${d}</small></span><em>Ver en Amazon</em></a>`).join('');
 }
 function textoCabe(){
   const c=pieza.cabe;if(!c?.n)return'No cabe ninguna. Agranda la caja.';
   if(c.cuenta)return'Caben '+Object.entries(c.cuenta).map(([k,n])=>`${n} de ${PILAS[k][0]}`).join(', ').replace(/, ([^,]*)$/,' y $1')+'.';
-  const P=PILAS[e.pieza],corta=P&&e.forma!=='cubeta'&&e.alto<P[5]+1;
+  const P=PILAS[e.pieza],corta=P&&e.forma!=='cubeta'&&e.alto+(pieza.ht>8?pieza.ht-TAPA:0)<P[5]+1;
   return`${c.n>1?'Caben':'Cabe'} ${c.n}.`+(P?` Cada pila mide ${String(P[5]).replace('.',',')} mm de alto.`:'')+(corta?` Con ${e.alto} mm no cierra la tapa: pon al menos ${Math.ceil(P[5]+1.5)}.`:'');
 }
 function cambia(){
@@ -379,10 +392,11 @@ function cambia(){
   if(e.forma==='cubeta'){e.largo=Math.max(45,e.largo);e.ancho=Math.max(60,e.ancho);e.alto=Math.max(30,e.alto)}
   for(const k of['cols','filas','partes','n1','n2','n3']){const M=maxHuecos(k);e[k]=Math.max(k==='partes'?2:1,Math.min(M,e[k]));$(k).textContent=e[k];$(k+'-menos').disabled=e[k]<=(k==='partes'?2:1);$(k+'-mas').disabled=e[k]>=M}
   const bo=e.forma==='bote',me=e.forma==='mesa',cu=e.forma==='cubeta'||me,I=e.interior,pz=!me&&I==='piezas';
+  $('p-domo').hidden=e.forma!=='caja'||e.cierre==='tornillos';$('notadomo').textContent=e.domo<6?'Tapa plana. Súbela para tener más sitio dentro.':pieza?'':'';
   $('p-mesa').hidden=!me;$('p-int').hidden=me;for(const i of[1,2,3])$('p-n'+i).hidden=e['t'+i]!=='huecos';$('abrir').hidden=me;$('p-bis').hidden=cu||bo||e.cierre!=='maletin';
   $('interior').lastElementChild.hidden=bo;[...$('esquina').children].forEach((b,i)=>b.hidden=i===3?cu:i===4?cu||bo:false);$('costillas').children[2].hidden=bo&&e.esquina!=='redonda';$('p-frente').hidden=$('p-secreto').hidden=false;$('p-frente').hidden=!cu||me;$('p-secreto').hidden=cu;
   $('t-tapa').textContent=$('t-ctapa').textContent=cu?'Etiqueta':'Tapa';document.querySelector('.n-tapa').textContent=cu?'etiqueta':'tapa';$('b-tapa').textContent=cu?'Etiqueta (STL)':'Tapa (STL)';rotulo();
-  $('p-cols').hidden=$('p-filas').hidden=I!=='rejilla';$('p-partes').hidden=!['grande','largo','porciones','movil'].includes(I);$('p-pieza').hidden=!pz;$('p-celda').hidden=!(I==='panal'||pz&&e.pieza==='medida');$('p-nivel').hidden=['vacio','movil'].includes(I)||cu&&I==='rejilla';
+  $('p-cols').hidden=$('p-filas').hidden=I!=='rejilla';$('p-partes').hidden=!['grande','largo','porciones','movil'].includes(I);$('p-pieza').hidden=!pz;$('p-mezcla').hidden=I!=='mezcla'||me;$('p-celda').hidden=!(I==='panal'||pz&&e.pieza==='medida');$('p-nivel').hidden=['vacio','movil'].includes(I)||cu&&I==='rejilla';
   $('p-cierre').hidden=bo||cu;$('p-cost').hidden=me;$('r-ancho').parentNode.hidden=bo;$('r-ancho').parentNode.parentNode.querySelector('label').textContent=bo?'Ancho':'Largo';
   $('esquina').children[2].textContent=bo?'Hexagonal':'Recta';
   for(const k in SL){$('r-'+k).value=e[k];$('n-'+k).value=e[k]}
@@ -392,6 +406,7 @@ function cambia(){
   pon(mC,pieza.caja,e.cCaja);pon(mI,pieza.dentro,e.cCaja);mI.visible=pieza.dentro.length>0;pon(mT,pieza.tapa,e.cTapa);pon(mA,pieza.arte,e.cArte);mA.visible=pieza.arte.length>0;
   mS.visible=!!pieza.puestos;if(pieza.puestos)pon(mS,pieza.puestos,e.cArte);
   if(pieza.cubeta)[[kS,mS],[kC,mC],[kT,mT],[kA,mA]].forEach(([a,b])=>{a.geometry=b.geometry;a.material.color.copy(b.material.color);a.visible=b.visible!==false});
+  if(e.forma==='caja'&&e.cierre!=='tornillos')$('notadomo').textContent=pieza.ht<8?(e.tapaF==='plana'?'Tapa plana. Súbela para tener más sitio dentro.':'Sube el alto de la tapa para que se vea la forma.'):(e.tapaF!=='plana'&&!pieza.perfil?'Con estas medidas la forma no cabe. Sube la tapa o ensancha la caja. ':'')+`La tapa suma ${Math.round(pieza.ht-TAPA)} mm por dentro: en total, ${e.alto+Math.round(pieza.ht-TAPA)} mm de alto.`;
   const M=pieza.maletin;mP.visible=mQ.visible=!!M;mL.forEach((m,i)=>m.visible=!!M&&i<M.xs.length);$('b-cierres').hidden=$('p-ccierre').hidden=!M;
   if(M){pon(mP,pieza.pin,'#55585c');pon(mQ,pieza.pinT,'#55585c');const c=[];prismaX(c,perfilCierre(),[circulo(0,0,1.05,20)],-4.9,4.9,0,-1);mL.forEach(m=>pon(m,c,e.cCierre))}
   const g=Math.round((volumen(pieza.caja)+volumen(pieza.dentro)*(pz||me||I==='mezcla'?.45:1)+volumen(pieza.tapa)+volumen(pieza.arte)+volumen(pieza.cierres||[])+volumen(pieza.sueltos||[]))*.00124);
@@ -402,7 +417,7 @@ function cambia(){
   $('p-propio').hidden=e.icono!=='propio';$('p-corte').hidden=$('l-invertir').hidden=!foto;$('p-qr').hidden=e.icono!=='qr';$('q-texto').hidden=e.qrTipo!=='texto';$('q-wifi').hidden=e.qrTipo!=='wifi';$('b-bandeja').hidden=!pieza.bandeja;$('b-sueltos').hidden=!pieza.sueltos;
   const qf=/fondo|ambos/.test(e.secreto),qh=/hucha|ambos/.test(e.secreto);
   $('notasecreto').textContent=[qf&&(pieza.bandeja?`Debajo de la bandeja quedan ${HONDO} mm escondidos. Se levanta con un clip por el agujerito. Se imprime aparte.`:'El doble fondo no va con tornillos. Elige otro cierre.'),qh&&(pieza.hucha?'La ranura deja pasar monedas de hasta 2 €.':'Para la ranura hace falta una caja más larga.')].filter(Boolean).join(' ');
-  $('notacierre').textContent=cu?'La etiqueta entra desde arriba por las guías, así puedes cambiarla cuando quieras.':bo?'La tapa cierra a rosca, con vuelta y media.':M?`Cierres delante: corta ${M.xs.length*2} trozos de filamento de 1,75 mm, de unos 19 mm, como pasadores. `+({doble:`Bisagra: ${M.nb} trozo${M.nb>1?'s':''} más, iguales.`,piano:`Bisagra corrida, la que reparte mejor la fuerza: un solo trozo recto de unos ${M.lp} mm. También vale una varilla de 1,75.`,tornillo:`Bisagra con ${M.nb*2} tornillos autorroscantes de 3 × 12 mm, uno por cada lado. Es la más resistente. No los aprietes a tope.`}[M.tipo])+(e.bisagra!==M.tipo?' Para la de tornillos hace falta una caja más larga.':''):tor?'Usa 4 tornillos autorroscantes avellanados de 3 × 12 mm.':'La tapa entra a presión y lleva una pestaña para abrirla.';
+  $('notacierre').textContent=cu?'La etiqueta entra desde arriba por las guías, así puedes cambiarla cuando quieras.':bo?'La tapa cierra a rosca, con vuelta y media.':M?(pieza.candado?'La argolla admite candados con arco de hasta 7 mm. ':'')+(M.xs.length?`Cierres delante: corta ${M.xs.length*2} trozos de filamento de 1,75 mm, de unos 19 mm, como pasadores. `:'En esta medida cierra solo con el candado. ')+({doble:`Bisagra: ${M.nb} trozo${M.nb>1?'s':''} de filamento de unos 19 mm.`,piano:`Bisagra corrida, la que reparte mejor la fuerza: un solo trozo recto de unos ${M.lp} mm. También vale una varilla de 1,75.`,tornillo:`Bisagra con ${M.nb*2} tornillos autorroscantes de 3 × 12 mm, uno por cada lado. Es la más resistente. No los aprietes a tope.`}[M.tipo])+(e.bisagra!==M.tipo?' Para la de tornillos hace falta una caja más larga.':''):tor?'Usa 4 tornillos autorroscantes avellanados de 3 × 12 mm.':'La tapa entra a presión y lleva una pestaña para abrirla.';
   $('b-caja').textContent=me?'Organizador (STL)':cu?'Cubeta (STL)':bo?'Bote (STL)':'Caja (STL)';
   if(me)$('notamesa').textContent=['Atrás','En medio','Delante'].map((t,i)=>{const k=e['t'+(i+1)],n=pieza.cabe[i];return k==='huecos'?'':`${t}: ${n?`${FILAS[k][0].toLowerCase()}, ${n}`:`no cabe ${FILAS[k][0].toLowerCase()}, agranda la medida`}.`}).filter(Boolean).join(' ');
   const av=[],lum=h=>{const v=parseInt(h.slice(1),16);return .3*(v>>16)+.59*(v>>8&255)+.11*(v&255)};
