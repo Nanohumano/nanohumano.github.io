@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Cajas a tu gusto · NANOHUMANO LABS</title>
+<link rel="alternate" hreflang="es" href="https://nanohumano.github.io/cajas/"><link rel="alternate" hreflang="en" href="https://nanohumano.github.io/cajas/?lang=en"><link rel="alternate" hreflang="fr" href="https://nanohumano.github.io/cajas/?lang=fr"><link rel="alternate" hreflang="de" href="https://nanohumano.github.io/cajas/?lang=de"><link rel="alternate" hreflang="x-default" href="https://nanohumano.github.io/cajas/"><script src="/idiomas.js?v=17"></script>
 <link rel="manifest" href="manifest.webmanifest"><script>addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.pideInstalar=e})</script>
 <meta name="description" content="Haz tu caja, bote de rosca, cubeta apilable u organizador de mesa para imprimir en 3D: medidas, separadores, dibujo, texto, QR y colores. Gratis y sin registro.">
 <meta name="theme-color" content="#0B0F14">
@@ -9,7 +10,7 @@
 <meta property="og:title" content="Cajas a tu gusto · NANOHUMANO LABS">
 <meta property="og:description" content="Haz tu caja a medida y descárgala gratis para imprimirla en 3D.">
 <meta property="og:url" content="https://nanohumano.github.io/cajas/"><meta property="og:type" content="website">
-<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=15"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=17"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -34,7 +35,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 #casa{position:absolute;left:16px;top:36px;z-index:1;color:var(--ink);font:700 13px Orbitron,sans-serif;padding:6px 0;text-decoration:none}
 @media(min-width:820px){#vista{height:100svh}#casa{left:auto;right:16px;top:14px}}
 </style>
-<section id="vista"><h1>Cajas <b>a tu gusto</b></h1><p id="medida"></p><a id="casa" href="/"><img src="/logo.png" alt="" width="26" height="26" style="vertical-align:middle;margin-right:7px;border-radius:50%">NANOHUMANO <b>LABS</b></a><button id="abrir">Abrir</button></section>
+<section id="vista" data-idioma><h1>Cajas <b>a tu gusto</b></h1><p id="medida"></p><a id="casa" href="/"><img src="/logo.png" alt="" width="26" height="26" style="vertical-align:middle;margin-right:7px;border-radius:50%">NANOHUMANO <b>LABS</b></a><button id="abrir">Abrir</button></section>
 <style>
 form{padding:8px 16px 40px}
 fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:18px 0}
@@ -57,7 +58,7 @@ input[type=number],input[type=text]{border:1.5px solid var(--line);background:va
 ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 </style>
 <form>
-<div style="padding:14px 0 4px"><button type="button" id="instalar" class="op" style="width:100%;border-color:var(--cian);font-weight:600">📲 Instalar en el móvil o en el PC</button><p class="nota" id="n-instalar" role="status">Gratis, con su icono. Funciona también sin internet.</p></div>
+<div style="padding:14px 0 4px"><button type="button" id="instalar" class="op" style="width:100%;border-color:var(--cian);font-weight:600">📲 Instalar en el móvil o en el PC</button><p class="nota" id="n-instalar" role="status">Gratis, con su icono. Funciona también sin internet.</p><p id="cuenta" hidden></p></div>
 <style>
 #azar{width:100%;border:0;border-radius:29px;background:var(--nar);color:var(--neg);font:800 18px Orbitron,sans-serif;min-height:58px}#volver{border-radius:29px}
 .arriba{display:flex;gap:8px;padding:12px 0 4px}#volver{white-space:nowrap;flex:none}#volver:disabled{opacity:.4}
@@ -132,7 +133,7 @@ ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 </form></main>
 <script src="three.min.js?v=1"></script>
 <script src="qrcode.js?v=1"></script>
-<script src="fuentes.js?v=15"></script><script src="caja.js?v=15"></script>
+<script src="fuentes.js?v=17"></script><script src="caja.js?v=17"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -161,6 +162,9 @@ const IDEAS={
  'Bote hexagonal':{forma:'bote',largo:70,alto:70,interior:'vacio',esquina:'recta',icono:'estrella',texto:''},
  'Mascota':{forma:'bote',tapaB:'ras',largo:90,alto:80,interior:'vacio',esquina:'redonda',icono:'huella',texto:'Mi perro'},
  'Regalo':{forma:'caja',largo:80,ancho:80,alto:40,interior:'panal',celda:24,nivel:60,icono:'corazon',texto:'Para ti'}};
+// Palabras de muestra que van escritas en la caja, en el idioma de quien entra
+const TX={Taller:['Workshop','Atelier','Werkstatt'],Botones:['Buttons','Boutons','Knöpfe'],Cartas:['Cards','Cartes','Karten'],Casa:['Home','Maison','Zuhause'],Costura:['Sewing','Couture','Nähen'],Escritorio:['Desk','Bureau','Büro'],Felicidades:['Congrats','Bravo','Alles Gute'],'Feliz 2027':['Happy 2027','Joyeux 2027','Frohes 2027'],Joyas:['Jewels','Bijoux','Schmuck'],'Lápices':['Pencils','Crayons','Stifte'],'Mamá':['Mum','Maman','Mama'],'Mi estuche':['My case','Ma trousse','Mein Etui'],'Mi mesa':['My desk','Mon bureau','Mein Tisch'],'Mi perro':['My dog','Mon chien','Mein Hund'],Navidad:['Christmas','Joyeux Noel','Weihnachten'],'Papá':['Dad','Papa','Papa'],'Para ti':['For you','Pour toi','Für dich'],Pilas:['Batteries','Piles','Batterien'],Puntas:['Bits','Embouts','Bits'],Reyes:['Kings','Les Rois','Könige'],'Te quiero':['I love you',"Je t'aime",'Hab dich lieb'],Tesoro:['Treasure','Trésor','Schatz'],Tesoros:['Treasures','Trésors','Schätze'],Tornillos:['Screws','Vis','Schrauben'],'Truco o trato':['Trick or treat','Bonbon ou sort','Halloween'],Tuercas:['Nuts','Boulons','Muttern'],'Té':['Tea','Thé','Tee'],Recuerdos:['Memories','Souvenirs','Andenken'],Peligro:['Danger','Danger','Achtung'],Inventos:['Inventions','Inventions','Ideen'],Premios:['Treats','Friandises','Leckerli'],Semillas:['Seeds','Graines','Samen'],Sorpresa:['Surprise','Surprise','Geheim'],'Energía':['Energy','Energie','Energie'],Ideas:['Ideas','Idées','Ideen'],Bu:['Boo','Bouh','Buh'],Llaves:['Keys','Clefs','Schlüssel'],Antenas:['Antennas','Antennes','Antennen'],Chapuzas:['Odd jobs','Bricolage','Basteln']},tx=x=>{const i=['en','fr','de'].indexOf(window.idioma);return i<0?x:TX[x]?.[i]??x},T=window.tr||(x=>x);
+const cambiaTexto=()=>{if(!/[?&]lang=/.test(location.search))return;const k=Object.keys(TX).find(k=>k===e.texto||TX[k].includes(e.texto));if(k)e.texto=tx(k)}; // al cambiar de idioma, la palabra de muestra también cambia
 const COL={'Rojo':'#d22f27','Naranja':'#f07818','Amarillo':'#f5c400','Verde':'#2f9e4f','Cian':'#19a7c4','Azul':'#2456b8','Morado':'#7a3fa8','Rosa':'#ee7fae','Marrón':'#7a4a2b','Blanco':'#f7f4ec','Gris':'#8b8f94','Negro':'#26262a'};
 const INT={vacio:'Vacío',rejilla:'Cuadrícula',grande:'Uno grande y pequeños',largo:'Uno largo y pequeños',mosaico:'Mosaico',porciones:'Porciones',panal:'Panal',piezas:'Pilas y piezas',mezcla:'Pilas variadas',movil:'Separadores móviles'};
 const MED={largo:['Largo',30,230],ancho:['Ancho',30,230],alto:['Alto',12,150]};
@@ -188,7 +192,7 @@ function sana(o){
 const sinClave=()=>({...e,clave:''});
 let e={...BASE},pieza,abierta=false,t=0,antes=null;
 const nube=window.claude;
-try{e=sana(JSON.parse(localStorage.getItem('caja-v2')||'{}'))}catch{}
+try{const g=localStorage.getItem('caja-v2');e=sana(JSON.parse(g||'{}'));if(!g)e.texto=tx(e.texto);cambiaTexto()}catch{}
 
 // controles
 // al elegir una pila, la caja toma su altura y el bloque se queda a media pila, para poder sacarla
@@ -227,8 +231,8 @@ const pinta=[
  opciones('esquina',[['redonda','Redonda'],['poly','Low poly'],['recta','Recta'],['octo','Octogonal'],['capsula','Cápsula'],['concava','Esquina metida'],['escalon','Escalón']]),
  opciones('costillas',[['futuro','Futurista'],['moleteado','Moleteado'],['hex','Hexágonos'],['rombos','Rombos'],['puntos','Puntos'],['ladrillo','Ladrillo'],['estrias','Estrías'],[true,'Costillas'],[false,'Liso']]),
  ...['cCaja','cTapa','cArte','cCierre'].map(k=>opciones(k,Object.entries(COL).map(([n,c])=>[c,'',n]),'col'))];
-$('ideas').innerHTML=Object.keys(IDEAS).map(k=>`<button type="button" class="op">${k}</button>`).join('');
-$('ideas').onclick=x=>{const b=x.target.closest('button');if(b){const{cCaja,cTapa,cArte,cCierre,...r}=IDEAS[b.textContent];guarda();Object.assign(e,{domo:0,tapaB:'grande',tapaF:'plana',candado:false,reloj:false,smovil:false},r);cambia()}};
+$('ideas').innerHTML=Object.keys(IDEAS).map(k=>`<button type="button" class="op" data-k="${k}">${k}</button>`).join('');
+$('ideas').onclick=x=>{const b=x.target.closest('button');if(b){const{cCaja,cTapa,cArte,cCierre,...r}=IDEAS[b.dataset.k];guarda();Object.assign(e,{domo:0,tapaB:'grande',tapaF:'plana',candado:false,reloj:false,smovil:false},r);e.texto=tx(e.texto);cambia()}};
 $('mitad').onclick=()=>{guarda();const t=Math.min(230,Math.max(30,e.alto+e.domo));e.domo=Math.min(120,Math.round(t/2)+1);e.alto=Math.max(12,t-e.domo);cambia()}; // reparte el alto entre caja y tapa
 $('medidas').innerHTML=Object.entries(MED).map(([k,[n,a,b]])=>`<div class="med"><label for="r-${k}">${n}</label><input type="range" id="r-${k}" min="${a}" max="${b}"><input type="number" id="n-${k}" min="${a}" max="${b}" inputmode="numeric" aria-label="${n} en milímetros"></div>`).join('');
 const SL={...MED,domo:['',0,120],celda:['',4,60],nivel:['',20,100],frente:['',25,70]};
@@ -240,8 +244,8 @@ const maxHuecos=k=>Math.min(10,k==='partes'?8:k[0]==='n'?Math.min(8,Math.floor(e
 for(const k of['cols','filas','partes','n1','n2','n3']){$(k+'-menos').onclick=()=>{e[k]--;cambia()};$(k+'-mas').onclick=()=>{e[k]++;cambia()}}
 for(const k of['texto','qrTexto','red','clave'])$(k).oninput=x=>{e[k]=x.target.value;cambia()};
 const hoy=new Date(),falta=([m,d])=>m?((m*31+d)-((hoy.getMonth()+1)*31+hoy.getDate())+372)%372:999,temas=Object.keys(TEMAS).sort((a,b)=>falta(TEMAS[a])-falta(TEMAS[b]));
-$('temas').innerHTML=temas.map(k=>`<button type="button" class="op">${k}</button>`).join('');
-$('temas').onclick=x=>{const b=x.target.closest('button');if(b){guarda();Object.assign(e,TEMAS[b.textContent][2]);cambia()}};
+$('temas').innerHTML=temas.map(k=>`<button type="button" class="op" data-k="${k}">${k}</button>`).join('');
+$('temas').onclick=x=>{const b=x.target.closest('button');if(b){guarda();Object.assign(e,TEMAS[b.dataset.k][2]);e.texto=tx(e.texto);cambia()}};
 // sorpresa
 let giroId=0;
 function guarda(){antes={...e};$('volver').disabled=false}
@@ -251,7 +255,7 @@ $('azar').onclick=()=>{guarda();
   const c=Object.values(COL),n=[['estrella','Tesoros'],['corazon','Recuerdos'],['rayo','Peligro'],['engranaje','Inventos'],['huella','Premios'],['flor','Semillas'],['corona','Joyas'],['regalo','Sorpresa'],['pila','Energía'],['lapiz','Ideas'],['calabaza','Bu'],['casa','Llaves'],['senal','Antenas'],['destornillador','Chapuzas']];
   const[icono,texto]=uno(n),cTapa=uno(c),lum=h=>{const v=parseInt(h.slice(1),16);return .3*(v>>16)+.59*(v>>8&255)+.11*(v&255)};
   const forma=uno(['caja','caja','bote','cubeta','mesa']),tf=()=>uno(['huecos','huecos','lapices','destor','movil','puntas']);
-  Object.assign(e,{tapaB:uno(['grande','ras']),bisagra:uno(LISTAS.bisagra),tapaF:uno(['plana','cofre','facetas']),domo:uno([0,0,25,40]),candado:Math.random()<.3,t1:tf(),t2:tf(),t3:tf(),n1:uno([2,3,4]),n2:uno([1,2,3]),n3:uno([1,2,3]),forma,icono,texto,cTapa,cCaja:uno(c),cArte:uno(c.filter(x=>Math.abs(lum(x)-lum(cTapa))>75)),cCierre:uno(c),largo:forma==='bote'?entre(55,110):entre(70,150),ancho:forma==='cubeta'?entre(90,150):entre(50,100),alto:forma==='cubeta'?entre(45,80):entre(25,60),frente:uno([35,40,50]),
+  Object.assign(e,{tapaB:uno(['grande','ras']),bisagra:uno(LISTAS.bisagra),tapaF:uno(['plana','cofre','facetas']),domo:uno([0,0,25,40]),candado:Math.random()<.3,t1:tf(),t2:tf(),t3:tf(),n1:uno([2,3,4]),n2:uno([1,2,3]),n3:uno([1,2,3]),forma,icono,texto:tx(texto),cTapa,cCaja:uno(c),cArte:uno(c.filter(x=>Math.abs(lum(x)-lum(cTapa))>75)),cCierre:uno(c),largo:forma==='bote'?entre(55,110):entre(70,150),ancho:forma==='cubeta'?entre(90,150):entre(50,100),alto:forma==='cubeta'?entre(45,80):entre(25,60),frente:uno([35,40,50]),
     interior:forma==='cubeta'?uno(['rejilla','rejilla','grande','mosaico','panal','movil']):uno(Object.keys(INT).filter(x=>!['piezas','mezcla'].includes(x))),cols:uno([2,3,4]),filas:uno([1,2,3]),partes:uno([3,4,5,6]),celda:entre(15,30),nivel:uno([60,80,100]),letra:uno(LISTAS.letra),cierre:uno(['maletin','maletin','presion']),esquina:uno(forma==='caja'?LISTAS.esquina:forma==='bote'?['redonda','redonda','poly','recta','octo']:['redonda','poly','recta','concava','escalon']),reloj:Math.random()<.4,smovil:Math.random()<.5,costillas:uno(['futuro','futuro','moleteado','hex','rombos','puntos','ladrillo','estrias',false]),secreto:uno(['nada','nada','nada','fondo','hucha'])});
   if(forma==='mesa')Object.assign(e,{largo:entre(130,190),ancho:entre(100,130),alto:entre(70,100)});
   cambia();if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const giroN=++giroId,fin=-1.95+2*Math.PI,a0=az%(2*Math.PI),t0=performance.now(),g=n=>{if(giroN!==giroId)return;const u=Math.min(1,(n-t0)/900);az=a0+(fin-a0)*(1-(1-u)**3);cuadro();if(u<1)requestAnimationFrame(g);else az=-1.95};requestAnimationFrame(g)}
@@ -300,7 +304,7 @@ $('foto').onclick=async()=>{
   x.strokeStyle='rgba(0,229,255,.45)';x.lineWidth=5;for(const l of[[[0,260],[120,260],[200,340],[200,470]],[[W,220],[W-90,220],[W-160,290],[W-160,400]],[[0,1080],[150,1080],[230,1160],[380,1160]],[[W,1010],[W-110,1010],[W-190,1090],[W-190,1170]]]){x.beginPath();l.forEach(p=>x.lineTo(...p));x.stroke();x.fillStyle='#ff7a00';x.beginPath();x.arc(...l[3],12,0,7);x.fill()}
   x.drawImage(R.domElement,0,0);zoom=z;
   R.setPixelRatio(pr);R.setSize(vista.clientWidth,vista.clientHeight,false);cam.aspect=vista.clientWidth/vista.clientHeight;cam.updateProjectionMatrix();cuadro();
-  await document.fonts?.load?.('800 60px Orbitron').catch(()=>{});x.fillStyle='#fff';x.textAlign='center';x.font='800 60px Orbitron,sans-serif';x.fillText({bote:'Mi bote a mi gusto',cubeta:'Mi cubeta a mi gusto',mesa:'Mi organizador',caja:'Mi caja a mi gusto'}[e.forma],W/2,140);x.fillStyle='#00e5ff';x.font='700 38px Orbitron,sans-serif';x.fillText((e.forma==='bote'||e.forma==='mesa'?'Hecho':'Hecha')+' en NANOHUMANO LABS',W/2,H-80);
+  await document.fonts?.load?.('800 60px Orbitron').catch(()=>{});x.fillStyle='#fff';x.textAlign='center';x.font='800 60px Orbitron,sans-serif';x.fillText(T({bote:'Mi bote a mi gusto',cubeta:'Mi cubeta a mi gusto',mesa:'Mi organizador',caja:'Mi caja a mi gusto'}[e.forma]),W/2,140);x.fillStyle='#00e5ff';x.font='700 38px Orbitron,sans-serif';x.fillText(T((e.forma==='bote'||e.forma==='mesa'?'Hecho':'Hecha')+' en NANOHUMANO LABS'),W/2,H-80);
   const b=await new Promise(r=>c.toBlob(r,'image/png')),n='mi_caja.png';
   try{const f=new File([b],n,{type:'image/png'});if(!nube&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else await entrega(b,n);$('notacomp').textContent=''}catch(q){if(q?.name!=='AbortError')$('notacomp').textContent='No se ha guardado la foto. Vuelve a intentarlo.'}
 };
@@ -485,7 +489,7 @@ $('idea-ig').onclick=async()=>{
 nube?.hot?.snapshot?.(()=>sinClave());
 // Muestras de la portada: /cajas/?m=cofre abre ese modelo con sus colores
 const MUESTRAS={maletin:['Herramientas','#d22f27','#d22f27','#f7f4ec','#8b8f94'],cofre:['Cofre del tesoro','#7a3fa8','#7a3fa8','#f5c400','#f5c400'],bote:['Bote moleteado','#2f9e4f','#26262a','#f7f4ec','#8b8f94'],mesa:['Escritorio','#19a7c4','#f7f4ec','#26262a','#8b8f94']},mu=MUESTRAS[new URLSearchParams(location.search).get('m')];
-const inicio=d=>{if(d&&d.largo)e=sana(d);else if(mu){guarda();const[n,cCaja,cTapa,cArte,cCierre]=mu;e={...BASE,...IDEAS[n],cCaja,cTapa,cArte,cCierre}}else if(location.hash.startsWith('#c'))try{e=abreEnlace(location.hash.slice(2))}catch{}cambia()};
+const inicio=d=>{if(d&&d.largo)e=sana(d);else if(mu){guarda();const[n,cCaja,cTapa,cArte,cCierre]=mu;e={...BASE,...IDEAS[n],cCaja,cTapa,cArte,cCierre};e.texto=tx(e.texto)}else if(location.hash.startsWith('#c'))try{e=abreEnlace(location.hash.slice(2))}catch{}cambia()};
 nube?.hot?.ready?nube.hot.ready(inicio):inicio();
 }
 </script><script>
@@ -508,7 +512,10 @@ if(/[?&]instalar/.test(location.search))B.focus({preventScroll:true});
 }
 </script>
 <style>
-#cafe-ya{position:absolute;right:12px;top:64px;z-index:3;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:22px;background:#ffd23f;color:#0b0f14;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+#idioma{height:38px;border-radius:19px;border:1.5px solid #46535f;background:#141b23 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2300e5ff' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center;color:#fff;font:600 14px Inter,system-ui,sans-serif;padding:0 28px 0 13px;appearance:none;-webkit-appearance:none;cursor:pointer}#idioma option{background:#141b23;color:#fff}
+#idioma{position:absolute;right:12px;top:10px;z-index:4}#cafe-ya{top:58px}#cuenta{margin:10px 0 0;text-align:center;font-weight:600}#cuenta b{display:inline-block;color:#00e5ff;font:800 24px Orbitron,sans-serif;margin-right:6px;vertical-align:-2px}
+@media(max-width:360px){#idioma{width:74px}}@media(min-width:820px){#casa{top:58px!important}#cafe-ya{top:104px}}
+#cafe-ya{position:absolute;right:12px;z-index:3;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:22px;background:#ffd23f;color:#0b0f14;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 3px 14px rgba(0,0,0,.45)}
 #cafe-ya:hover{background:#ffe07a}
 #cafe{border:2px solid #ffd23f!important}#cafe .fila a{background:#ffd23f!important}
 #gracias{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;max-width:460px;margin:0 auto;background:#141b23;border:2px solid #ffd23f;border-radius:18px;padding:16px 18px 18px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
@@ -526,7 +533,11 @@ const g=document.getElementById('gracias');g.querySelector('button').onclick=()=
 const suma=k=>{if(location.hostname==='nanohumano.github.io')fetch('https://abacus.jasoncameron.dev/hit/nanohumano.github.io/'+k,{keepalive:true}).catch(()=>{})},pag='cajas',lee=(s,k)=>{try{return s.getItem(k)}catch{}},pon=(s,k,v)=>{try{s.setItem(k,v)}catch{}};
 const hoy=new Date().toISOString().slice(0,10),de=(new URLSearchParams(location.search).get('de')||'').toLowerCase();
 if(!navigator.webdriver&&lee(localStorage,'nh-dia-'+pag)!==hoy){pon(localStorage,'nh-dia-'+pag,hoy);suma(pag+'-visitas');if(['ig','yt','fb','reddit','printables','prensa','grupos'].includes(de))suma('origen-'+de)}
-document.addEventListener('click',x=>{const b=x.target.closest('button[id^="b-"]');if(!b||b.disabled)return;if(!navigator.webdriver)suma(pag+'-descargas');
+let total=0;const pinta=n=>{const c=document.getElementById('cuenta');if(!c)return;c.hidden=false;c.innerHTML=n<1?'Haz la primera caja del contador':`<b data-no>${n.toLocaleString(window.idioma||'es')}</b><span></span>`;if(n>0)c.lastChild.textContent=(window.tr||(x=>x))(n===1?'1 caja creada con esta web':'2 cajas creadas con esta web').replace(/^\d+ /,'')};
+fetch('https://abacus.jasoncameron.dev/get/nanohumano.github.io/cajas-creadas').then(r=>r.ok?r.json():r.status===404?{value:0}:null).then(j=>{if(j)pinta(total=j.value||0)}).catch(()=>{});
+document.addEventListener('click',x=>{const b=x.target.closest('button[id^="b-"]');if(!b||b.disabled)return;if(!navigator.webdriver){suma(pag+'-descargas');
+    // una caja cuenta una sola vez, aunque se bajen varias piezas o se repita la descarga
+    if(b.id!=='b-prueba'){let c='';for(const x of lee(localStorage,pag==='laser'?'laser':'caja-v2')||'')c=((+c||5381)*33^x.charCodeAt())>>>0;let h=[];try{h=JSON.parse(lee(localStorage,'nh-hechas')||'[]')}catch{}if(!h.includes(c)){h.push(c);pon(localStorage,'nh-hechas',JSON.stringify(h.slice(-200)));suma('cajas-creadas');pinta(++total)}}}
   if(b.id==='b-prueba'||lee(sessionStorage,'nh-cafe'))return;setTimeout(()=>{g.hidden=false;pon(sessionStorage,'nh-cafe','1')},1400)},true);
 }
 </script>
