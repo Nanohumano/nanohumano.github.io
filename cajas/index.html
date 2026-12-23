@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Cajas a tu gusto · NANOHUMANO LABS</title>
+<link rel="manifest" href="manifest.webmanifest"><script>addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.pideInstalar=e})</script>
 <meta name="description" content="Haz tu caja, bote de rosca, cubeta apilable u organizador de mesa para imprimir en 3D: medidas, separadores, dibujo, texto, QR y colores. Gratis y sin registro.">
 <meta name="theme-color" content="#0B0F14">
 <link rel="canonical" href="https://nanohumano.github.io/cajas/">
-<link rel="icon" href="/logo.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+<link rel="icon" href="/logo.png"><link rel="apple-touch-icon" href="/cajas/icono-192.png?v=1">
 <meta property="og:title" content="Cajas a tu gusto · NANOHUMANO LABS">
 <meta property="og:description" content="Haz tu caja a medida y descárgala gratis para imprimirla en 3D.">
 <meta property="og:url" content="https://nanohumano.github.io/cajas/"><meta property="og:type" content="website">
-<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=11"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=13"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -56,6 +57,7 @@ input[type=number],input[type=text]{border:1.5px solid var(--line);background:va
 ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 </style>
 <form>
+<div style="padding:14px 0 4px"><button type="button" id="instalar" class="op" style="width:100%;border-color:var(--cian);font-weight:600">📲 Instalar en el móvil o en el PC</button><p class="nota" id="n-instalar" role="status">Gratis, con su icono. Funciona también sin internet.</p></div>
 <style>
 #azar{width:100%;border:0;border-radius:29px;background:var(--nar);color:var(--neg);font:800 18px Orbitron,sans-serif;min-height:58px}#volver{border-radius:29px}
 .arriba{display:flex;gap:8px;padding:12px 0 4px}#volver{white-space:nowrap;flex:none}#volver:disabled{opacity:.4}
@@ -130,7 +132,7 @@ ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 </form></main>
 <script src="three.min.js?v=1"></script>
 <script src="qrcode.js?v=1"></script>
-<script src="fuentes.js?v=11"></script><script src="caja.js?v=11"></script>
+<script src="fuentes.js?v=13"></script><script src="caja.js?v=13"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -481,7 +483,28 @@ $('idea-ig').onclick=async()=>{
   n.replaceChildren(ok?'Idea copiada. ':'No se ha podido copiar: cópiala a mano. ');const a=document.createElement('a');a.href='https://ig.me/m/nanohumano';a.target='_blank';a.rel='noopener';a.textContent='Abrir el chat de Instagram';a.style.color='var(--cian)';n.append(a);a.click();
 };
 nube?.hot?.snapshot?.(()=>sinClave());
-const inicio=d=>{if(d&&d.largo)e=sana(d);else if(location.hash.startsWith('#c'))try{e=abreEnlace(location.hash.slice(2))}catch{}cambia()};
+// Muestras de la portada: /cajas/?m=cofre abre ese modelo con sus colores
+const MUESTRAS={maletin:['Herramientas','#d22f27','#d22f27','#f7f4ec','#8b8f94'],cofre:['Cofre del tesoro','#7a3fa8','#7a3fa8','#f5c400','#f5c400'],bote:['Bote moleteado','#2f9e4f','#26262a','#f7f4ec','#8b8f94'],mesa:['Escritorio','#19a7c4','#f7f4ec','#26262a','#8b8f94']},mu=MUESTRAS[new URLSearchParams(location.search).get('m')];
+const inicio=d=>{if(d&&d.largo)e=sana(d);else if(mu){guarda();const[n,cCaja,cTapa,cArte,cCierre]=mu;e={...BASE,...IDEAS[n],cCaja,cTapa,cArte,cCierre}}else if(location.hash.startsWith('#c'))try{e=abreEnlace(location.hash.slice(2))}catch{}cambia()};
 nube?.hot?.ready?nube.hot.ready(inicio):inicio();
 }
-</script></body></html>
+</script><script>
+{ // Instalar como aplicación en el móvil o en el PC
+const B=document.getElementById('instalar'),N=document.getElementById('n-instalar'),pide=()=>window.pideInstalar,ya=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+if(ya)B.parentNode.hidden=true;
+const hecho=()=>{N.textContent='Instalada. Ya tienes el icono junto a tus otras aplicaciones.';B.hidden=true};
+addEventListener('appinstalled',hecho);
+B.onclick=async()=>{
+  const p=pide();if(p){window.pideInstalar=null;p.prompt();const r=await p.userChoice;if(r.outcome!=='accepted')N.textContent='Cuando quieras, vuelve a pulsar. Si no sale nada, usa el menú del navegador.';return}
+  const u=navigator.userAgent;
+  N.textContent=/Instagram|FBAN|FBAV|TikTok|musical_ly/i.test(u)?'Estás dentro de otra aplicación. Abre esta página en Chrome o Safari y pulsa aquí otra vez.':
+    /iPhone|iPad/.test(u)||navigator.maxTouchPoints>1&&/Macintosh/.test(u)?'En iPhone o iPad: pulsa Compartir (el cuadrado con la flecha) y luego «Añadir a pantalla de inicio».':
+    /Android/.test(u)?'En Android: abre el menú de Chrome (los tres puntos) y elige «Añadir a pantalla de inicio» o «Instalar aplicación».':
+    /Firefox/.test(u)?'Firefox en el PC puede no permitirlo. Ábrela en Chrome o Edge y pulsa aquí otra vez.':
+    'En el PC: pulsa el icono de instalar, a la derecha de la dirección. También está en el menú de Chrome o Edge, como «Instalar».';
+};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(/[?&]instalar/.test(location.search))B.focus({preventScroll:true});
+}
+</script>
+</body></html>

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Cajas para láser a tu gusto · NANOHUMANO LABS</title>
+<link rel="manifest" href="manifest.webmanifest"><script>addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.pideInstalar=e})</script>
 <meta name="description" content="Faroles, relojes, árboles de Navidad, cajas y más: madera cortada con láser mezclada con piezas impresas en 3D. Descarga SVG, DXF y 3MF gratis y sin registro.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B0F14">
-<link rel="canonical" href="https://nanohumano.github.io/laser/"><link rel="icon" href="/logo.png"><link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
-<meta property="og:title" content="Cajas para láser a tu gusto"><meta property="og:description" content="Madera y filamento juntos: farol, reloj, árbol, cajas... Elige, cambia y descarga gratis."><meta property="og:url" content="https://nanohumano.github.io/laser/"><meta property="og:type" content="website"><meta property="og:image" content="https://nanohumano.github.io/laser/portada.jpg?v=5"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nanohumano.github.io/laser/"><link rel="icon" href="/logo.png"><link rel="apple-touch-icon" href="/laser/icono-192.png?v=1">
+<meta property="og:title" content="Cajas para láser a tu gusto"><meta property="og:description" content="Madera y filamento juntos: farol, reloj, árbol, cajas... Elige, cambia y descarga gratis."><meta property="og:url" content="https://nanohumano.github.io/laser/"><meta property="og:type" content="website"><meta property="og:image" content="https://nanohumano.github.io/laser/portada.jpg?v=6"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0b0f14;--placa:#141b23;--ink:#fff;--soft:#a3b0bd;--line:#2f3d4c;--cian:#00e5ff;--nar:#ff7a00;--neg:#0b0f14}
@@ -40,6 +41,7 @@ ol,ul{padding-left:20px;margin:8px 0 0;font-size:15px}li{margin-bottom:7px}
 </style></head><body><main>
 <section id="vista"><h1>Cajas <b>para láser</b></h1><a id="casa" href="/">NANOHUMANO <b>LABS</b></a><p id="medida"></p><button id="abrir" aria-pressed="false">Desmontar</button><button type="button" id="luz" aria-pressed="false" hidden>Encender</button></section>
 <form onsubmit="return false">
+<div style="padding:14px 0 4px"><button type="button" id="instalar" class="op" style="width:100%;border-color:var(--cian);font-weight:600">📲 Instalar en el móvil o en el PC</button><p class="nota" id="n-instalar" role="status">Gratis, con su icono. Funciona también sin internet.</p></div>
 <fieldset><legend>Modelos listos</legend><p class="nota" style="margin:0 0 10px">Toca uno y ve a descargar. También puedes cambiarle las medidas y el texto.</p><div id="listos"></div><p class="nota" id="n-listo" role="status"></p><button type="button" class="dl" id="ir" hidden>Ir a descargar</button></fieldset>
 <fieldset><legend>O hazlo a tu gusto</legend><div class="fila" id="modelo"></div><p class="nota" id="n-modelo"></p></fieldset>
 <fieldset><legend>Medidas</legend>
@@ -65,7 +67,7 @@ ol,ul{padding-left:20px;margin:8px 0 0;font-size:15px}li{margin-bottom:7px}
 <a class="cartel" href="/cajas/"><strong>¿Solo tienes impresora 3D?</strong><br>Haz cajas, cofres, botes moleteados y cubetas.</a>
 <section id="cafe"><h2>¿Te ha servido?</h2><p>Las cajas son gratis. Si quieres echar una mano, invítame a un café.</p><div class="fila"><a href="https://paypal.me/Nanohumano/2EUR" target="_blank" rel="noopener">2 €</a><a href="https://paypal.me/Nanohumano/3EUR" target="_blank" rel="noopener">3 €</a><a href="https://paypal.me/Nanohumano/5EUR" target="_blank" rel="noopener">5 €</a></div></section>
 </form></main>
-<script src="/cajas/three.min.js?v=1"></script><script src="/cajas/fuentes.js?v=5"></script><script src="/cajas/caja.js?v=5"></script><script src="laser.js?v=5"></script>
+<script src="/cajas/three.min.js?v=1"></script><script src="/cajas/fuentes.js?v=6"></script><script src="/cajas/caja.js?v=6"></script><script src="laser.js?v=6"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -81,7 +83,7 @@ function opciones(id,lista,cl='op'){const c=$(id);c.innerHTML=lista.map(([,h,n],
 const ic=cs=>cs.length?`<svg viewBox="-1.25 -1.25 2.5 2.5"><path fill-rule="evenodd" d="${cs.map(c=>'M'+c.map(([x,y])=>x.toFixed(3)+' '+(-y).toFixed(3)).join('L')+'Z').join('')}"/></svg>`:'<svg viewBox="-1.25 -1.25 2.5 2.5"><path d="M-.8-.6-.6-.8.8.6.6.8Z"/></svg>';
 const LASER={d1:['xTool D1 (5 W)',430,400],d1pro:['xTool D1 Pro (5 W)',430,400],otra:['Otra',900,900]};if(!LASER[e.maquina])e.maquina='otra';
 const pinta=[opciones('maquina',Object.entries(LASER).map(([k,v])=>[k,v[0]])),opciones('modelo',Object.entries(MODELOS)),opciones('forma',[['redondo','Redondo'],['hexagono','Hexágono'],['cuadrado','Cuadrado']]),opciones('calado',Object.entries(CALADOS)),opciones('tapa',[[true,'Con tapa'],[false,'Abierta']]),opciones('icono',Object.entries(ICONOS).map(([k,[n,c]])=>[k,ic(c),n]),'op ico'),opciones('letra',[['redonda','Redonda'],['fuerte','Fuerte'],['taller','Taller']]),opciones('cMadera',Object.entries(MADERAS).map(([n,c])=>[c,c,n]),'col'),opciones('cImp',Object.entries(COL).map(([n,c])=>[c,c,n]),'col')];
-$('listos').innerHTML=LISTOS.map(([id,n,d],i)=>`<button type="button" data-i="${i}" aria-pressed="false"><img src="modelos/${id}.jpg?v=5" alt="" width="480" height="360" loading="lazy"><span>${n}<small>${d}</small></span></button>`).join('');
+$('listos').innerHTML=LISTOS.map(([id,n,d],i)=>`<button type="button" data-i="${i}" aria-pressed="false"><img src="modelos/${id}.jpg?v=6" alt="" width="480" height="360" loading="lazy"><span>${n}<small>${d}</small></span></button>`).join('');
 function listo(i){const[id,n,,c,av]=LISTOS[i];e={...BASE,maquina:e.maquina,corte:e.corte,grosor:e.grosor,pw:e.pw,ph:e.ph,cMadera:e.cMadera,...c};$('texto').value=e.texto;$('n-listo').textContent=`${n}, preparado.${av?' '+av:''}`;$('ir').hidden=false;[...$('listos').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));cambia()}
 $('listos').onclick=x=>{const b=x.target.closest('button');if(b)listo(+b.dataset.i)};$('ir').onclick=()=>$('bajar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('texto').value=e.texto;$('texto').oninput=x=>{e.texto=x.target.value;cambia()};
@@ -146,4 +148,23 @@ $('b-prueba').onclick=()=>{const p=prueba(e.grosor);baja(svg({pone:[{p,f:([x,y])
 $('b-3mf').onclick=()=>baja(modelo3mf(r.impresas.flatMap(d=>Array.from({length:d.n},(_,i)=>({nombre:d.nombre+(d.n>1?' '+(i+1):''),partes:[{nombre:d.nombre,mallas:[d.malla],color:d.color}]})))),`${nombre()}_impresas.3mf`);
 const pide1=LISTOS.findIndex(l=>l[0]===new URLSearchParams(location.search).get('m'));pide1>=0?listo(pide1):nuevo?listo(0):cambia();
 }
-</script></body></html>
+</script><script>
+{ // Instalar como aplicación en el móvil o en el PC
+const B=document.getElementById('instalar'),N=document.getElementById('n-instalar'),pide=()=>window.pideInstalar,ya=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+if(ya)B.parentNode.hidden=true;
+const hecho=()=>{N.textContent='Instalada. Ya tienes el icono junto a tus otras aplicaciones.';B.hidden=true};
+addEventListener('appinstalled',hecho);
+B.onclick=async()=>{
+  const p=pide();if(p){window.pideInstalar=null;p.prompt();const r=await p.userChoice;if(r.outcome!=='accepted')N.textContent='Cuando quieras, vuelve a pulsar. Si no sale nada, usa el menú del navegador.';return}
+  const u=navigator.userAgent;
+  N.textContent=/Instagram|FBAN|FBAV|TikTok|musical_ly/i.test(u)?'Estás dentro de otra aplicación. Abre esta página en Chrome o Safari y pulsa aquí otra vez.':
+    /iPhone|iPad/.test(u)||navigator.maxTouchPoints>1&&/Macintosh/.test(u)?'En iPhone o iPad: pulsa Compartir (el cuadrado con la flecha) y luego «Añadir a pantalla de inicio».':
+    /Android/.test(u)?'En Android: abre el menú de Chrome (los tres puntos) y elige «Añadir a pantalla de inicio» o «Instalar aplicación».':
+    /Firefox/.test(u)?'Firefox en el PC puede no permitirlo. Ábrela en Chrome o Edge y pulsa aquí otra vez.':
+    'En el PC: pulsa el icono de instalar, a la derecha de la dirección. También está en el menú de Chrome o Edge, como «Instalar».';
+};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(/[?&]instalar/.test(location.search))B.focus({preventScroll:true});
+}
+</script>
+</body></html>

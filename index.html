@@ -244,6 +244,26 @@
   .canal .links a{border:1px solid var(--cian-osc);color:var(--cian);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;text-decoration:none}
   .canal .links a:hover{background:var(--cian);color:var(--negro)}
   .canal.noticias{border-color:var(--naranja)}
+  #apps{padding:26px 0 34px;border-bottom:1px solid rgba(0,229,255,.2);background:radial-gradient(ellipse at 15% 0%,rgba(0,229,255,.14),transparent 60%),radial-gradient(ellipse at 90% 100%,rgba(255,122,0,.12),transparent 60%)}
+  #apps h2{margin:0}#apps h2::after{display:none}#apps h2 em{font-style:normal;color:var(--cian)}
+  .apps-sub{margin:6px 0 18px}
+  .apps{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .app{display:flex;flex-direction:column;background:var(--placa);border:1px solid var(--cian-osc);border-radius:16px;padding:18px}
+  .app h3{margin:0 0 12px;font:700 20px/1.2 'Orbitron',sans-serif}
+  .muestras{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .muestras a{display:block;color:var(--blanco);text-decoration:none;font-size:14px;font-weight:600;text-align:center}
+  .muestras img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid rgba(0,229,255,.25);margin-bottom:4px}
+  .muestras a:hover img{border-color:var(--cian)}
+  .app p{margin:12px 0 14px}.app-pie{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}.app-inst{color:var(--cian);font-weight:600;padding:8px 0}
+  .top .wrap{max-width:1360px}.top nav{min-width:0;gap:13px;font-size:14px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+  @media (max-width:820px){.apps{grid-template-columns:1fr;gap:14px}}
+  @media (max-width:640px){
+    #apps{padding:16px 0 22px}#apps h2{font-size:clamp(17px,5.3vw,21px);line-height:1.15}.apps-sub{font-size:15px;margin:4px 0 12px}
+    .app{padding:12px}.app h3{font-size:16px;margin-bottom:9px}.app p{font-size:15px;margin:8px 0 10px}
+    .muestras{grid-template-columns:repeat(4,1fr);gap:7px}.muestras a{font-size:12px}.muestras img{aspect-ratio:1;border-radius:8px}
+    .app-pie{gap:12px}.app .pad-btn{padding:10px 15px;font-size:15px}.app-inst{font-size:13.5px}.app-pie{gap:8px 10px}
+  }
+  @media (max-width:380px){.placa h1{font-size:27px}.contorno{min-width:0;max-width:100%}.pieza{grid-template-columns:72px minmax(0,1fr);min-width:0}.foto{width:72px;height:72px}.pieza>*{min-width:0}.comprar{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -257,6 +277,7 @@
       <a href="#proyectos">Proyectos</a>
       <a href="/impresiones/">Impresiones 3D</a>
       <a href="/cajas/">Cajas</a>
+      <a href="/laser/">Láser</a>
       <a href="/drones/">Drones</a>
       <a href="/app-sts/" class="opc">App STS</a>
       <a href="https://www.youtube.com/@Nanohumano">YouTube</a>
@@ -277,6 +298,27 @@
 </div>
 
 <main id="inicio">
+  <section id="apps">
+    <div class="wrap">
+      <h2>Haz tus cajas <em>a medida</em></h2>
+      <p class="apps-sub">Elige, cámbialo a tu gusto y descárgalo gratis. Sin registro.</p>
+      <div class="apps">
+      <article class="app">
+        <h3>Para impresora 3D</h3>
+        <div class="muestras"><a href="/cajas/?m=maletin"><img src="/media/muestras/maletin.jpg?v=1" alt="" width="480" height="360"><span>Maletín</span></a><a href="/cajas/?m=cofre"><img src="/media/muestras/cofre.jpg?v=1" alt="" width="480" height="360"><span>Cofre</span></a><a href="/cajas/?m=bote"><img src="/media/muestras/bote.jpg?v=1" alt="" width="480" height="360"><span>Bote</span></a><a href="/cajas/?m=mesa"><img src="/media/muestras/mesa.jpg?v=1" alt="" width="480" height="360"><span>Escritorio</span></a></div>
+        <p>Cajas, cofres, botes de rosca y organizadores.</p>
+        <div class="app-pie"><a class="pad-btn lleno" href="/cajas/">Hacer mi caja</a><a class="app-inst" href="/cajas/?instalar=1">📲 Instalar en móvil o PC</a></div>
+      </article>
+      <article class="app">
+        <h3>Para cortadora láser</h3>
+        <div class="muestras"><a href="/laser/?m=farol"><img src="/media/muestras/farol.jpg?v=1" alt="" width="480" height="360"><span>Farol</span></a><a href="/laser/?m=reloj"><img src="/media/muestras/reloj.jpg?v=1" alt="" width="480" height="360"><span>Reloj</span></a><a href="/laser/?m=movil"><img src="/media/muestras/movil.jpg?v=1" alt="" width="480" height="360"><span>Móvil</span></a><a href="/laser/?m=osita"><img src="/media/muestras/osita.jpg?v=1" alt="" width="480" height="360"><span>Cajita</span></a></div>
+        <p>Madera sola o mezclada con piezas en 3D.</p>
+        <div class="app-pie"><a class="pad-btn lleno" href="/laser/">Cortar madera</a><a class="app-inst" href="/laser/?instalar=1">📲 Instalar en móvil o PC</a></div>
+      </article>
+      </div>
+    </div>
+  </section>
+
   <div class="placa">
     <svg class="pistas" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <path style="--l:900" d="M-20 470 H300 L360 410 H620 L680 470 H1220"/>
@@ -400,18 +442,6 @@
       </ul>
     </div>
   </section>
-  <section id="cajas" class="juego">
-    <div class="wrap">
-      <h2>📦 Cajas <span style="color:var(--cian, #00E5FF)">a tu gusto</span></h2>
-      <p>Haz tu caja, tu bote, tu cubeta o tu organizador de mesa para imprimir en 3D: medidas, separadores, dibujo, texto, QR y colores. Gratis y sin registro.</p>
-      <a href="/cajas/"><img src="/cajas/portada.jpg?v=11" alt="Maletín rojo con cierres hecho en Cajas a tu gusto" width="1200" height="630" loading="lazy" style="display:block;width:100%;max-width:720px;height:auto;border-radius:14px;margin-top:14px"></a>
-      <p style="margin-top:14px"><a class="pad-btn" href="/cajas/">📦 HACER MI CAJA</a></p>
-      <p style="margin-top:22px"><strong>¿Tienes cortadora láser?</strong> Haz cajas de madera, o mezcla madera y filamento.</p>
-      <a href="/laser/"><img src="/laser/portada.jpg?v=5" alt="Farol hexagonal de madera con estrellas caladas y coronas impresas en 3D" width="1200" height="630" loading="lazy" style="display:block;width:100%;max-width:720px;height:auto;border-radius:14px;margin-top:14px"></a>
-      <p style="margin-top:14px"><a class="pad-btn" href="/laser/">🪵 CAJAS PARA LÁSER</a></p>
-    </div>
-  </section>
-
   <section id="sts" class="juego">
     <div class="wrap">
       <h2>🚁 Examen STS de <span style="color:var(--cian, #00E5FF)">piloto de drones</span></h2>
@@ -612,9 +642,9 @@ if ('serviceWorker' in navigator) {
   document.getElementById('cerrar-ios').addEventListener('click', () => ayuda.classList.remove('ver'));
 })();
 </script>
-<a class="flota-juego" id="flota-juego" href="#juego"><img src="marca/nanobot/saludo.png" alt="">¡Juega a NanoBot!</a>
+<a class="flota-juego oculta" id="flota-juego" href="#juego"><img src="marca/nanobot/saludo.png" alt="">¡Juega a NanoBot!</a>
 <script>
-(()=>{const f=document.getElementById('flota-juego'),j=document.getElementById('juego');if(!f||!j||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('oculta',e[0].isIntersecting),{threshold:.15}).observe(j);})();
+(()=>{const f=document.getElementById('flota-juego'),j=document.getElementById('juego');if(!f||!j||!('IntersectionObserver' in window))return;const v=new Set(),o=new IntersectionObserver(e=>{e.forEach(x=>x.isIntersecting?v.add(x.target):v.delete(x.target));f.classList.toggle('oculta',v.size>0)},{threshold:.15});[j,document.getElementById('apps')].forEach(x=>x&&o.observe(x));})();
 </script>
 <script>
 (()=>{const A='https://abacus.jasoncameron.dev/get/nanohumano.github.io/nanobot-',box=document.getElementById('juego-contador');if(!box)return;
