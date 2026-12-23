@@ -13,6 +13,47 @@ function calado(tipo,w,h,cx,cy){
     r.push(tipo==='circulos'?circulo(x,y,R,28):tipo==='hexagonos'?poligono(x,y,R,6,30):Array.from({length:10},(_,q)=>{const g=Math.PI/2+q*Math.PI/5,u=q%2?R*.5:R;return[x+u*Math.cos(g),y+u*Math.sin(g)]}))}}
   return r;
 }
+const BISAGRAS={no:'Tapa suelta','3d':'Bisagra en 3D',madera:'Bisagra de madera'};
+// Bisagra impresa con ranura: cada hoja es una pinza en U que abraza el canto de la madera. Se imprime de pie, sin soportes.
+// Medidas respecto al eje de giro: y hacia atrás, z hacia arriba, x a lo ancho
+const BR=3.2,BP=2,BW=30,BT=8.5,GAP=.4; // radio del nudillo, grueso de la pinza, ancho, sitio de los pasadores y hueco entre hojas
+function pinzas(t,hg,agarre){
+  const zl=-Math.max(1.2,t/2),yw=-BR-.3-hg/2; // zl: cara de abajo de la tapa; yw: cara de fuera de la pared
+  const zA=zl-hg/2-BP-GAP,z0=zA-BP,yB=yw-BP,m=[[],[]]; // zA: tope de la pinza de la caja; z0: canto rebajado de la pared; yB: canto rebajado de la tapa
+  const mete=(k,q,f)=>{const o=m[k];(o.partes??=[]).push(o.length);for(let i=0;i<q.length;i+=3)o.push(...f(q[i],q[i+1],q[i+2]))};
+  const perfil=(k,c,hu,x0,x1)=>{const q=[];prisma(q,c,hu,x0,x1);mete(k,q,(a,b,x)=>[x,a,b])};
+  const ag=c=>[circulo(-BT,c,1.05,18),circulo(BT,c,1.05,18)];
+  // pinza de la caja: dos mejillas verticales y el puente de arriba
+  const pA=z0-agarre*.5;
+  for(const y of[yw-t-hg/2-BP,yw+hg/2]){const q=[];prisma(q,rect(-BW/2,z0-agarre,BW/2,zA),ag(pA),0,BP);mete(0,q,(x,z,n)=>[x,y+BP-n,z])}
+  perfil(0,rect(yw-t-hg/2-BP+.1,z0,yw+hg/2+BP-.1,zA-.01),[],-BW/2+.01,BW/2-.01);
+  // pinza de la tapa: dos mejillas tumbadas y el puente de atrás
+  const pB=yB-agarre*.5;
+  for(const z of[zl-hg/2-BP,zl+t+hg/2]){const q=[];prisma(q,rect(-BW/2,yB-agarre,BW/2,yw),ag(pB),0,BP);mete(1,q,(x,y,n)=>[x,y,z+n])}
+  perfil(1,rect(yB,zl-hg/2-BP+.1,yw-.01,zl+t+hg/2+BP-.1),[],-BW/2+.01,BW/2-.01);
+  // nudillos: medio ancho cada uno, unidos a su pinza
+  const casco=ps=>{ps=ps.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const c=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),h=l=>{const q=[];for(const p of l){while(q.length>1&&c(q[q.length-2],q[q.length-1],p)<=1e-9)q.pop();q.push(p)}q.pop();return q};return[...h(ps),...h(ps.reverse())]},nu=circulo(0,0,BR,40),eje=[circulo(0,0,1.05,20)];
+  perfil(0,casco([...nu,[yw+hg/2+.3,zA-.3],[yw+hg/2+.3,zA-7],[yw+hg/2+BP-.2,zA-7]]),eje,-BW/2,-.2);
+  perfil(1,casco([...nu,[yw-.3,zl-hg/2-BP+.15],[yw-.3,zl+t+hg/2+BP-.15]]),eje,.2,BW/2);
+  return{m,zl,yw,yB,z0,pA,pB,zf:z0-agarre,yf:yB-agarre};
+}
+// Dónde van: una o dos, procurando no pisar ningún separador
+function sitiosB(X,lim,cols,l,t){
+  const xs=Array.from({length:cols-1},(_,i)=>l*(i+1)/cols-l/2),ok=c=>xs.every(x=>Math.abs(x-c)>BW/2+t/2+.4);lim-=BW/2+.3;
+  if(X<112||lim<BW/2+3){for(let d=0;d<=lim;d++)for(const c of[d,-d])if(ok(c))return[[c],true];return[[0],ok(0)]}
+  const c0=Math.min(X*.29,lim);for(let d=0;d<X/2;d++)for(const c of[c0-d,c0+d])if(c<=lim&&c>BW/2+2&&ok(c))return[[-c,c],true];return[[-c0,c0],false];
+}
+// Rebaja el canto de arriba de una pared en cada bisagra
+function rebaja(c,z,z1,us){const j=c.findIndex((q,n)=>{const b=c[(n+1)%c.length];return Math.abs(q[1]-z)<1e-6&&Math.abs(b[1]-z)<1e-6&&b[0]<q[0]}),h=BW/2+.25;
+  return[...c.slice(0,j+1),...us.slice().sort((a,b)=>b-a).flatMap(u=>[[u+h,z],[u+h,z1],[u-h,z1],[u-h,z]]),...c.slice(j+1)]}
+// Contorno de la tapa con pestaña para abrirla: x0..x1, y0 (delante)..y1, centrado en x
+function tapaPestana(w,y0,y1,detras){
+  const c=3,W=Math.min(26,w*.4)/2,a=[];
+  for(let i=0;i<=4;i++){const g=Math.PI+i*Math.PI/8;a.push([-w/2+c+c*Math.cos(g),y0+c+c*Math.sin(g)])}
+  for(let i=0;i<=12;i++){const u=-1+2*i/12;a.push([W*u,y0-5.5*Math.sqrt(Math.max(0,1-u**4))])}
+  for(let i=0;i<=4;i++){const g=1.5*Math.PI+i*Math.PI/8;a.push([w/2-c+c*Math.cos(g),y0+c+c*Math.sin(g)])}
+  return[...a,...(detras||[[w/2,y1],[-w/2,y1]])];
+}
 // Modelos ya pensados: solo hay que tocar y descargar
 const LISTOS=[
  ['farol','Farol de estrellas','Madera y 3D',{modelo:'farol',fancho:110,falto:120,calado:'estrellas',icono:'nada',texto:'',cImp:'#d22f27'},'Solo con vela LED, nunca con una vela de verdad.'],
@@ -20,8 +61,10 @@ const LISTOS=[
  ['reloj','Reloj de pared','Madera y 3D',{modelo:'reloj',rdiam:190,icono:'engranaje',texto:'LABS',letra:'fuerte',cImp:'#f07818'},'Necesitas un mecanismo de reloj de cuarzo con eje de 8 mm.'],
  ['osita','Cajita de Osita','Madera y 3D',{modelo:'mixta',largo:90,ancho:65,alto:40,icono:'huella',texto:'Osita',cImp:'#f07818'}],
  ['movil','Soporte de móvil','Madera y 3D',{modelo:'movil',mancho:80,malto:110,icono:'rayo',texto:'NANO',letra:'fuerte',cImp:'#19a7c4'}],
+ ['joyero','Joyero con bisagras','Madera y 3D',{modelo:'madera',largo:160,ancho:100,alto:55,cols:3,filas:2,nivel:60,bisagra:'3d',icono:'corona',texto:'Joyas',cImp:'#f5c400'}],
  ['escritorio','Bandeja de escritorio','Madera y 3D',{modelo:'mixta',largo:200,ancho:120,alto:45,cols:3,filas:2,nivel:80,tapa:false,icono:'lapiz',texto:'Escritorio',cImp:'#26262a'}],
  ['tornillos','Caja de tornillos','Madera y 3D',{modelo:'tapa',largo:150,ancho:100,alto:30,cols:4,filas:3,nivel:100,icono:'destornillador',texto:'Tornillos',letra:'fuerte',cImp:'#f5c400'}],
+ ['cofre','Cofre todo de madera','Madera',{modelo:'madera',largo:130,ancho:85,alto:60,bisagra:'madera',icono:'estrella',texto:'Tesoros'}],
  ['te','Caja para el té','Madera',{modelo:'madera',largo:210,ancho:150,alto:70,cols:3,filas:2,nivel:80,icono:'flor',texto:'Té'}],
  ['lapicero','Lapicero','Madera',{modelo:'madera',largo:75,ancho:75,alto:100,tapa:false,icono:'lapiz',texto:'Lápices'}],
  ['cesta','Cesta de panal','Madera',{modelo:'madera',largo:160,ancho:110,alto:70,tapa:false,calado:'hexagonos',icono:'nada',texto:''}],
@@ -62,19 +105,40 @@ function laser(e){
     xs.forEach(x=>pon('Separador corto',tira(a-2*j,ys,true),[],(u,v,k)=>[x-l/2-t/2+k,u+j-a/2,z+v],[0,0,1.6]));
     ys.forEach(y=>pon('Separador largo',tira(l-2*j,xs,false),[],(u,v,k)=>[u+j-l/2,y-a/2+t/2-k,z+v],[0,0,2.4]));
   };
-  const l=e.largo,a=e.ancho,h=e.alto,hs=Math.max(8,h*e.nivel/100);
+  const l=e.largo,a=e.ancho,h=e.alto,hs=Math.max(8,h*e.nivel/100),bis=e.tapa&&(e.modelo==='madera'||e.modelo==='mixta')?(e.modelo==='mixta'&&e.bisagra==='madera'?'3d':e.bisagra||'no'):'no';let eje=null;
+  // bisagras impresas: Yw = cara de fuera de la pared trasera, Zt = altura donde apoya la tapa
+  const herraje=(X,lim,Yw,Zt)=>{const[cs,sitio]=sitiosB(X,lim,e.cols,l,t),hg=e.ranura??.3,ag=Math.min(12,Zt-hg/2-GAP-2*BP-4),b=pinzas(t,hg,ag),Cy=Yw-b.yw,Cz=Zt-b.zl,ej=[];prisma(ej,circulo(0,0,.87,16),[],0,BW);eje={y:Cy,z:Cz};
+    // de pie en la impresora: la de la caja tal cual y la de la tapa girada, para que el nudillo quede abajo
+    const gira=(m,f)=>{const o=[];o.partes=m.partes;for(let i=0;i<m.length;i+=3)o.push(...f(m[i],m[i+1],m[i+2]));return o};
+    D.push({nombre:'Pinza de la caja',malla:gira(b.m[0],(x,y,z)=>[y,z,x+BW/2]),n:cs.length,color:e.cImp,donde:cs.map(c=>(p,q,k)=>[c+k-BW/2,Cy+p,Cz+q]),desp:cs.map(()=>[0,1.5,.5])});
+    D.push({nombre:'Pinza de la tapa',malla:gira(b.m[1],(x,y,z)=>[y,-z,BW/2-x]),n:cs.length,color:e.cImp,tapa:true,donde:cs.map(c=>(p,q,k)=>[c+BW/2-k,Cy+p,Cz-q]),desp:cs.map(()=>[0,1.5,3.4])});
+    D.push({nombre:'Eje',malla:ej,n:0,color:e.cImp,donde:cs.map(c=>(x,y,z)=>[c+z-BW/2,Cy+x,Cz+y]),desp:cs.map(()=>[0,1.5,1.9])});
+    const h=BW/2+.25,hx=cs.flatMap(c=>[c-BT,c+BT]);
+    return{cs,hx,sitio,zp:Cz+b.pA,yt:Cy+b.pB,fondo:Cy+b.yf,bajo:Cz+b.zf,canto:Cz+b.z0,
+      detras:(w,y1)=>[[w/2,y1],...cs.slice().sort((p,q)=>q-p).flatMap(c=>[[c+h,y1],[c+h,Cy+b.yB],[c-h,Cy+b.yB],[c-h,y1]]),[-w/2,y1]]}};
+  const agus=(xs,y)=>xs.map(x=>circulo(x,y,1.05,20));
+  const libre=(hs,cs,W,z)=>hs.filter(q=>{const b=caja2([q]);return b[3]<z-2.5||cs.every(c=>b[2]<W/2+c-BW/2-2.5||b[0]>W/2+c+BW/2+2.5)});
 
   if(e.modelo==='madera'){
-    const X=l+2*t,Y=a+2*t,Z=h+t,dx=dientes(X,t,e.diente),dy=dientes(Y,t,e.diente),dz=dientes(Z,t,e.diente),en=(v,L)=>v<t||v>L-t;
+    const X=l+2*t,Y=a+2*t,Z=h+t,H3=bis==='3d'?herraje(X,l/2,Y/2,Z):null,dx=dientes(X,t,e.diente),dy=dientes(Y,t,e.diente),dz=dientes(Z,t,e.diente),en=(v,L)=>v<t||v>L-t;
     const F=silueta([0,t,X-t,X,...dx.c],[0,t,Z,...dz.c],(x,z)=>en(x,X)?dz.par(z)&&(z>t||dx.par(x)):z>t||dx.par(x))[0];
     const S=silueta([0,t,Y-t,Y,...dy.c],[0,t,Z,...dz.c],(y,z)=>en(y,Y)?z>t&&!dz.par(z):z>t||dy.par(y))[0];
     const B=silueta([0,t,X-t,X,...dx.c],[0,t,Y-t,Y,...dy.c],(x,y)=>en(x,X)?!en(y,Y)&&!dy.par(y):!en(y,Y)||!dx.par(x))[0];
+    // bisagra de madera: orejas con agujero en los laterales y pestañas cuadradas en la tapa
+    const rh=(Math.SQRT2*t+.4)/2,rE=rh+4,Yp=Y/2-t-(Math.SQRT1_2*t+1.9),zp=Z+t/2;let SD=S,SI=S,HD=[],HI=[],FT=F;
+    if(bis==='madera'){
+      const up=Yp+Y/2,g0=Math.PI+Math.asin(t/2/rE),oreja=Array.from({length:21},(_,i)=>{const g=.6+(g0-.6)*i/20;return[up+rE*Math.cos(g),zp+rE*Math.sin(g)]}),i=S.findIndex((q,n)=>{const b=S[(n+1)%S.length];return Math.abs(q[1]-Z)<1e-6&&Math.abs(b[1]-Z)<1e-6});
+      SD=limpia([...S.slice(0,i+1),[Y,Z],[Y,Z+t*.6],...oreja,...S.slice(i+1)]);HD=[circulo(up,zp,rh,40)];SI=SD.map(([u,v])=>[Y-u,v]).reverse();HI=[circulo(Y-up,zp,rh,40)];
+      const j=F.findIndex((q,n)=>{const b=F[(n+1)%F.length];return Math.abs(q[1]-Z)<1e-6&&Math.abs(b[1]-Z)<1e-6});FT=[...F.slice(0,j+1),[X-t-.25,Z],[X-t-.25,Z+t],[t+.25,Z+t],[t+.25,Z],...F.slice(j+1)];eje={y:Yp,z:zp};
+    }
     pon('Suelo',B,[],PLANO(X,Y,0),[0,0,-1]);const cz=t+6+(h-(e.tapa?t:0)-12)/2,ch=h-(e.tapa?t:0)-12,cf=calado(e.calado,X-2*t-12,ch,X/2,cz),cs=calado(e.calado,Y-2*t-12,ch,Y/2,cz),liso=!e.tapa&&(e.icono!=='nada'||e.texto.trim());
-    const f=pon('Frente',F,liso?[]:cf,FRENTE(X,Y,t),[0,-1,0]);pon('Trasera',F,cf,DETRAS(X,Y,t),[0,1,0]);pon('Lado izquierdo',S,cs,IZQ(X,Y,t),[-1,0,0]);pon('Lado derecho',S,cs,DER(X,Y,t),[1,0,0]);
-    cruces(l,a,t,Math.min(hs,h-(e.tapa?t+.5:0)));
-    if(e.tapa){const T=pon('Tapa',redondo(X,Y,3).map(([x,y])=>[x+X/2,y+Y/2]),[],PLANO(X,Y,Z),[0,0,3.4]);pon('Guía de la tapa',redondo(l-.8,a-.8,2).map(([x,y])=>[x+l/2,y+a/2]),[],PLANO(l,a,Z-t),[0,0,2.7]);graba(T,X-14,Y-14,X/2,Y/2)}
+    const f=pon('Frente',F,liso?[]:cf,FRENTE(X,Y,t),[0,-1,0]);pon('Trasera',H3?rebaja(F,Z,H3.canto,H3.cs.map(c=>X/2-c)):FT,H3?[...libre(cf,H3.cs,X,H3.bajo),...agus(H3.hx.map(x=>X/2-x),H3.zp)]:cf,DETRAS(X,Y,t),[0,1,0]);pon('Lado izquierdo',SI,[...cs,...HI],IZQ(X,Y,t),[-1,0,0]);pon('Lado derecho',SD,[...cs,...HD],DER(X,Y,t),[1,0,0]);
+    const hc=H3&&!H3.sitio&&e.cols>1?Math.min(hs,H3.bajo-t-.4):hs;if(hc<7&&hc<hs)mal.push('Con tantas columnas y tan poca altura, la bisagra choca con los separadores. Sube el alto o quita una columna.');cruces(l,a,t,Math.min(hc,h-(e.tapa?t+.5:0)));
+    if(H3){const T=pon('Tapa',tapaPestana(X,-Y/2,Y/2,H3.detras(X,Y/2)),agus(H3.hx,H3.yt),(u,v,w)=>[u,v,Z+w],[0,0,3.4],{tapa:true});graba(T,X-14,H3.fondo+Y/2-9,0,(H3.fondo-Y/2+1)/2)}
+    else if(bis==='madera'){const y1=Yp-rE-.7,w=X/2-t-.3,T=pon('Tapa',tapaPestana(X,-Y/2,0,[[X/2,y1],[w,y1],[w,Yp-t/2],[X/2,Yp-t/2],[X/2,Yp+t/2],[-X/2,Yp+t/2],[-X/2,Yp-t/2],[-w,Yp-t/2],[-w,y1],[-X/2,y1]]),[],(u,v,k)=>[u,v,Z+k],[0,0,3.4],{tapa:true});graba(T,X-14,y1+Y/2-9,0,(y1-Y/2+1)/2)}
+    else if(e.tapa){const T=pon('Tapa',redondo(X,Y,3).map(([x,y])=>[x+X/2,y+Y/2]),[],PLANO(X,Y,Z),[0,0,3.4]);pon('Guía de la tapa',redondo(l-.8,a-.8,2).map(([x,y])=>[x+l/2,y+a/2]),[],PLANO(l,a,Z-t),[0,0,2.7]);graba(T,X-14,Y-14,X/2,Y/2)}
     else graba(f,X-4*t-8,h-10,X/2,t+h/2);
-    return fin(X,Y,Z+(e.tapa?t:0));
+    return fin(X,Y,Z+(H3?t+BP+.4:bis==='madera'?t/2+rE:e.tapa?t:0));
   }
   if(e.modelo==='mixta'){
     const g=t+HG,X=l+2*g,Y=a+2*g,S=g+FP,A=S+ALA,z0=FS,Z=h+t,p=X-2*S-.4,q=Y-2*S-.4,M=A+8;
@@ -87,17 +151,18 @@ function laser(e){
     D.push({nombre:'Esquina',malla:m,n:4,color:e.cImp,donde:[gira(1,0,-X/2,-Y/2),gira(0,1,X/2,-Y/2),gira(-1,0,X/2,Y/2),gira(0,-1,-X/2,Y/2)],desp:[[-1,-1,0],[1,-1,0],[1,1,0],[-1,1,0]]});
     const mx=(X-p)/2,my=(Y-q)/2,hol=HG/2,R=(w,k)=>rect(0,0,w,k);
     const cz=t+6+(h-(e.tapa?t:0)-12)/2,ch=h-(e.tapa?t:0)-12,cf=calado(e.calado,p-2*(ALA+3),ch,p/2,cz),cs=calado(e.calado,q-2*(ALA+3),ch,q/2,cz),liso=!e.tapa&&(e.icono!=='nada'||e.texto.trim());
-    const f=pon('Frente',R(p,Z),liso?[]:cf,(u,v,w)=>[u+mx-X/2,t-w-Y/2+hol,z0+v],[0,-1.3,0]);pon('Trasera',R(p,Z),cf,(u,v,w)=>[X/2-mx-u,Y/2-t+w-hol,z0+v],[0,1.3,0]);
+    const T0=z0+Z,Yw=Y/2-hol,H3=bis==='3d'&&!mal.length&&X/2-A-.6>=BW/2+.3?herraje(X,X/2-A-.6,Yw,T0):null;if(bis==='3d'&&!H3&&!mal.length)mal.push('Con bisagras, la caja tiene que ser más larga. Prueba con 80 mm o más.');
+    const f=pon('Frente',R(p,Z),liso?[]:cf,(u,v,w)=>[u+mx-X/2,t-w-Y/2+hol,z0+v],[0,-1.3,0]);pon('Trasera',H3?rebaja(R(p,Z),Z,H3.canto-z0,H3.cs.map(c=>p/2-c)):R(p,Z),H3?[...libre(cf,H3.cs,p,H3.bajo-z0),...agus(H3.hx.map(x=>p/2-x),H3.zp-z0)]:cf,(u,v,w)=>[X/2-mx-u,Y/2-t+w-hol,z0+v],[0,1.3,0]);
     pon('Lado izquierdo',R(q,Z),cs,(u,v,w)=>[t-w-X/2+hol,Y/2-my-u,z0+v],[-1.3,0,0]);pon('Lado derecho',R(q,Z),cs,(u,v,w)=>[X/2-t+w-hol,u+my-Y/2,z0+v],[1.3,0,0]);
     const suelo=(j,z,nom,d)=>{const w=l-2*j,k=a-2*j,c=A-g+.4-j+.0;return pon(nom,silueta([0,c,w-c,w],[0,c,k-c,k],(x,y)=>!((x<c||x>w-c)&&(y<c||y>k-c)))[0],[],PLANO(w,k,z),d)};
     suelo(.3,z0,'Suelo',[0,0,-.7]);
     // los separadores se acortan para no chocar con las esquinas solo si caen encima; el reparto normal cae lejos
-    cruces(l-.6,a-.6,z0+t,Math.min(hs,h-(e.tapa?t+.5:0)));
-    const T0=z0+Z;
+    const hc=H3&&!H3.sitio&&e.cols>1?Math.min(hs,H3.bajo-z0-t-.4):hs;if(hc<7&&hc<hs)mal.push('Con tantas columnas y tan poca altura, la bisagra choca con los separadores. Sube el alto o quita una columna.');cruces(l-.6,a-.6,z0+t,Math.min(hc,h-(e.tapa?t+.5:0)));
     if(e.cols>1&&l/e.cols<ALA+FP+t||e.filas>1&&a/e.filas<ALA+FP+t)mal.push('Hay demasiados huecos: el primer separador choca con la esquina impresa. Quita alguno o agranda la caja.');
-    if(e.tapa){const w=X+2*FP,k=Y+2*FP,T=pon('Tapa',redondo(w,k,3).map(([x,y])=>[x+w/2,y+k/2]),[],PLANO(w,k,T0),[0,0,3.4]);suelo(.7,T0-t,'Guía de la tapa',[0,0,2.7]);graba(T,w-14,k-14,w/2,k/2)}
+    if(H3){const T=pon('Tapa',tapaPestana(X+2*FP,-Y/2-FP,Yw,H3.detras(X+2*FP,Yw)),agus(H3.hx,H3.yt),(u,v,w)=>[u,v,T0+w],[0,0,3.4],{tapa:true});graba(T,X-10,H3.fondo+Y/2+FP-9,0,(H3.fondo-Y/2-FP+1)/2)}
+    else if(e.tapa){const w=X+2*FP,k=Y+2*FP,T=pon('Tapa',redondo(w,k,3).map(([x,y])=>[x+w/2,y+k/2]),[],PLANO(w,k,T0),[0,0,3.4]);suelo(.7,T0-t,'Guía de la tapa',[0,0,2.7]);graba(T,w-14,k-14,w/2,k/2)}
     else graba(f,p-8,h-10,p/2,t+h/2);
-    return fin(X+2*FP,Y+2*FP,T0+(e.tapa?t:0));
+    return fin(X+2*FP,Y+2*FP,T0+(H3?t+BP+.4:e.tapa?t:0));
   }
   if(e.modelo==='tapa'){
     const w=4,m={esquina:'redonda',ex:l+2*w,ey:a+2*w},H=2+h;m.r=radio('redonda',m.ex,m.ey);
@@ -168,7 +233,7 @@ function laser(e){
   for(let i=0;i<e.copias;i++){const p=pon('Llavero',redondo(w,k,r),[circulo(x0,0,2.2,32)],(u,v,z)=>[u,v,i*(t+.4)+z],[0,0,i*.9]);const iz=x0+4.4,de=w/2-4;graba(p,de-iz,k-6,(iz+de)/2,0)}
   return fin(w,k,e.copias*(t+.4));
 
-  function fin(X,Y,Z){return{piezas:P,impresas:D,fuera:[X,Y,Z],mal,letra:Math.max(0,...P.map(p=>p.letra||0)),conLetra:e.texto.trim().length>0}}
+  function fin(X,Y,Z){return{eje,bis,piezas:P,impresas:D,fuera:[X,Y,Z],mal,letra:Math.max(0,...P.map(p=>p.letra||0)),conLetra:e.texto.trim().length>0}}
 }
 
 // Pieza de prueba: ranuras con el número que hay que poner en «Ancho del corte»

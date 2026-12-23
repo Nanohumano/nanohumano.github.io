@@ -9,7 +9,7 @@
 <meta property="og:title" content="Cajas a tu gusto · NANOHUMANO LABS">
 <meta property="og:description" content="Haz tu caja a medida y descárgala gratis para imprimirla en 3D.">
 <meta property="og:url" content="https://nanohumano.github.io/cajas/"><meta property="og:type" content="website">
-<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=13"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=14"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -132,7 +132,7 @@ ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 </form></main>
 <script src="three.min.js?v=1"></script>
 <script src="qrcode.js?v=1"></script>
-<script src="fuentes.js?v=13"></script><script src="caja.js?v=13"></script>
+<script src="fuentes.js?v=14"></script><script src="caja.js?v=14"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -505,6 +505,29 @@ B.onclick=async()=>{
 };
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(/[?&]instalar/.test(location.search))B.focus({preventScroll:true});
+}
+</script>
+<style>
+#cafe-ya{position:absolute;right:12px;top:64px;z-index:3;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:22px;background:#ffd23f;color:#0b0f14;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+#cafe-ya:hover{background:#ffe07a}
+#cafe{border:2px solid #ffd23f!important}#cafe .fila a{background:#ffd23f!important}
+#gracias{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;max-width:460px;margin:0 auto;background:#141b23;border:2px solid #ffd23f;border-radius:18px;padding:16px 18px 18px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#gracias h2{margin:0 40px 4px 0;font:700 18px/1.25 Orbitron,sans-serif}#gracias p{margin:0 0 12px;color:#d5dde5;font-size:15px}
+#gracias .tz{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}#gracias .tz a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:25px;background:#ffd23f;color:#0b0f14;font-weight:700;text-decoration:none}
+#gracias button{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:24px;line-height:1}
+</style>
+<div id="gracias" role="dialog" aria-label="Invítame a un café" hidden><button type="button" aria-label="Cerrar">×</button><h2>☕ ¡Tu archivo está listo!</h2><p>Es gratis y seguirá siéndolo. Si te ha servido, un café ayuda a mantener la web.</p><div class="tz"><a href="https://paypal.me/Nanohumano/2EUR" target="_blank" rel="noopener">2 €</a><a href="https://paypal.me/Nanohumano/3EUR" target="_blank" rel="noopener">3 €</a><a href="https://paypal.me/Nanohumano/5EUR" target="_blank" rel="noopener">5 €</a></div></div>
+<script>
+{ // Café: botón siempre a la vista y aviso después de descargar (una vez por visita)
+const a=document.createElement('a');a.id='cafe-ya';a.href='#cafe';a.textContent='☕ Invítame a un café';document.getElementById('vista').append(a);
+a.onclick=x=>{x.preventDefault();document.getElementById('cafe').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})};
+const g=document.getElementById('gracias');g.querySelector('button').onclick=()=>g.hidden=true;addEventListener('keydown',x=>{if(x.key==='Escape')g.hidden=true});
+// Contador anónimo: solo suma uno, sin cookies ni datos de nadie. ?de=ig dice de qué anuncio llega
+const suma=k=>{if(location.hostname==='nanohumano.github.io')fetch('https://abacus.jasoncameron.dev/hit/nanohumano.github.io/'+k,{keepalive:true}).catch(()=>{})},pag='cajas',lee=(s,k)=>{try{return s.getItem(k)}catch{}},pon=(s,k,v)=>{try{s.setItem(k,v)}catch{}};
+const hoy=new Date().toISOString().slice(0,10),de=(new URLSearchParams(location.search).get('de')||'').toLowerCase();
+if(!navigator.webdriver&&lee(localStorage,'nh-dia-'+pag)!==hoy){pon(localStorage,'nh-dia-'+pag,hoy);suma(pag+'-visitas');if(['ig','yt','fb','reddit','printables','prensa','grupos'].includes(de))suma('origen-'+de)}
+document.addEventListener('click',x=>{const b=x.target.closest('button[id^="b-"]');if(!b||b.disabled)return;if(!navigator.webdriver)suma(pag+'-descargas');
+  if(b.id==='b-prueba'||lee(sessionStorage,'nh-cafe'))return;setTimeout(()=>{g.hidden=false;pon(sessionStorage,'nh-cafe','1')},1400)},true);
 }
 </script>
 </body></html>
