@@ -8,7 +8,7 @@
 <meta property="og:title" content="Cajas a tu gusto · NANOHUMANO LABS">
 <meta property="og:description" content="Haz tu caja a medida y descárgala gratis para imprimirla en 3D.">
 <meta property="og:url" content="https://nanohumano.github.io/cajas/"><meta property="og:type" content="website">
-<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=7"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=8"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -100,7 +100,7 @@ ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 <div class="baja"><button type="button" id="b-todo">Descargar todo (3MF)</button></div>
 <p class="nota" id="notatodo"></p>
 <details><summary>Piezas sueltas en STL</summary><div class="baja"><button type="button" id="b-zip">Todos los STL juntos (ZIP)</button><button type="button" id="b-caja">Caja (STL)</button><button type="button" id="b-tapa">Tapa (STL)</button><button type="button" id="b-bandeja">Bandeja del doble fondo (STL)</button><button type="button" id="b-smovil">Soporte de móvil (STL)</button><button type="button" id="b-reloj">Soporte de reloj (STL)</button><button type="button" id="b-sueltos">Separadores (STL)</button><button type="button" id="b-cierres">Cierres (STL)</button><button type="button" id="b-arte">Dibujo en otro color (STL)</button></div></details>
-<ol><li>Abre el 3MF en tu programa de impresión (Anycubic, Bambu, Orca, Cura...). Vienen todas las piezas, ya tumbadas y sin soportes.</li><li>La <span class="n-tapa">tapa</span> lleva el dibujo dentro como segunda pieza. Revisa el filamento de cada una, porque algunos programas no leen los colores.</li><li>Con un solo color, descarga las piezas sueltas y no uses la del dibujo: queda grabado.</li></ol></fieldset>
+<ol><li>Abre el 3MF en tu programa de impresión (Anycubic, Bambu, Orca, Cura...). Vienen todas las piezas, ya tumbadas y sin soportes.</li><li>La <span class="n-tapa">tapa</span> lleva el dibujo dentro como segunda pieza. Revisa el filamento de cada una, porque algunos programas no leen los colores.</li><li>Imprime siempre la <span class="n-tapa">tapa</span> junto con su dibujo. Si va sola, las letras son huecos sin apoyo y salen con hilos. No necesitas soportes.</li><li>Con piezas sueltas en STL, carga la tapa y el dibujo a la vez y di que sí cuando pregunte si son un solo objeto con varias partes. Con un solo color, elige «Sin dibujo» y borra el texto.</li></ol></fieldset>
 <style>
 #consejos{list-style:none;padding:0;margin:0;display:grid;gap:10px}#consejos li{background:var(--placa);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:0;font-size:15px}#consejos b{display:block;color:var(--cian);margin-bottom:2px}
 #compras{display:grid;gap:8px}#compras a{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--placa);color:var(--ink);text-decoration:none;line-height:1.3}#compras a:hover{border-color:var(--nar)}
@@ -129,7 +129,7 @@ ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 </form></main>
 <script src="three.min.js?v=1"></script>
 <script src="qrcode.js?v=1"></script>
-<script src="fuentes.js?v=7"></script><script src="caja.js?v=7"></script>
+<script src="fuentes.js?v=8"></script><script src="caja.js?v=8"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -398,7 +398,7 @@ function cambia(){
   $('p-domo').hidden=e.forma!=='caja'||e.cierre==='tornillos';$('notadomo').textContent=e.domo<6?'Tapa plana. Súbela para tener más sitio dentro.':pieza?'':'';
   $('p-mesa').hidden=!me;$('p-int').hidden=me;for(const i of[1,2,3])$('p-n'+i).hidden=e['t'+i]!=='huecos';$('abrir').hidden=me;$('p-bis').hidden=cu||bo||e.cierre!=='maletin';
   $('interior').lastElementChild.hidden=bo;[...$('esquina').children].forEach((b,i)=>b.hidden=i===3?cu&&!me:i===4?cu&&!me||bo:i>4?bo:false);$('costillas').children[6].hidden=me||bo&&e.esquina!=='redonda';$('p-frente').hidden=$('p-secreto').hidden=false;$('p-frente').hidden=!cu||me;$('p-secreto').hidden=cu;
-  $('t-tapa').textContent=$('t-ctapa').textContent=cu?'Etiqueta':'Tapa';document.querySelector('.n-tapa').textContent=cu?'etiqueta':'tapa';$('b-tapa').textContent=cu?'Etiqueta (STL)':'Tapa (STL)';rotulo();
+  $('t-tapa').textContent=$('t-ctapa').textContent=cu?'Etiqueta':'Tapa';document.querySelectorAll('.n-tapa').forEach(x=>x.textContent=cu?'etiqueta':'tapa');$('b-tapa').textContent=cu?'Etiqueta (STL)':'Tapa (STL)';rotulo();
   $('p-cols').hidden=$('p-filas').hidden=I!=='rejilla';$('p-partes').hidden=!['grande','largo','porciones','movil'].includes(I);$('p-pieza').hidden=!pz;$('p-mezcla').hidden=I!=='mezcla'||me;$('p-celda').hidden=!(I==='panal'||pz&&e.pieza==='medida');$('p-nivel').hidden=['vacio','movil'].includes(I)||cu&&I==='rejilla';
   $('p-cierre').hidden=bo||cu;$('p-cost').hidden=false;$('r-ancho').parentNode.hidden=bo;$('r-ancho').parentNode.parentNode.querySelector('label').textContent=bo?'Ancho':'Largo';
   $('esquina').children[2].textContent=bo?'Hexagonal':'Recta';
