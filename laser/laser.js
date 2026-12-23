@@ -1,6 +1,35 @@
 // Cajas de madera para láser, solas o mezcladas con piezas impresas. Medidas en mm. Usa caja.js y fuentes.js.
 const FP=2.4, FS=2.4, HG=.3, ALA=10; // pared y suelo de las esquinas impresas, holgura de la ranura y lo que abraza la madera
-const MODELOS={madera:'Todo madera',mixta:'Madera y esquinas en 3D',tapa:'Caja 3D y tapa de madera',posavasos:'Posavasos',llavero:'Llavero'};
+const MODELOS={madera:'Todo madera',mixta:'Madera y esquinas en 3D',tapa:'Caja 3D y tapa de madera',farol:'Farol',reloj:'Reloj',arbol:'Árbol de Navidad',movil:'Soporte de móvil',posavasos:'Posavasos',llavero:'Llavero'};
+
+const CALADOS={nada:'Liso',hexagonos:'Panal',circulos:'Círculos',estrellas:'Estrellas',rayas:'Rayas'};
+// Agujeros decorativos repartidos en una zona de w x h centrada en cx,cy
+function calado(tipo,w,h,cx,cy){
+  const r=[];if(!CALADOS[tipo]||tipo==='nada'||w<14||h<14)return r;
+  if(tipo==='rayas'){const p=11,a=5,n=Math.floor((w+p-a)/p);for(let i=0;i<n;i++){const x=cx+(i-(n-1)/2)*p;r.push([...Array.from({length:9},(_,k)=>[x+a/2*Math.cos(k*Math.PI/8),cy+h/2-a/2+a/2*Math.sin(k*Math.PI/8)]),...Array.from({length:9},(_,k)=>[x-a/2*Math.cos(k*Math.PI/8),cy-h/2+a/2-a/2*Math.sin(k*Math.PI/8)])])}return r}
+  const R=tipo==='estrellas'?8:tipo==='circulos'?5.5:6.5,ax=tipo==='hexagonos'?R*Math.sqrt(3)/2:R,dx=2*ax+3.5;let dy=tipo==='hexagonos'?1.5*R+3.5*.87:tipo==='circulos'?dx*.87:2*R+2;
+  const n=Math.floor((w-2*ax)/dx)+1;if(n===1)dy=2*R+3;const m=Math.floor((h-2*R)/dy)+1;if(n<1||m<1)return r;
+  for(let j=0;j<m;j++){const k=n-(j%2&&n>1?1:0);for(let i=0;i<k;i++){const x=cx+(i-(k-1)/2)*dx,y=cy+(j-(m-1)/2)*dy;
+    r.push(tipo==='circulos'?circulo(x,y,R,28):tipo==='hexagonos'?poligono(x,y,R,6,30):Array.from({length:10},(_,q)=>{const g=Math.PI/2+q*Math.PI/5,u=q%2?R*.5:R;return[x+u*Math.cos(g),y+u*Math.sin(g)]}))}}
+  return r;
+}
+// Modelos ya pensados: solo hay que tocar y descargar
+const LISTOS=[
+ ['farol','Farol de estrellas','Madera y 3D',{modelo:'farol',fancho:110,falto:120,calado:'estrellas',icono:'nada',texto:'',cImp:'#d22f27'},'Solo con vela LED, nunca con una vela de verdad.'],
+ ['arbol','Árbol de Navidad','Madera y 3D',{modelo:'arbol',aalto:160,icono:'nada',texto:'',cImp:'#f5c400'}],
+ ['reloj','Reloj de pared','Madera y 3D',{modelo:'reloj',rdiam:190,icono:'engranaje',texto:'LABS',letra:'fuerte',cImp:'#f07818'},'Necesitas un mecanismo de reloj de cuarzo con eje de 8 mm.'],
+ ['osita','Cajita de Osita','Madera y 3D',{modelo:'mixta',largo:90,ancho:65,alto:40,icono:'huella',texto:'Osita',cImp:'#f07818'}],
+ ['movil','Soporte de móvil','Madera y 3D',{modelo:'movil',mancho:80,malto:110,icono:'rayo',texto:'NANO',letra:'fuerte',cImp:'#19a7c4'}],
+ ['escritorio','Bandeja de escritorio','Madera y 3D',{modelo:'mixta',largo:200,ancho:120,alto:45,cols:3,filas:2,nivel:80,tapa:false,icono:'lapiz',texto:'Escritorio',cImp:'#26262a'}],
+ ['tornillos','Caja de tornillos','Madera y 3D',{modelo:'tapa',largo:150,ancho:100,alto:30,cols:4,filas:3,nivel:100,icono:'destornillador',texto:'Tornillos',letra:'fuerte',cImp:'#f5c400'}],
+ ['te','Caja para el té','Madera',{modelo:'madera',largo:210,ancho:150,alto:70,cols:3,filas:2,nivel:80,icono:'flor',texto:'Té'}],
+ ['lapicero','Lapicero','Madera',{modelo:'madera',largo:75,ancho:75,alto:100,tapa:false,icono:'lapiz',texto:'Lápices'}],
+ ['cesta','Cesta de panal','Madera',{modelo:'madera',largo:160,ancho:110,alto:70,tapa:false,calado:'hexagonos',icono:'nada',texto:''}],
+ ['regalo','Caja de regalo','Madera',{modelo:'madera',largo:100,ancho:100,alto:60,icono:'regalo',texto:'Para ti'}],
+ ['etiquetas','Etiquetas de Navidad','Madera',{modelo:'llavero',llargo:75,lancho:30,copias:8,icono:'arbol',texto:'Feliz 2027'}],
+ ['posavasos','Posavasos','Madera',{modelo:'posavasos',forma:'hexagono',lado:100,copias:4,icono:'engranaje',texto:'Taller'}],
+ ['llaveros','Llaveros','Madera',{modelo:'llavero',llargo:60,lancho:26,copias:8,icono:'casa',texto:'Casa'}]
+];
 
 // Contorno de una zona hecha con rectángulos: xs, ys = cortes; llena(x,y) mira el centro de cada casilla
 function silueta(xs,ys,llena){
@@ -40,7 +69,8 @@ function laser(e){
     const F=silueta([0,t,X-t,X,...dx.c],[0,t,Z,...dz.c],(x,z)=>en(x,X)?dz.par(z)&&(z>t||dx.par(x)):z>t||dx.par(x))[0];
     const S=silueta([0,t,Y-t,Y,...dy.c],[0,t,Z,...dz.c],(y,z)=>en(y,Y)?z>t&&!dz.par(z):z>t||dy.par(y))[0];
     const B=silueta([0,t,X-t,X,...dx.c],[0,t,Y-t,Y,...dy.c],(x,y)=>en(x,X)?!en(y,Y)&&!dy.par(y):!en(y,Y)||!dx.par(x))[0];
-    pon('Suelo',B,[],PLANO(X,Y,0),[0,0,-1]);const f=pon('Frente',F,[],FRENTE(X,Y,t),[0,-1,0]);pon('Trasera',F,[],DETRAS(X,Y,t),[0,1,0]);pon('Lado izquierdo',S,[],IZQ(X,Y,t),[-1,0,0]);pon('Lado derecho',S,[],DER(X,Y,t),[1,0,0]);
+    pon('Suelo',B,[],PLANO(X,Y,0),[0,0,-1]);const cz=t+6+(h-(e.tapa?t:0)-12)/2,ch=h-(e.tapa?t:0)-12,cf=calado(e.calado,X-2*t-12,ch,X/2,cz),cs=calado(e.calado,Y-2*t-12,ch,Y/2,cz),liso=!e.tapa&&(e.icono!=='nada'||e.texto.trim());
+    const f=pon('Frente',F,liso?[]:cf,FRENTE(X,Y,t),[0,-1,0]);pon('Trasera',F,cf,DETRAS(X,Y,t),[0,1,0]);pon('Lado izquierdo',S,cs,IZQ(X,Y,t),[-1,0,0]);pon('Lado derecho',S,cs,DER(X,Y,t),[1,0,0]);
     cruces(l,a,t,Math.min(hs,h-(e.tapa?t+.5:0)));
     if(e.tapa){const T=pon('Tapa',redondo(X,Y,3).map(([x,y])=>[x+X/2,y+Y/2]),[],PLANO(X,Y,Z),[0,0,3.4]);pon('Guía de la tapa',redondo(l-.8,a-.8,2).map(([x,y])=>[x+l/2,y+a/2]),[],PLANO(l,a,Z-t),[0,0,2.7]);graba(T,X-14,Y-14,X/2,Y/2)}
     else graba(f,X-4*t-8,h-10,X/2,t+h/2);
@@ -56,8 +86,9 @@ function laser(e){
     const gira=(c,s,ox,oy)=>(x,y,z)=>[x*c-y*s+ox,x*s+y*c+oy,z];
     D.push({nombre:'Esquina',malla:m,n:4,color:e.cImp,donde:[gira(1,0,-X/2,-Y/2),gira(0,1,X/2,-Y/2),gira(-1,0,X/2,Y/2),gira(0,-1,-X/2,Y/2)],desp:[[-1,-1,0],[1,-1,0],[1,1,0],[-1,1,0]]});
     const mx=(X-p)/2,my=(Y-q)/2,hol=HG/2,R=(w,k)=>rect(0,0,w,k);
-    const f=pon('Frente',R(p,Z),[],(u,v,w)=>[u+mx-X/2,t-w-Y/2+hol,z0+v],[0,-1.3,0]);pon('Trasera',R(p,Z),[],(u,v,w)=>[X/2-mx-u,Y/2-t+w-hol,z0+v],[0,1.3,0]);
-    pon('Lado izquierdo',R(q,Z),[],(u,v,w)=>[t-w-X/2+hol,Y/2-my-u,z0+v],[-1.3,0,0]);pon('Lado derecho',R(q,Z),[],(u,v,w)=>[X/2-t+w-hol,u+my-Y/2,z0+v],[1.3,0,0]);
+    const cz=t+6+(h-(e.tapa?t:0)-12)/2,ch=h-(e.tapa?t:0)-12,cf=calado(e.calado,p-2*(ALA+3),ch,p/2,cz),cs=calado(e.calado,q-2*(ALA+3),ch,q/2,cz),liso=!e.tapa&&(e.icono!=='nada'||e.texto.trim());
+    const f=pon('Frente',R(p,Z),liso?[]:cf,(u,v,w)=>[u+mx-X/2,t-w-Y/2+hol,z0+v],[0,-1.3,0]);pon('Trasera',R(p,Z),cf,(u,v,w)=>[X/2-mx-u,Y/2-t+w-hol,z0+v],[0,1.3,0]);
+    pon('Lado izquierdo',R(q,Z),cs,(u,v,w)=>[t-w-X/2+hol,Y/2-my-u,z0+v],[-1.3,0,0]);pon('Lado derecho',R(q,Z),cs,(u,v,w)=>[X/2-t+w-hol,u+my-Y/2,z0+v],[1.3,0,0]);
     const suelo=(j,z,nom,d)=>{const w=l-2*j,k=a-2*j,c=A-g+.4-j+.0;return pon(nom,silueta([0,c,w-c,w],[0,c,k-c,k],(x,y)=>!((x<c||x>w-c)&&(y<c||y>k-c)))[0],[],PLANO(w,k,z),d)};
     suelo(.3,z0,'Suelo',[0,0,-.7]);
     // los separadores se acortan para no chocar con las esquinas solo si caen encima; el reparto normal cae lejos
@@ -79,6 +110,53 @@ function laser(e){
     const R=Math.min(9,l/6),dedo=Array.from({length:19},(_,n)=>{const g=Math.PI*(1-n/18);return[R*Math.cos(g),k+R*Math.sin(g)]});T=[...T.slice(0,i+1),...dedo,...T.slice(i+1)];
     const q=pon('Tapa',T,[],(u,v,z)=>[u,v,H+z],[0,0,1.4]);graba(q,l-8,a-12-R*1.6,0,R*.8);
     return fin(m.ex,m.ey,H+t+.2);
+  }
+  if(e.modelo==='farol'){
+    // seis tablas entre dos coronas impresas con ranuras; la de arriba es la misma, abierta y boca abajo
+    const n=6,q=Math.PI/n,g=t+HG,ap=e.fancho/2,a1=ap-g/2,hl=a1*Math.tan(q)-2,W=2*hl-.4,pr=8,H=e.falto+2*pr,rad=a=>a/Math.cos(q),hex=a=>poligono(0,0,rad(a),n,-90+180/n);
+    const giro=i=>-Math.PI/2+2*q*i,ran=Array.from({length:n},(_,i)=>{const f=giro(i),c=Math.cos(f),s=Math.sin(f);return[[-g/2,-hl],[g/2,-hl],[g/2,hl],[-g/2,hl]].map(([k,u])=>[(ap+k)*c-u*s,(ap+k)*s+u*c])});
+    const ext=hex(ap+g/2+3),int=hex(a1-3),hz=FS+pr,zt=2*FS+H+.3,ab=[],ar=[];
+    prisma(ab,ext,[],0,FS);prisma(ab,ext,[int,...ran],FS-.02,hz);prisma(ar,ext,[int],0,FS);prisma(ar,ext,[int,...ran],FS-.02,hz);
+    D.push({nombre:'Corona de abajo',malla:ab,n:1,color:e.cImp,donde:[(x,y,z)=>[x,y,z]],desp:[[0,0,-.4]]},{nombre:'Corona de arriba',malla:ar,n:1,color:e.cImp,donde:[(x,y,z)=>[x,-y,zt-z]],desp:[[0,0,.7]]});
+    const liso=e.icono!=='nada'||e.texto.trim(),h=calado(e.calado,W-10,e.falto-10,W/2,H/2);
+    for(let i=0;i<n;i++){const f=giro(i),c=Math.cos(f),s=Math.sin(f),k=pon(i?'Pared':'Frente',rect(0,0,W,H),!i&&liso?[]:h,(u,v,w)=>{const d=ap-t/2+w,x=u-W/2;return[d*c-x*s,d*s+x*c,FS+v]},[.9*c,.9*s,0]);if(!i)graba(k,W-8,e.falto-10,W/2,H/2)}
+    const o=fin(2*rad(ap+g/2+3),2*(ap+g/2+3),zt);o.luz=[0,0,zt*.42];return o;
+  }
+  if(e.modelo==='reloj'){
+    // esfera de madera apoyada en un aro impreso hueco por detrás, para la maquinaria
+    const d=e.rdiam,R=d/2,Re=R+.25+3,fo=18,m=[],n=160,ext=circulo(0,0,Re,n);prisma(m,ext,[circulo(0,0,R-4,n)],0,fo);prisma(m,ext,[circulo(0,0,R+.25,n)],fo-.02,fo+t+1.2);
+    D.push({nombre:'Aro',malla:m,n:1,color:e.cImp,donde:[(x,y,z)=>[x,(fo+t)/2-z,y+Re]],desp:[[0,.5,0]]});
+    const p=pon('Esfera',circulo(0,0,R,n),[circulo(0,0,4.1,40)],(u,v,w)=>[u,(fo+t)/2-fo-w,v+Re],[0,-.6,0]);graba(p,R*.72,R*.3,0,-R*.36);
+    for(let i=0;i<60;i++){const a=Math.PI/2-i*Math.PI/30,c=Math.cos(a),s=Math.sin(a),x=i%5?.5:1.3,b=R*(i%5?.94:.95),k=R*(i%5?.9:.86);p.grab.push([[k,-x],[b,-x],[b,x],[k,x]].map(([u,v])=>[u*c-v*s,u*s+v*c]))}
+    for(let i=1;i<=12;i++){const a=Math.PI/2-i*Math.PI/6;p.grab.push(...centra(trazos(String(i),e.letra),R*.16,R*.71*Math.cos(a),R*.71*Math.sin(a)))}
+    p.grab=p.grab.map(limpia).filter(c=>c.length>2);
+    return fin(2*Re,fo+t+1.2,2*Re);
+  }
+  if(e.modelo==='arbol'){
+    // dos siluetas cruzadas a media madera, pie y estrella impresos
+    const A=e.aalto,z0=2,pr=9,tr=Math.max(8,A*.06),y0=A*.1+pr,N=4,fin0=t/2+4,cu=15,paso=(A-y0)/N,b=k=>k<N?A*(.34-.062*k):0,lado=[[tr,0],[tr,y0]],hue=[];
+    for(let k=0;k<N;k++){const y=y0+k*paso,w=b(k),c=k<N-1?b(k+1)*.62:fin0;lado.push([w,y],[c,y+paso]);
+      const q=Math.min(4,paso*.13),x=w*.52,yc=y+q+Math.max(3.4,paso*.14);if(x-q>t/2+3.5)hue.push(circulo(x,yc,q,24),circulo(-x,yc,q,24))}
+    const M=A*.52,w=t+.2,izq=l=>l.slice().reverse().map(([x,y])=>[-x,y]);
+    const ca=[...lado,[w/2,A],[w/2,M],[-w/2,M],[-w/2,A],...izq(lado)],cb=[[w/2,0],...lado,[4,A],[4,A+cu],[-4,A+cu],[-4,A],...izq(lado),[-w/2,0],[-w/2,M+.3],[w/2,M+.3]];
+    pon('Árbol 1',ca,hue,(u,v,k)=>[u,t/2-k,z0+v],[0,0,.35]);pon('Árbol 2',cb,hue,(u,v,k)=>[k-t/2,u,z0+v],[0,0,1.5]);
+    const g=(t+HG)/2,L=tr+.25,rb=Math.max(A*.27,tr+8),pie=[],cruz=silueta([-L,-g,g,L],[-L,-g,g,L],(x,y)=>Math.abs(x)<g||Math.abs(y)<g)[0];prisma(pie,circulo(0,0,rb,96),[],0,z0);prisma(pie,circulo(0,0,rb,96),[cruz],z0-.02,z0+pr);
+    D.push({nombre:'Pie',malla:pie,n:1,color:e.cImp,donde:[(x,y,z)=>[x,y,z]],desp:[[0,0,0]]});
+    const R=Math.max(20,A*.13),ri=R*.5,dep=9,ye=-ri-g*(R*.809-ri)/(R*.588),es=[];
+    for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5;if(i===5){es.push([-g,ye],[-g,dep-ri],[g,dep-ri],[g,ye])}else{const q=i%2?ri:R;es.push([q*Math.cos(a),q*Math.sin(a)])}}
+    const me=[],zc=z0+A+cu-(dep-ri);prisma(me,es,[],0,8);D.push({nombre:'Estrella',malla:me,n:1,color:e.cImp,donde:[(x,y,z)=>[x,4-z,zc+y]],desp:[[0,0,2.1]]});
+    return fin(2*b(0),2*b(0),zc+R);
+  }
+  if(e.modelo==='movil'){
+    // pie impreso con una ranura inclinada; la madera es el respaldo. Se diseña de perfil (y,z) y se estira a lo ancho
+    const G=20*Math.PI/180,s=Math.sin(G),c=Math.cos(G),W=e.mancho,H=e.malto,g=t+HG,hu=13,z0=4,zR=14,pt=(v,n)=>[v*s+n*c,z0+v*c-n*s]; // v: a lo largo de la madera, n: hacia atrás
+    const vR=(zR-z0)/c,yR=pt(vR,0)[0],yL=yR-hu,yB=Math.max(42,H*.55),top=30,mu=6;
+    const perfil=[[yL-5,0],[yB,0],[yB,5],pt(top,g+mu),pt(top,g),pt(0,g),pt(0,0),[yR,zR],[yL,zR],[yL,zR+9],[yL-5,zR+9]];
+    const m=[];prisma(m,perfil,[],0,W);const o=[];for(let i=0;i<m.length;i+=3)o.push(m[i+2]-W/2,m[i],m[i+1]);o.partes=m.partes;
+    const my=(yL-5+yB)/2,j=HG/2;
+    D.push({nombre:'Pie',malla:o,n:1,color:e.cImp,donde:[(x,y,z)=>[x,y-my,z]],desp:[[0,0,0]]});
+    const q=pon('Respaldo',redondo(W,H,6).map(([x,y])=>[x+W/2,y+H/2]),[],(u,v,w)=>{const[y,z]=pt(v+j,t-w+j);return[u-W/2,y-my,z]},[0,.35,1]);graba(q,W-14,H-top-16,W/2,top+(H-top)/2);
+    return fin(W,Math.max(yB,pt(H,g)[0])-yL+5,pt(H,0)[1]);
   }
   if(e.modelo==='posavasos'){
     const d=e.lado,cont=e.forma==='cuadrado'?redondo(d,d,8):e.forma==='hexagono'?poligono(0,0,d/2,6,30):circulo(0,0,d/2,96);

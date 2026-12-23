@@ -8,7 +8,7 @@
 <meta property="og:title" content="Cajas a tu gusto · NANOHUMANO LABS">
 <meta property="og:description" content="Haz tu caja a medida y descárgala gratis para imprimirla en 3D.">
 <meta property="og:url" content="https://nanohumano.github.io/cajas/"><meta property="og:type" content="website">
-<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=9"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=11"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -93,7 +93,7 @@ ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 <div id="ajuste"><p class="sub">Ajuste de la tapa</p><div class="fila" id="holgura"></div></div>
 <p class="nota" id="notacierre"></p></fieldset>
 <fieldset id="p-secreto"><legend>Secretos</legend><div class="fila" id="secreto"></div><p class="nota" id="notasecreto"></p></fieldset>
-<fieldset><legend>Forma</legend><div class="fila" id="esquina"></div><div id="p-cost"><p class="sub">Textura</p><div class="fila" id="costillas"></div></div></fieldset>
+<fieldset><legend>Forma</legend><div class="fila" id="esquina"></div><div id="p-cost"><p class="sub">Textura</p><div class="fila" id="costillas"></div></div><div id="p-tapab"><p class="sub">Tapa del bote</p><div class="fila" id="tapaB"></div><p class="nota" id="notatapab"></p></div></fieldset>
 <fieldset><legend>Colores</legend><p class="sub" style="margin-top:0">Caja</p><div class="tira" id="cCaja"></div><p class="sub" id="t-ctapa">Tapa</p><div class="tira" id="cTapa"></div><p class="sub">Dibujo</p><div class="tira" id="cArte"></div><div id="p-ccierre"><p class="sub">Cierres</p><div class="tira" id="cCierre"></div></div></fieldset>
 <fieldset style="border:0"><legend>Descargar para imprimir</legend>
 <p id="aviso" role="status"></p>
@@ -130,13 +130,13 @@ ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 </form></main>
 <script src="three.min.js?v=1"></script>
 <script src="qrcode.js?v=1"></script>
-<script src="fuentes.js?v=9"></script><script src="caja.js?v=9"></script>
+<script src="fuentes.js?v=11"></script><script src="caja.js?v=11"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
 // Café por PayPal: enlace y cantidades en euros
 const CAFE='https://paypal.me/Nanohumano',CAFES=[2,3,5];
-const BASE={reloj:false,smovil:false,mezcla:'dos',tapaF:'plana',domo:0,candado:false,material:'PLA',forma:'caja',bisagra:'doble',t1:'huecos',t2:'movil',t3:'huecos',n1:3,n2:2,n3:2,frente:40,secreto:'nada',propio:[],qrTipo:'texto',qrTexto:'',red:'',clave:'',largo:120,ancho:70,alto:30,interior:'grande',cols:3,filas:2,partes:3,celda:20,nivel:100,pieza:'aa',icono:'destornillador',texto:'Taller',letra:'redonda',cierre:'maletin',cCierre:'#8b8f94',holgura:.2,esquina:'redonda',costillas:'futuro',cCaja:'#d22f27',cTapa:'#d22f27',cArte:'#f7f4ec'};
+const BASE={tapaB:'grande',reloj:false,smovil:false,mezcla:'dos',tapaF:'plana',domo:0,candado:false,material:'PLA',forma:'caja',bisagra:'doble',t1:'huecos',t2:'movil',t3:'huecos',n1:3,n2:2,n3:2,frente:40,secreto:'nada',propio:[],qrTipo:'texto',qrTexto:'',red:'',clave:'',largo:120,ancho:70,alto:30,interior:'grande',cols:3,filas:2,partes:3,celda:20,nivel:100,pieza:'aa',icono:'destornillador',texto:'Taller',letra:'redonda',cierre:'maletin',cCierre:'#8b8f94',holgura:.2,esquina:'redonda',costillas:'futuro',cCaja:'#d22f27',cTapa:'#d22f27',cArte:'#f7f4ec'};
 const IDEAS={
  'Herramientas':BASE,
  'Cofre del tesoro':{forma:'caja',largo:130,ancho:90,alto:42,domo:42,tapaF:'cofre',candado:true,cierre:'maletin',bisagra:'piano',esquina:'redonda',costillas:'hex',interior:'vacio',icono:'corona',texto:'Tesoro'},
@@ -155,8 +155,9 @@ const IDEAS={
  'Mesa de taller':{forma:'mesa',largo:190,ancho:120,alto:80,t1:'destor',t2:'alicates',t3:'puntas',esquina:'poly',icono:'destornillador',texto:'Taller'},
  'Cubeta de taller':{forma:'cubeta',largo:100,ancho:140,alto:60,interior:'rejilla',cols:3,filas:1,frente:40,esquina:'poly',costillas:'futuro',icono:'engranaje',texto:'Tuercas'},
  'Bote de botones':{forma:'bote',largo:80,alto:60,interior:'porciones',partes:4,nivel:70,esquina:'redonda',icono:'flor',texto:'Botones'},
+ 'Bote moleteado':{forma:'bote',tapaB:'ras',largo:70,alto:55,interior:'vacio',esquina:'redonda',costillas:'moleteado',icono:'rayo',texto:''},
  'Bote hexagonal':{forma:'bote',largo:70,alto:70,interior:'vacio',esquina:'recta',icono:'estrella',texto:''},
- 'Mascota':{forma:'bote',largo:90,alto:80,interior:'vacio',esquina:'redonda',icono:'huella',texto:'Mi perro'},
+ 'Mascota':{forma:'bote',tapaB:'ras',largo:90,alto:80,interior:'vacio',esquina:'redonda',icono:'huella',texto:'Mi perro'},
  'Regalo':{forma:'caja',largo:80,ancho:80,alto:40,interior:'panal',celda:24,nivel:60,icono:'corazon',texto:'Para ti'}};
 const COL={'Rojo':'#d22f27','Naranja':'#f07818','Amarillo':'#f5c400','Verde':'#2f9e4f','Cian':'#19a7c4','Azul':'#2456b8','Morado':'#7a3fa8','Rosa':'#ee7fae','Blanco':'#f7f4ec','Gris':'#8b8f94','Negro':'#26262a'};
 const INT={vacio:'Vacío',rejilla:'Cuadrícula',grande:'Uno grande y pequeños',largo:'Uno largo y pequeños',mosaico:'Mosaico',porciones:'Porciones',panal:'Panal',piezas:'Pilas y piezas',mezcla:'Pilas variadas',movil:'Separadores móviles'};
@@ -171,7 +172,7 @@ const TEMAS={
  'Vuelta al cole':[9,10,{icono:'lapiz',texto:'Mi estuche',cCaja:'#19a7c4',cTapa:'#f5c400',cArte:'#2456b8',cCierre:'#d22f27'}],
  'Halloween':[10,31,{icono:'calabaza',texto:'Truco o trato',cCaja:'#26262a',cTapa:'#26262a',cArte:'#f07818',cCierre:'#f07818'}],
  'Cumpleaños':[0,0,{icono:'tarta',texto:'Felicidades',cCaja:'#19a7c4',cTapa:'#ee7fae',cArte:'#f7f4ec',cCierre:'#f5c400'}]};
-const LISTAS={reloj:[false,true],smovil:[false,true],mezcla:['dos','todas'],tapaF:['plana','cofre','facetas'],candado:[false,true],material:['PLA','PETG'],forma:['caja','bote','cubeta','mesa'],bisagra:['doble','piano','tornillo'],t1:Object.keys(FILAS),t2:Object.keys(FILAS),t3:Object.keys(FILAS),interior:Object.keys(INT),pieza:Object.keys(PIEZAS),icono:[...Object.keys(ICONOS),'propio','qr'],letra:Object.keys(FUENTES),cierre:['maletin','presion','tornillos'],holgura:[.1,.2,.3],esquina:['redonda','poly','recta','octo','capsula','concava','escalon'],costillas:['futuro','hex','rombos','puntos','ladrillo','estrias',true,false],secreto:['nada','fondo','hucha','ambos'],qrTipo:['texto','wifi'],cCaja:Object.values(COL),cTapa:Object.values(COL),cArte:Object.values(COL),cCierre:Object.values(COL)};
+const LISTAS={tapaB:['grande','ras'],reloj:[false,true],smovil:[false,true],mezcla:['dos','todas'],tapaF:['plana','cofre','facetas'],candado:[false,true],material:['PLA','PETG'],forma:['caja','bote','cubeta','mesa'],bisagra:['doble','piano','tornillo'],t1:Object.keys(FILAS),t2:Object.keys(FILAS),t3:Object.keys(FILAS),interior:Object.keys(INT),pieza:Object.keys(PIEZAS),icono:[...Object.keys(ICONOS),'propio','qr'],letra:Object.keys(FUENTES),cierre:['maletin','presion','tornillos'],holgura:[.1,.2,.3],esquina:['redonda','poly','recta','octo','capsula','concava','escalon'],costillas:['futuro','moleteado','hex','rombos','puntos','ladrillo','estrias',true,false],secreto:['nada','fondo','hucha','ambos'],qrTipo:['texto','wifi'],cCaja:Object.values(COL),cTapa:Object.values(COL),cArte:Object.values(COL),cCierre:Object.values(COL)};
 const RANGOS={domo:[0,120],largo:[30,230],ancho:[30,230],alto:[12,150],cols:[1,10],filas:[1,10],partes:[2,8],celda:[4,60],nivel:[20,100],frente:[25,70],n1:[1,8],n2:[1,8],n3:[1,8]},TEXTOS={texto:18,qrTexto:150,red:32};
 // Lo que llega de un enlace o de otra visita se revisa: solo valores conocidos
 function sana(o){
@@ -206,6 +207,7 @@ const pinta=[
  opciones('forma',[['caja','Caja'],['bote','Bote de rosca'],['cubeta','Cubeta apilable'],['mesa','Organizador de mesa']]),
  opciones('reloj',[[false,'No'],[true,'Sí']]),
  opciones('smovil',[[false,'No'],[true,'Sí']]),
+ opciones('tapaB',[['grande','Más ancha'],['ras','Igual que el bote']]),
  opciones('mezcla',[['dos','AA y AAA'],['todas','AA, AAA, 9 V y C']]),
  opciones('tapaF',[['plana','Recta'],['cofre','Cofre del tesoro'],['facetas','Cofre moderno']]),
  opciones('candado',[[false,'Sin candado'],[true,'Con argolla para candado']]),
@@ -221,10 +223,10 @@ const pinta=[
  opciones('cierre',[['maletin','Maletín con cierres'],['presion','A presión'],['tornillos','Con 4 tornillos']]),
  opciones('holgura',[[.1,'Apretada'],[.2,'Normal'],[.3,'Suelta']]),
  opciones('esquina',[['redonda','Redonda'],['poly','Low poly'],['recta','Recta'],['octo','Octogonal'],['capsula','Cápsula'],['concava','Esquina metida'],['escalon','Escalón']]),
- opciones('costillas',[['futuro','Futurista'],['hex','Hexágonos'],['rombos','Rombos'],['puntos','Puntos'],['ladrillo','Ladrillo'],['estrias','Estrías'],[true,'Costillas'],[false,'Liso']]),
+ opciones('costillas',[['futuro','Futurista'],['moleteado','Moleteado'],['hex','Hexágonos'],['rombos','Rombos'],['puntos','Puntos'],['ladrillo','Ladrillo'],['estrias','Estrías'],[true,'Costillas'],[false,'Liso']]),
  ...['cCaja','cTapa','cArte','cCierre'].map(k=>opciones(k,Object.entries(COL).map(([n,c])=>[c,'',n]),'col'))];
 $('ideas').innerHTML=Object.keys(IDEAS).map(k=>`<button type="button" class="op">${k}</button>`).join('');
-$('ideas').onclick=x=>{const b=x.target.closest('button');if(b){const{cCaja,cTapa,cArte,cCierre,...r}=IDEAS[b.textContent];guarda();Object.assign(e,{domo:0,tapaF:'plana',candado:false,reloj:false,smovil:false},r);cambia()}};
+$('ideas').onclick=x=>{const b=x.target.closest('button');if(b){const{cCaja,cTapa,cArte,cCierre,...r}=IDEAS[b.textContent];guarda();Object.assign(e,{domo:0,tapaB:'grande',tapaF:'plana',candado:false,reloj:false,smovil:false},r);cambia()}};
 $('mitad').onclick=()=>{guarda();const t=Math.min(230,Math.max(30,e.alto+e.domo));e.domo=Math.min(120,Math.round(t/2)+1);e.alto=Math.max(12,t-e.domo);cambia()}; // reparte el alto entre caja y tapa
 $('medidas').innerHTML=Object.entries(MED).map(([k,[n,a,b]])=>`<div class="med"><label for="r-${k}">${n}</label><input type="range" id="r-${k}" min="${a}" max="${b}"><input type="number" id="n-${k}" min="${a}" max="${b}" inputmode="numeric" aria-label="${n} en milímetros"></div>`).join('');
 const SL={...MED,domo:['',0,120],celda:['',4,60],nivel:['',20,100],frente:['',25,70]};
@@ -247,8 +249,8 @@ $('azar').onclick=()=>{guarda();
   const c=Object.values(COL),n=[['estrella','Tesoros'],['corazon','Recuerdos'],['rayo','Peligro'],['engranaje','Inventos'],['huella','Premios'],['flor','Semillas'],['corona','Joyas'],['regalo','Sorpresa'],['pila','Energía'],['lapiz','Ideas'],['calabaza','Bu'],['casa','Llaves'],['senal','Antenas'],['destornillador','Chapuzas']];
   const[icono,texto]=uno(n),cTapa=uno(c),lum=h=>{const v=parseInt(h.slice(1),16);return .3*(v>>16)+.59*(v>>8&255)+.11*(v&255)};
   const forma=uno(['caja','caja','bote','cubeta','mesa']),tf=()=>uno(['huecos','huecos','lapices','destor','movil','puntas']);
-  Object.assign(e,{bisagra:uno(LISTAS.bisagra),tapaF:uno(['plana','cofre','facetas']),domo:uno([0,0,25,40]),candado:Math.random()<.3,t1:tf(),t2:tf(),t3:tf(),n1:uno([2,3,4]),n2:uno([1,2,3]),n3:uno([1,2,3]),forma,icono,texto,cTapa,cCaja:uno(c),cArte:uno(c.filter(x=>Math.abs(lum(x)-lum(cTapa))>75)),cCierre:uno(c),largo:forma==='bote'?entre(55,110):entre(70,150),ancho:forma==='cubeta'?entre(90,150):entre(50,100),alto:forma==='cubeta'?entre(45,80):entre(25,60),frente:uno([35,40,50]),
-    interior:forma==='cubeta'?uno(['rejilla','rejilla','grande','mosaico','panal','movil']):uno(Object.keys(INT).filter(x=>!['piezas','mezcla'].includes(x))),cols:uno([2,3,4]),filas:uno([1,2,3]),partes:uno([3,4,5,6]),celda:entre(15,30),nivel:uno([60,80,100]),letra:uno(LISTAS.letra),cierre:uno(['maletin','maletin','presion']),esquina:uno(forma==='caja'?LISTAS.esquina:forma==='bote'?['redonda','redonda','poly','recta','octo']:['redonda','poly','recta','concava','escalon']),reloj:Math.random()<.4,smovil:Math.random()<.5,costillas:uno(['futuro','futuro','hex','rombos','puntos','ladrillo','estrias',false]),secreto:uno(['nada','nada','nada','fondo','hucha'])});
+  Object.assign(e,{tapaB:uno(['grande','ras']),bisagra:uno(LISTAS.bisagra),tapaF:uno(['plana','cofre','facetas']),domo:uno([0,0,25,40]),candado:Math.random()<.3,t1:tf(),t2:tf(),t3:tf(),n1:uno([2,3,4]),n2:uno([1,2,3]),n3:uno([1,2,3]),forma,icono,texto,cTapa,cCaja:uno(c),cArte:uno(c.filter(x=>Math.abs(lum(x)-lum(cTapa))>75)),cCierre:uno(c),largo:forma==='bote'?entre(55,110):entre(70,150),ancho:forma==='cubeta'?entre(90,150):entre(50,100),alto:forma==='cubeta'?entre(45,80):entre(25,60),frente:uno([35,40,50]),
+    interior:forma==='cubeta'?uno(['rejilla','rejilla','grande','mosaico','panal','movil']):uno(Object.keys(INT).filter(x=>!['piezas','mezcla'].includes(x))),cols:uno([2,3,4]),filas:uno([1,2,3]),partes:uno([3,4,5,6]),celda:entre(15,30),nivel:uno([60,80,100]),letra:uno(LISTAS.letra),cierre:uno(['maletin','maletin','presion']),esquina:uno(forma==='caja'?LISTAS.esquina:forma==='bote'?['redonda','redonda','poly','recta','octo']:['redonda','poly','recta','concava','escalon']),reloj:Math.random()<.4,smovil:Math.random()<.5,costillas:uno(['futuro','futuro','moleteado','hex','rombos','puntos','ladrillo','estrias',false]),secreto:uno(['nada','nada','nada','fondo','hucha'])});
   if(forma==='mesa')Object.assign(e,{largo:entre(130,190),ancho:entre(100,130),alto:entre(70,100)});
   cambia();if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const giroN=++giroId,fin=-1.95+2*Math.PI,a0=az%(2*Math.PI),t0=performance.now(),g=n=>{if(giroN!==giroId)return;const u=Math.min(1,(n-t0)/900);az=a0+(fin-a0)*(1-(1-u)**3);cuadro();if(u<1)requestAnimationFrame(g);else az=-1.95};requestAnimationFrame(g)}
 };
@@ -398,10 +400,10 @@ function cambia(){
   const bo=e.forma==='bote',me=e.forma==='mesa',cu=e.forma==='cubeta'||me,I=e.interior,pz=!me&&I==='piezas';
   $('p-domo').hidden=e.forma!=='caja'||e.cierre==='tornillos';$('notadomo').textContent=e.domo<6?'Tapa plana. Súbela para tener más sitio dentro.':pieza?'':'';
   $('p-mesa').hidden=!me;$('p-int').hidden=me;for(const i of[1,2,3])$('p-n'+i).hidden=e['t'+i]!=='huecos';$('abrir').hidden=me;$('p-bis').hidden=cu||bo||e.cierre!=='maletin';
-  $('interior').lastElementChild.hidden=bo;[...$('esquina').children].forEach((b,i)=>b.hidden=i===3?cu&&!me:i===4?cu&&!me||bo:i>4?bo:false);$('costillas').children[6].hidden=me||bo&&e.esquina!=='redonda';$('p-frente').hidden=$('p-secreto').hidden=false;$('p-frente').hidden=!cu||me;$('p-secreto').hidden=cu;
+  $('interior').lastElementChild.hidden=bo;[...$('esquina').children].forEach((b,i)=>b.hidden=i===3?cu&&!me:i===4?cu&&!me||bo:i>4?bo:false);$('costillas').children[7].hidden=me||bo&&e.esquina!=='redonda';$('p-frente').hidden=$('p-secreto').hidden=false;$('p-frente').hidden=!cu||me;$('p-secreto').hidden=cu;
   $('t-tapa').textContent=$('t-ctapa').textContent=cu?'Etiqueta':'Tapa';document.querySelectorAll('.n-tapa').forEach(x=>x.textContent=cu?'etiqueta':'tapa');$('b-tapa').textContent=cu?'Etiqueta (STL)':'Tapa (STL)';rotulo();
   $('p-cols').hidden=$('p-filas').hidden=I!=='rejilla';$('p-partes').hidden=!['grande','largo','porciones','movil'].includes(I);$('p-pieza').hidden=!pz;$('p-mezcla').hidden=I!=='mezcla'||me;$('p-celda').hidden=!(I==='panal'||pz&&e.pieza==='medida');$('p-nivel').hidden=['vacio','movil'].includes(I)||cu&&I==='rejilla';
-  $('p-cierre').hidden=bo||cu;$('p-cost').hidden=false;$('r-ancho').parentNode.hidden=bo;$('r-ancho').parentNode.parentNode.querySelector('label').textContent=bo?'Ancho':'Largo';
+  $('p-tapab').hidden=!bo;$('notatapab').textContent=e.tapaB==='ras'?'Mismo grosor y misma textura de arriba abajo. Si haces otro bote con el mismo ancho y otra altura, le vale la misma tapa. La pared del bote sale más gruesa y gasta más filamento. Al cerrar, el dibujo de la tapa puede no coincidir justo con el de abajo.'+(e.costillas===false?' Liso agarra peor: mejor con textura.':''):'La tapa sobresale y se agarra muy bien.';$('p-cierre').hidden=bo||cu;$('p-cost').hidden=false;$('r-ancho').parentNode.hidden=bo;$('r-ancho').parentNode.parentNode.querySelector('label').textContent=bo?'Ancho':'Largo';
   $('esquina').children[2].textContent=bo?'Hexagonal':'Recta';
   for(const k in SL){$('r-'+k).value=e[k];$('n-'+k).value=e[k]}
   if($('texto').value!==e.texto)$('texto').value=e.texto;

@@ -268,14 +268,14 @@ function encoge(p,d){ // mete d mm un polígono convexo; null si no cabe
   return q;
 }
 // Texturas que se repiten: paso a lo ancho y a lo alto, y dibujo de cada pieza
-const TEJAS={hex:{u:10.4,v:9,f:poligono(0,0,8.4/Math.sqrt(3),6,30)},rombos:{u:10,v:5,f:[[4.2,0],[0,4.2],[-4.2,0],[0,-4.2]]},puntos:{u:8,v:7,f:poligono(0,0,3,8,22.5)},ladrillo:{u:15.6,v:7.6,f:rect(-7,-3,7,3)},estrias:{u:5,v:0,f:null}};
+const TEJAS={hex:{u:10.4,v:9,f:poligono(0,0,8.4/Math.sqrt(3),6,30)},rombos:{u:10,v:5,f:[[4.2,0],[0,4.2],[-4.2,0],[0,-4.2]]},moleteado:{u:5.2,v:2.6,m:1400,f:[[2.45,0],[0,2.45],[-2.45,0],[0,-2.45]]},puntos:{u:8,v:7,f:poligono(0,0,3,8,22.5)},ladrillo:{u:15.6,v:7.6,f:rect(-7,-3,7,3)},estrias:{u:5,v:0,f:null}};
 const conTextura=ac=>typeof ac==='string';
 function relieve(out,caras,tipo){
   const pon=(p,map)=>{p=limpia(p);if(p.length<3)return;if(area(p)<0)p.reverse();const q=encoge(p,RV);if(q)loft(out,[[p,-.8],[p,0],[q,RV]],map)};
   for(const{reg,map}of caras){
     const b=caja2([reg]),w=b[2]-b[0],h=b[3]-b[1];if(w<9||h<8)continue;
     if(tipo!=='futuro'){
-      const T=TEJAS[tipo],est=tipo==='estrias',E=est?1:Math.max(1,Math.sqrt(w*h/(220*T.u*T.v))),pu=T.u*E,pv=est?h:T.v*E,cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;
+      const T=TEJAS[tipo],est=tipo==='estrias',E=est?1:Math.max(1,Math.sqrt(w*h/((T.m?600:220)*T.u*T.v))),pu=T.u*E,pv=est?h:T.v*E,cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;
       const f=est?rect(-1.7,-h/2,1.7,h/2):T.f.map(q=>q.map(v=>v*E)),A=Math.abs(area(f)),nk=est?0:Math.ceil(h/pv/2)+1,ni=Math.ceil(w/pu/2)+1;
       for(let k=-nk;k<=nk;k++)for(let i=-ni;i<=ni;i++){let p=f.map(([u,v])=>[u+cx+(i+(k&1?.5:0))*pu,v+cy+k*pv]);
         for(let j=0;j<reg.length&&p.length>2;j++){const a=reg[j],c=reg[(j+1)%reg.length],nx=c[1]-a[1],ny=a[0]-c[0];p=corta(p,nx,ny,nx*a[0]+ny*a[1])}
@@ -406,7 +406,9 @@ function bote(e){
   const lados={redonda:NV,poly:12,recta:6,octo:8}[e.esquina]||NV,anillo=(ap)=>lados===NV?circulo(0,0,ap,NV):poligono(0,0,ap/Math.cos(Math.PI/lados),lados,90+180/lados);
   const cuello=circulo(0,0,Rn,NV),hueco=circulo(0,0,ri,NV);
   prisma(caja,cuello,[],0,SUELO);prisma(caja,cuello,[hueco],SUELO-S,alto);
-  if(lados!==NV)prisma(caja,anillo(Rn),[circulo(0,0,Rn-1,NV)],0,alto-falda-1.5);
+  // tapaB 'ras': el cuerpo engorda hasta la medida de la tapa y los dos llevan la misma textura
+  const ras=e.tapaB==='ras',RC0=ras?Rl+2.4:Rn,hc=alto-falda-(ras?.5:1.5),LT=TAPA+falda;
+  if(ras||lados!==NV)prisma(caja,anillo(RC0),[circulo(0,0,Rn-1,NV)],0,hc);
   rosca(caja,Rn,1,alto-10.5,0,NV*1.5);
   const cel=ff?interior(e,circulo(0,0,ri-1.6,NV),ri-1.6,ri-1.6,[]):interior(e,hueco,ri,ri,[]);
   if(ff){ponBandeja(dentroP,circulo(0,0,ri-.4,NV),cel,e);const g=circulo(0,0,ri+1,NV);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])prisma(caja,corta(g,-a,-b,-(ri-3)),[],SUELO-S,SUELO+HONDO)}
@@ -416,24 +418,27 @@ function bote(e){
   ponTapa(tapa,arte,ext,art,()=>hu?[ranura(yr)]:[],[0,DIBUJO,TAPA]);
   prisma(tapa,ext,[circulo(0,0,Rl,NV)],TAPA-S,TAPA+falda);
   rosca(tapa,Rl,-1,TAPA+.5,Math.round(NV*.4),Math.round(NV*1.7));
-  const ac=e.costillas,red=lados===NV,hc=alto-falda-1.5,cost=ac&&red;
+  const ac=e.costillas,red=lados===NV,cost=ac&&red;
   const costilla=(o,R,n,a,b,z0,z1)=>{for(let i=0;i<n;i++)prisma(o,giro([[R-1,-a],[R+1.4,-b],[R+1.4,b],[R-1,a]],360*i/n),[],z0,z1)};
-  if(cost&&ac!=='futuro')costilla(tapa,Rl+2.4,Math.max(12,Math.round(Rl*.7)),2,.8,0,TAPA+falda-.01);
-  if(red&&ac===true)costilla(caja,Rn,Math.max(8,Math.round(Rn*.25)),3,1.4,0,hc);
+  if(cost&&!ras&&ac!=='futuro')costilla(tapa,Rl+2.4,Math.max(12,Math.round(Rl*.7)),2,.8,0,TAPA+falda-.01);
+  if(red&&ac===true)for(const[o,z]of ras?[[caja,hc],[tapa,LT-.01]]:[[caja,hc]])costilla(o,RC0,Math.max(8,Math.round(RC0*(ras?.45:.25))),3,1.4,0,z);
   if(red&&ac==='futuro'){
     // tapa con ocho agarres anchos y cuerpo con aletas en espiral
     const arcR=(R,a)=>Array.from({length:7},(_,i)=>{const t=-a+2*a*i/6;return[R*Math.cos(t),R*Math.sin(t)]});
-    for(let i=0;i<8;i++){const T=R2=>giro([...arcR(R2,.24),...arcR(RT-1,.29).reverse()],45*i+22.5);loft(tapa,[[T(RT+.6),0],[T(RT+1.4),.8],[T(RT+1.4),TAPA+falda-.01]])}
-    const n=Math.max(8,Math.round(Rn*.24)),tw=Math.min(50,hc/Rn*38),ps=Math.max(2,Math.ceil(hc/3));
-    if(hc>8)for(let i=0;i<n;i++)loft(caja,Array.from({length:ps+1},(_,k)=>[giro([[Rn-1,-2.6],[Rn+1.4,-1.1],[Rn+1.4,1.1],[Rn-1,2.6]],360*i/n+tw*k/ps),hc*k/ps]));
+    if(!ras)for(let i=0;i<8;i++){const T=R2=>giro([...arcR(R2,.24),...arcR(RT-1,.29).reverse()],45*i+22.5);loft(tapa,[[T(RT+.6),0],[T(RT+1.4),.8],[T(RT+1.4),TAPA+falda-.01]])}
+    const n=Math.max(8,Math.round(RC0*.24)),tw=Math.min(50,hc/RC0*38);
+    for(const[o,z]of ras?[[caja,hc],[tapa,LT-.01]]:[[caja,hc]]){const ps=Math.max(2,Math.ceil(z/3));if(z>8)for(let i=0;i<n;i++)loft(o,Array.from({length:ps+1},(_,k)=>[giro([[RC0-1,-2.6],[RC0+1.4,-1.1],[RC0+1.4,1.1],[RC0-1,2.6]],360*i/n+tw*z/hc*k/ps),z*k/ps]))}
   }
   if(red&&conTextura(ac)&&ac!=='futuro'){ // la misma textura, enrollada alrededor del bote
-    const T=TEJAS[ac],est=ac==='estrias',W=2*Math.PI*Rn,h=hc-8,E=est?1:Math.max(1,Math.sqrt(W*h/(500*T.u*T.v))),n=Math.round(W/(T.u*E)),K=est?1:Math.floor((h-T.v*E*.85)/(T.v*E))+1;
-    const f=est?rect(-1.7,-h/2,1.7,h/2):ac==='ladrillo'?[...[-7,-3.5,0,3.5,7].map(u=>[u*E,-3*E]),...[7,3.5,0,-3.5,-7].map(u=>[u*E,3*E])]:T.f.map(q=>q.map(v=>v*E)),b=caja2([f]),q=f.map(([u,v])=>[u*(1-RV/b[2]),v*(1-RV/b[3])]);
-    if(h>7)for(let k=0;k<K;k++)for(let i=0;i<n;i++){const g=2*Math.PI*(i+(k&1?.5:0))/n,z=4+h/2+(k-(K-1)/2)*T.v*E;loft(caja,[[f,-1],[f,0],[q,RV]],(u,v,w)=>[(Rn+w)*Math.cos(g+u/Rn),(Rn+w)*Math.sin(g+u/Rn),z+v])}}
-  if(!red&&conTextura(ac))relieve(caja,Array.from({length:lados},(_,k)=>{const g=Math.PI/2+2*Math.PI*k/lados,c=Math.cos(g),q=Math.sin(g),w=Rn*Math.tan(Math.PI/lados)-2;return{reg:rect(-w,4,w,hc-3),map:(u,v,o)=>[(Rn+o)*c-u*q,(Rn+o)*q+u*c,v]}}),ac);
-  const D=Math.max(...ext.map(p=>p[0]))*2+(cost?2.8:0),D2=Math.max(...ext.map(p=>p[1]))*2+(cost?2.8:0);
-  return{caja,dentro:dentroP,tapa,arte,hucha:hu,bandeja:ff&&SUELO+HONDO,modulo:art.modulo,letra:art.letra,alto,fuera:[D,D2,alto+TAPA],huecos:cel.length||1};
+    const T=TEJAS[ac],est=ac==='estrias',W=2*Math.PI*RC0,h0=hc-8,E0=est?1:Math.max(1,Math.sqrt(W*h0/((T.m||500)*T.u*T.v)));
+    for(const[o,z0,h]of ras?[[caja,h0>=11?4:.9,h0>=11?h0:hc-1.8],[tapa,2,LT-4]]:[[caja,4,h0]]){
+      const fE=E=>est?rect(-1.7,-h/2,1.7,h/2):ac==='ladrillo'?[...[-7,-3.5,0,3.5,7].map(u=>[u*E,-3*E]),...[7,3.5,0,-3.5,-7].map(u=>[u*E,3*E])]:T.f.map(q=>q.map(v=>v*E)),b1=caja2([fE(1)]),E=ras&&!est?Math.min(E0,h/(b1[3]-b1[1])):E0,f=fE(E);
+      const n=Math.round(W/(T.u*E)),b=caja2([f]),K=est?1:Math.floor((h+1e-6-(ras||T.m?b[3]-b[1]:T.v*E*.85))/(T.v*E))+1,q=f.map(([u,v])=>[u*(1-RV/b[2]),v*(1-RV/b[3])]);
+      if(h>7)for(let k=0;k<K;k++)for(let i=0;i<n;i++){const g=2*Math.PI*(i+(k&1?.5:0))/n,z=z0+h/2+(k-(K-1)/2)*T.v*E;loft(o,[[f,-1],[f,0],[q,RV]],(u,v,w)=>[(RC0+w)*Math.cos(g+u/RC0),(RC0+w)*Math.sin(g+u/RC0),z+v])}}}
+  if(!red&&conTextura(ac))for(const[o,a,z]of ras?[[caja,hc>18?4:.4,hc>18?hc-2:hc-.4],[tapa,2,LT-2]]:[[caja,4,hc-3]])relieve(o,Array.from({length:lados},(_,k)=>{const g=Math.PI/2+2*Math.PI*k/lados,c=Math.cos(g),q=Math.sin(g),w=RC0*Math.tan(Math.PI/lados)-2;return{reg:rect(-w,a,w,z),map:(u,v,d)=>[(RC0+d)*c-u*q,(RC0+d)*q+u*c,v]}}),ac);
+  const vu=cost?2.8:0,D=Math.max(...ext.map(p=>p[0]))*2+vu,D2=Math.max(...ext.map(p=>p[1]))*2+vu;
+  const mide=k=>{let v=0;for(let i=k;i<tapa.length;i+=3)v=Math.max(v,Math.abs(tapa[i]));return 2*v};
+  return{caja,dentro:dentroP,tapa,arte,hucha:hu,bandeja:ff&&SUELO+HONDO,modulo:art.modulo,letra:art.letra,alto,fuera:ras?[mide(0),mide(1),alto+TAPA]:[D,D2,alto+TAPA],huecos:cel.length||1};
 }
 
 // ---------- maletín: bisagras y cierres con pasadores de filamento de 1,75 ----------
