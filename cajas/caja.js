@@ -672,8 +672,9 @@ const coloca2=(t,f)=>{const o=[];o.partes=(t.partes||[]).slice();for(let i=0;i<t
 function bolaClasica(e){
   const R=e.largo/2,Rl=R-5.5,ZP=4.8,CU=3.3,hayArte=e.icono!=='nada'||!!e.texto.trim(),arte=[],ang=[200,270,340];
   const mitad=delante=>{
-    const o=[],sup=delante&&hayArte?'lisa':e.bolaS,fac=sup==='facetas',K=fac?5:22,m=Math.max(10,Math.round(R/4)),ss=Array.from({length:K+1},(_,i)=>Math.sin(i/K*Math.PI/2)),rad=s=>R*Math.max(.05,Math.sqrt(Math.max(0,1-s*s)));
-    const onda=(a,s)=>1+Math.min(1,s*4)*(sup==='gajos'?.065*Math.abs(Math.sin(m*a/2)):sup==='espiral'?.065*Math.abs(Math.sin(m*a/2+s*m*.42)):0);
+    const o=[],sup=e.bolaS,cara=delante&&hayArte, // con dibujo, las ondas se apagan antes de llegar a él
+      fac=sup==='facetas',K=fac?5:22,m=Math.max(10,Math.round(R/4)),ss=Array.from({length:K+1},(_,i)=>Math.sin(i/K*Math.PI/2)),rad=s=>R*Math.max(.05,Math.sqrt(Math.max(0,1-s*s)));
+    const onda=(a,s)=>1+(cara?(s<.62?Math.min(1,s*6,(.62-s)*5):0):Math.min(1,s*4))*(sup==='gajos'?.065*Math.abs(Math.sin(m*a/2)):sup==='espiral'?.065*Math.abs(Math.sin(m*a/2+s*m*.42)):0);
     const todas=ss.map((s,i)=>[s*R,fac?pol(rad(s),12,-15*i):Array.from({length:240},(_,j)=>{const a=j/120*Math.PI,q=rad(s)*onda(a,s);return[q*Math.cos(a),q*Math.sin(a)]})]);
     const en=z=>{let i=0;while(i<todas.length-2&&z>todas[i+1][0])i++;const[a,c]=[todas[i],todas[i+1]],f=Math.min(1,Math.max(0,(z-a[0])/(c[0]-a[0])));return a[1].map((p,j)=>[p[0]+(c[1][j][0]-p[0])*f,p[1]+(c[1][j][1]-p[1])*f])};
     const fuera=z=>{const x=z/R;if(x>=1)return 0;let i=0;while(x>ss[i+1])i++;return rad(ss[i])+(rad(ss[i+1])-rad(ss[i]))*(x-ss[i])/(ss[i+1]-ss[i])};
@@ -686,12 +687,14 @@ function bolaClasica(e){
     // por dentro sigue la esfera y arriba acaba en un cono tendido: hueca y sin soportes
     const Re=R*(fac?.98:1)-2.4,zq=Re*Math.sin(58*Math.PI/180),rq=Re*Math.cos(58*Math.PI/180),cav=z=>Math.min(Rl+Math.max(0,z-ZP)*1.2,z<zq?Math.sqrt(Re*Re-z*z):rq-(z-zq)*2.2),z1=Math.min(R*(fac?.98:1)-2.6,zq+(rq-2)/2.2),zs=[...todas.map(t=>t[0]),...Array.from({length:Math.ceil((z1-ZP)/1.2)},(_,i)=>ZP+1.2*(i+1)),zq].sort((a,b)=>a-b).filter((z,i,l)=>!i||z-l[i-1]>.05);
     aro(o,[ZP-.02,...zs.filter(z=>z>ZP+.05&&z<z1-.05),z1].map(z=>({o:en(z),i:circulo(0,0,cav(z),NV),z})));
-    loft(o,[z1-.02,...zs.filter(z=>z>z1+.05)].map(z=>[en(z),z]));return o};
+    loft(o,[z1-.02,...zs.filter(z=>z>z1+.05)].map(z=>[en(z),z]));o.en=en;return o};
   const A=mitad(true),B=mitad(false);let letra=0;
-  if(hayArte){const a=dibujo(e,1.42*R,1.3*R),q=Math.max(...a.cs.flat().map(p=>Math.hypot(...p))),k=Math.min(1.25,.8*R/q);letra=a.letra*k;ponRelieve(arte,mueve(a.cs,k,0,0),-.9,1,(u,v,w)=>[u,v,Math.sqrt(Math.max(1,R*R-u*u-v*v))+w])}
+  // altura de la bola en cada punto: en la low poly, el dibujo sigue las caras
+  const memo=new Map(),alt=(u,v)=>{if(e.bolaS!=='facetas')return Math.sqrt(Math.max(1,R*R-u*u-v*v));const k=u+','+v;let z=memo.get(k);if(z===undefined){let a=0,b=R;for(let i=0;i<13;i++){const m=(a+b)/2;dentro([u,v],A.en(m))?a=m:b=m}memo.set(k,z=a)}return z};
+  if(hayArte){const a=dibujo(e,1.42*R,1.3*R),q=Math.max(...a.cs.flat().map(p=>Math.hypot(...p))),k=Math.min(1.25,.8*R/q);letra=a.letra*k;ponRelieve(arte,mueve(a.cs,k,0,0),-.9,1,(u,v,w)=>[u,v,alt(u,v)+w])}
   // capuchón: disco de dentro, cuello, campana y anilla
-  const C=[],yd=Math.sqrt(Rl*Rl-25)-1.4,q=R-yd,c=(r,z)=>[circulo(0,0,r,48),z];loft(C,[c(4.6,0),c(5,.4),c(5,1.6),c(2.95,3.65),c(2.95,2+q+.2),c(6.6,2+q+3.85),c(6.6,2+q+7),c(5.8,2+q+7.8)]);
-  const zt=2+q+7.8;prismaM(C,[[-4.6,zt-1],[4.6,zt-1],[4.6,zt+4],...arcoP(0,zt+4,4.6,0,180,16).slice(1,-1),[-4.6,zt+4]],[circulo(0,zt+4,2.3,20)],-1.6,1.6,(x,y,z)=>[x,-z,y]);
+  const C=[],yd=Math.sqrt(Rl*Rl-25)-1.4,q=R-yd,sep=e.bolaS==='lisa'?.2:.6+R*.04,c=(r,z)=>[circulo(0,0,r,48),z];loft(C,[c(4.6,0),c(5,.4),c(5,1.6),c(2.95,3.65),c(2.95,2+q+sep),c(6.6,2+q+sep+3.65),c(6.6,2+q+sep+6.8),c(5.8,2+q+sep+7.6)]);
+  const zt=2+q+sep+7.6;prismaM(C,[[-4.6,zt-1],[4.6,zt-1],[4.6,zt+4],...arcoP(0,zt+4,4.6,0,180,16).slice(1,-1),[-4.6,zt+4]],[circulo(0,zt+4,2.3,20)],-1.6,1.6,(x,y,z)=>[x,-z,y]);
   const D=2*R*(/gajos|espiral/.test(e.bolaS)?1.065:e.bolaS==='facetas'?1.035:1);
   return{...vacia,adorno:[['Mitad de delante',[['Mitad de delante',A,'cCaja'],...(arte.length?[['Dibujo',arte,'cArte']]:[])]],['Mitad de atrás',[['Mitad de atrás',B,'cCaja']]],['Capuchón',[['Capuchón',C,'cTapa']]]],
     letra,alto:e.largo,abre:true,clasica:{A,B,C,yd,R},vista:[{m:coloca2(A,(x,y,z)=>[x,-z,y+R]),c:'cCaja',y:-.45},{m:coloca2(B,(x,y,z)=>[-x,z,y+R]),c:'cCaja',y:.45},{m:coloca2(C,(x,y,z)=>[x,y,z+R+yd-2]),c:'cTapa'},...(arte.length?[{m:coloca2(arte,(x,y,z)=>[x,-z,y+R]),c:'cArte',y:-.45}]:[])],fuera:[D,2*R,2*R+17]};
