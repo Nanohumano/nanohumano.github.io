@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Cajas para láser a tu gusto · NANOHUMANO LABS</title>
-<link rel="alternate" hreflang="es" href="https://nanohumano.github.io/laser/"><link rel="alternate" hreflang="en" href="https://nanohumano.github.io/laser/?lang=en"><link rel="alternate" hreflang="fr" href="https://nanohumano.github.io/laser/?lang=fr"><link rel="alternate" hreflang="de" href="https://nanohumano.github.io/laser/?lang=de"><link rel="alternate" hreflang="x-default" href="https://nanohumano.github.io/laser/"><script src="/idiomas.js?v=21"></script>
+<link rel="alternate" hreflang="es" href="https://nanohumano.github.io/laser/"><link rel="alternate" hreflang="en" href="https://nanohumano.github.io/laser/?lang=en"><link rel="alternate" hreflang="fr" href="https://nanohumano.github.io/laser/?lang=fr"><link rel="alternate" hreflang="de" href="https://nanohumano.github.io/laser/?lang=de"><link rel="alternate" hreflang="x-default" href="https://nanohumano.github.io/laser/"><script src="/idiomas.js?v=23"></script>
 <link rel="manifest" href="manifest.webmanifest"><script>addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.pideInstalar=e})</script>
 <meta name="description" content="Faroles, relojes, árboles de Navidad, cajas y más: madera cortada con láser mezclada con piezas impresas en 3D. Descarga SVG, DXF y 3MF gratis y sin registro.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B0F14">
 <link rel="canonical" href="https://nanohumano.github.io/laser/"><link rel="icon" href="/logo.png"><link rel="apple-touch-icon" href="/laser/icono-192.png?v=1">
-<meta property="og:title" content="Cajas para láser a tu gusto"><meta property="og:description" content="Madera y filamento juntos: farol, reloj, árbol, cajas... Elige, cambia y descarga gratis."><meta property="og:url" content="https://nanohumano.github.io/laser/"><meta property="og:type" content="website"><meta property="og:image" content="https://nanohumano.github.io/laser/portada.jpg?v=21"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Cajas para láser a tu gusto"><meta property="og:description" content="Madera y filamento juntos: farol, reloj, árbol, cajas... Elige, cambia y descarga gratis."><meta property="og:url" content="https://nanohumano.github.io/laser/"><meta property="og:type" content="website"><meta property="og:image" content="https://nanohumano.github.io/laser/portada.jpg?v=23"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0b0f14;--placa:#141b23;--ink:#fff;--soft:#a3b0bd;--line:#2f3d4c;--cian:#00e5ff;--nar:#ff7a00;--neg:#0b0f14}
@@ -68,7 +68,7 @@ ol,ul{padding-left:20px;margin:8px 0 0;font-size:15px}li{margin-bottom:7px}
 <a class="cartel" href="/cajas/"><strong>¿Solo tienes impresora 3D?</strong><br>Haz cajas, cofres, botes moleteados y cubetas.</a>
 <section id="cafe"><h2>¿Te ha servido?</h2><p>Las cajas son gratis. Si quieres echar una mano, invítame a un café.</p><div class="fila"><a href="https://paypal.me/Nanohumano/2EUR" target="_blank" rel="noopener">2 €</a><a href="https://paypal.me/Nanohumano/3EUR" target="_blank" rel="noopener">3 €</a><a href="https://paypal.me/Nanohumano/5EUR" target="_blank" rel="noopener">5 €</a></div></section>
 </form></main>
-<script src="/cajas/three.min.js?v=1"></script><script src="/cajas/fuentes.js?v=21"></script><script src="/cajas/caja.js?v=21"></script><script src="laser.js?v=21"></script>
+<script src="/cajas/three.min.js?v=1"></script><script src="/cajas/fuentes.js?v=23"></script><script src="/cajas/caja.js?v=23"></script><script src="laser.js?v=23"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -87,7 +87,7 @@ function opciones(id,lista,cl='op'){const c=$(id);c.innerHTML=lista.map(([,h,n],
 const ic=cs=>cs.length?`<svg viewBox="-1.25 -1.25 2.5 2.5"><path fill-rule="evenodd" d="${cs.map(c=>'M'+c.map(([x,y])=>x.toFixed(3)+' '+(-y).toFixed(3)).join('L')+'Z').join('')}"/></svg>`:'<svg viewBox="-1.25 -1.25 2.5 2.5"><path d="M-.8-.6-.6-.8.8.6.6.8Z"/></svg>';
 const LASER={d1:['xTool D1 (5 W)',430,400],d1pro:['xTool D1 Pro (5 W)',430,400],otra:['Otra',900,900]};if(!LASER[e.maquina])e.maquina='otra';
 const pinta=[opciones('maquina',Object.entries(LASER).map(([k,v])=>[k,v[0]])),opciones('modelo',Object.entries(MODELOS)),opciones('forma',[['redondo','Redondo'],['hexagono','Hexágono'],['cuadrado','Cuadrado']]),opciones('calado',Object.entries(CALADOS)),opciones('bisagra',Object.entries(BISAGRAS)),opciones('tapa',[[true,'Con tapa'],[false,'Abierta']]),opciones('icono',Object.entries(ICONOS).map(([k,[n,c]])=>[k,ic(c),n]),'op ico'),opciones('letra',[['redonda','Redonda'],['fuerte','Fuerte'],['taller','Taller']]),opciones('cMadera',Object.entries(MADERAS).map(([n,c])=>[c,c,n]),'col'),opciones('cImp',Object.entries(COL).map(([n,c])=>[c,c,n]),'col')];
-$('listos').innerHTML=LISTOS.map(([id,n,d],i)=>`<button type="button" data-i="${i}" aria-pressed="false"><img src="modelos/${id}.jpg?v=21" alt="" width="480" height="360" loading="lazy"><span>${n}<small>${d}</small></span></button>`).join('');
+$('listos').innerHTML=LISTOS.map(([id,n,d],i)=>`<button type="button" data-i="${i}" aria-pressed="false"><img src="modelos/${id}.jpg?v=23" alt="" width="480" height="360" loading="lazy"><span>${n}<small>${d}</small></span></button>`).join('');
 function listo(i){const[id,n,,c,av]=LISTOS[i];e={...BASE,maquina:e.maquina,corte:e.corte,grosor:e.grosor,pw:e.pw,ph:e.ph,cMadera:e.cMadera,...c};e.texto=tx(e.texto);$('texto').value=e.texto;$('n-listo').textContent=`${n}, preparado.${av?' '+av:''}`;$('ir').hidden=false;[...$('listos').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));cambia()}
 $('listos').onclick=x=>{const b=x.target.closest('button');if(b)listo(+b.dataset.i)};$('ir').onclick=()=>$('bajar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 cambiaTexto();$('texto').value=e.texto;$('texto').oninput=x=>{e.texto=x.target.value;cambia()};

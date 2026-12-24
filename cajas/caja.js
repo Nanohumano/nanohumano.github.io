@@ -61,6 +61,7 @@ function contorno(m,d){
 // Dibujos de la tapa, en un cuadro de -1 a 1
 const giro=(p,g)=>{const c=Math.cos(g*Math.PI/180),s=Math.sin(g*Math.PI/180);return p.map(([x,y])=>[x*c-y*s,x*s+y*c])};
 const arco=(r0,r1,cy)=>{const p=[];for(let i=0;i<=20;i++){const a=(45+90*i/20)*Math.PI/180;p.push([r1*Math.cos(a),cy+r1*Math.sin(a)])}for(let i=20;i>=0;i--){const a=(45+90*i/20)*Math.PI/180;p.push([r0*Math.cos(a),cy+r0*Math.sin(a)])}return p};
+const arcoI=(x,y,r,a,b,n)=>Array.from({length:n+1},(_,i)=>{const g=(a+(b-a)*i/n)*Math.PI/180;return[x+r*Math.cos(g),y+r*Math.sin(g)]});
 const ICONOS={
   nada:['Sin dibujo',[]],
   destornillador:['Destornillador',[giro([[-.22,.2],[.22,.2],[.3,.35],[.3,1.05],[.2,1.2],[-.2,1.2],[-.3,1.05],[-.3,.35]],-45),giro([[-.1,.08],[-.1,-.8],[-.2,-.95],[-.2,-1.2],[.2,-1.2],[.2,-.95],[.1,-.8],[.1,.08]],-45)]],
@@ -78,6 +79,13 @@ const ICONOS={
   lapiz:['Lápiz',[giro([[-.25,-.5],[.25,-.5],[0,-1.15]],-45),giro(rect(-.25,-.38,.25,.62),-45),giro(rect(-.25,.74,.25,1.1),-45)]],
   calabaza:['Calabaza',[circulo(0,-.12,1,48,.78),[[-.55,.02],[-.15,.02],[-.35,.35]],[[.15,.02],[.55,.02],[.35,.35]],[[-.6,-.25],[-.3,-.35],[-.15,-.25],[0,-.36],[.15,-.25],[.3,-.35],[.6,-.25],[.3,-.62],[-.3,-.62]],[[-.12,.76],[.12,.76],[.2,1.08],[-.02,1.08]]]],
 copo:['Copo de nieve',[Array.from({length:6},(_,i)=>{const g=i*Math.PI/3,c=Math.cos(g),t=Math.sin(g);return[[.09,.16],[.09,.36],[.36,.6],[.25,.74],[.09,.6],[.09,.98],[-.09,.98],[-.09,.6],[-.25,.74],[-.36,.6],[-.09,.36],[-.09,.16]].map(([x,y])=>[x*c-y*t,x*t+y*c])}).flat()]],
+  muneco:['Muñeco de nieve',[[...arcoI(0,-.42,.56,-90,52,14),...arcoI(0,.32,.36,-38,52,10),[.38,.6],[.38,.7],[.24,.7],[.24,1],[-.24,1],[-.24,.7],[-.38,.7],[-.38,.6],...arcoI(0,.32,.36,128,218,10),...arcoI(0,-.42,.56,128,270,14)],circulo(-.13,.4,.055,12),circulo(.13,.4,.055,12),[[-.03,.31],[.2,.24],[-.03,.2]],circulo(0,-.2,.065,12),circulo(0,-.45,.065,12),circulo(0,-.7,.065,12)]],
+  campana:['Campana',[[[-.9,-.55],[.9,-.55],[.9,-.42],[.66,-.2],[.58,.2],[.46,.52],[.24,.7],[.13,.74],[.13,.95],[-.13,.95],[-.13,.74],[-.24,.7],[-.46,.52],[-.58,.2],[-.66,-.2],[-.9,-.42]],circulo(0,-.8,.18,20)]],
+  baston:['Bastón de caramelo',(()=>{const c=[...Array.from({length:7},(_,i)=>[.3,-1+i*.22]),...arcoI(-.12,.42,.42,8,205,15)],o=[];for(let i=0;i<c.length-1;i+=3){const p=c.slice(i,i+3);if(p.length<2)break;const L=[],D=[];p.forEach((q,j)=>{const a=c[Math.max(0,i+j-1)],b=c[Math.min(c.length-1,i+j+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/l*.17,(b[0]-a[0])/l*.17];L.push([q[0]+n[0],q[1]+n[1]]);D.unshift([q[0]-n[0],q[1]-n[1]])});o.push([...L,...D])}return o})()],
+  reno:['Reno',[[[0,-.98],[.2,-.93],[.3,-.72],[.36,-.36],[.8,-.3],[.86,-.12],[.62,-.06],[.36,-.1],[.24,.06],[.34,.3],[.62,.32],[.86,.62],[.76,.7],[.56,.5],[.58,.84],[.45,.84],[.4,.46],[.24,.42],[.1,.1],[-.1,.1],[-.24,.42],[-.4,.46],[-.45,.84],[-.58,.84],[-.56,.5],[-.76,.7],[-.86,.62],[-.62,.32],[-.34,.3],[-.24,.06],[-.36,-.1],[-.62,-.06],[-.86,-.12],[-.8,-.3],[-.36,-.36],[-.3,-.72],[-.2,-.93]],circulo(-.15,-.28,.06,12),circulo(.15,-.28,.06,12),circulo(0,-.74,.12,16)]],
+  gorro:['Gorro de Papá Noel',[rect(-.85,-.8,.75,-.46),[[-.7,-.36],[.6,-.36],[.56,0],[.62,.2],[.52,.24],[.3,.55],[0,.72],[-.3,.6],[-.55,.2]],circulo(.8,.08,.17,20)]],
+  calcetin:['Calcetín',[rect(-.35,.62,.5,.95),[[-.28,.52],[.43,.52],[.43,-.3],[.4,-.62],[.2,-.85],[-.45,-.9],[-.72,-.72],[-.72,-.5],[-.5,-.35],[-.28,-.2]]]],
+  acebo:['Acebo',[...[1,-1].map(k=>[[.12,.05],[.3,.35],[.38,.2],[.58,.48],[.66,.32],[.98,.55],[.84,.22],[.98,.08],[.72,.0],[.74,-.2],[.46,-.1],[.4,-.26]].map(([x,y])=>[k*x,y+.2])),circulo(0,-.05,.15,18),circulo(-.19,-.36,.15,18),circulo(.19,-.36,.15,18)]],
   tarta:['Tarta',[rect(-.95,-.9,.95,-.35),rect(-.7,-.23,.7,.2),rect(-.08,.32,.08,.7),circulo(0,.92,.1,20,.14)]],
   casa:['Casa',[[[0,.95],[1,.08],[.72,.08],[.72,-.85],[-.72,-.85],[-.72,.08],[-1,.08]],rect(-.2,-.6,.2,-.05)]]
 };
@@ -608,7 +616,7 @@ function relieveCurvo(out,cont,huecos,w0,w1,map){
 function ponRelieve(out,cs,w0,w1,map){const niv=cs.map((p,i)=>cs.filter((o,j)=>j!==i&&dentro(p[0],o)).length);cs.forEach((p,j)=>{if(niv[j]%2===0)relieveCurvo(out,p,cs.filter((o,i)=>niv[i]===niv[j]+1&&dentro(o[0],p)),w0,w1,map)})}
 const pol=(ap,n,g=0)=>poligono(0,0,ap/Math.cos(Math.PI/n),n,90+180/n+g); // polígono por la distancia al lado
 const vacia={caja:[],dentro:[],tapa:[],arte:[],huecos:0};
-function arbol(e){
+function arbol(e){if(e.montaje==='pisos')return arbolPisos(e);
   const W=e.largo/2,H=e.alto,n=e.pisos,L=e.lados||NV,st=e.estrella,br=Math.max(2,W*.075),t=[],b=[[],[]];
   const Rk=k=>W*(1-.8*k/n),pes=Array.from({length:n},(_,k)=>1+.35*(n-1-k)/n),sum=pes.reduce((a,x)=>a+x,0),u0=br+.6,P=[[0,W-u0],[u0,W]];let z=0;const bordes=[[u0,W]];
   for(let k=0;k<n;k++){const h=H*pes[k]/sum;z+=h;
@@ -627,10 +635,39 @@ function arbol(e){
   const pie=T.length?H+T.S*.7:0,ver=[{m:t,c:'cCaja'},{m:b[0],c:'cArte'},{m:b[1],c:'cCierre'}];
   if(T.length)ver.push({m:coloca2(T,(x,y,z)=>[x,1.5-z,y+pie]),c:'cTapa'});
   const partes=[['Árbol',[['Árbol',t,'cCaja'],...(b[0].length?[['Bolitas',b[0],'cArte'],['Bolitas 2',b[1],'cCierre']]:[])]]];if(T.length)partes.push(['Estrella',[['Estrella',T,'cTapa']]]);
-  const D=2*(L===NV?W:W/Math.cos(Math.PI/L))+(e.bolitas?2.3*br:0);
-  return{...vacia,adorno:partes,vista:ver,alto:H,fuera:[D,D,T.length?pie+T.S:H]};
+  const esq=L===NV?W:W/Math.cos(Math.PI/L);let D=2*esq+(e.bolitas?2.3*br:0),sube=0,letra=0;
+  if(e.icono!=='nada'||e.texto.trim()){ // peana: el árbol entra en un hueco y el nombre va delante
+    const Rp=esq+(e.bolitas?br:0)+3.5,hp=Math.max(13,W*.34),B=[],N=[],hu=pol(W-br-.6+.35+1.2,L),a=dibujo(e,2.1*Rp,hp-3.6);letra=a.letra;sube=hp-1.2;
+    loft(B,[[circulo(0,0,Rp-.8,NV*2),0],[circulo(0,0,Rp,NV*2),.8],[circulo(0,0,Rp,NV*2),hp-1.2]]);prisma(B,circulo(0,0,Rp,NV*2),[hu],hp-1.22,hp);
+    ponRelieve(N,a.cs,-1,.9,(u,v,w)=>{const g=-Math.PI/2+u/Rp;return[(Rp+w)*Math.cos(g),(Rp+w)*Math.sin(g),hp/2+v]});
+    for(const v of ver)v.m=coloca2(v.m,(x,y,z)=>[x,y,z+sube]);ver.push({m:B,c:'cTex'},{m:N,c:'cTapa'});partes.push(['Peana',[['Peana',B,'cTex'],['Nombre',N,'cTapa']]]);D=2*Rp+1.8}
+  return{...vacia,adorno:partes,vista:ver,letra,peana:sube>0,alto:H,fuera:[D,D,sube+(T.length?pie+T.S:H)]};
 }
-const coloca2=(t,f)=>{const o=[];o.partes=t.partes.slice();for(let i=0;i<t.length;i+=3)o.push(...f(t[i],t[i+1],t[i+2]));return o};
+// Árbol por pisos: cada piso se imprime suelto, con la base plana, y se ensarta en un eje
+function arbolPisos(e){
+  const W=e.largo/2,H=e.alto,n=Math.max(2,Math.min(e.pisos,Math.floor(H/22))),L=e.lados||NV,st=e.estrella,br=Math.max(2,W*.075),AF=5,HO=.4,hex=k=>pol(k/2,6),hu=hex(AF+HO),ver=[],partes=[];
+  const nombre=e.icono!=='nada'||!!e.texto.trim(),esq=L===NV?W:W/Math.cos(Math.PI/L),Rp=esq+(e.bolitas?br:0)+1,hb=nombre?Math.max(13,W*.34):4,ht=H*.11,pes=Array.from({length:n},(_,k)=>1+.3*(n-1-k)/n),sum=pes.reduce((a,x)=>a+x,0),Rk=k=>W*(1-.72*k/n);
+  let letra=0,z=hb;const pon=(m,c,z,s)=>{if(m.length)ver.push({m:coloca2(m,(x,y,v)=>[x,y,v+z]),c,s})};
+  const B=[],N=[];if(nombre){loft(B,[[circulo(0,0,Rp-.8,NV*2),0],[circulo(0,0,Rp,NV*2),.8],[circulo(0,0,Rp,NV*2),2]]);prisma(B,circulo(0,0,Rp,NV*2),[hu],1.98,hb);const a=dibujo(e,2.1*Rp,hb-3.6);letra=a.letra;
+    ponRelieve(N,a.cs,-1,.9,(u,v,w)=>{const g=-Math.PI/2+u/Rp;return[(Rp+w)*Math.cos(g),(Rp+w)*Math.sin(g),hb/2+v]})}
+  else{loft(B,[[pol(W*.8,L),0],[pol(W*.8,L),1.2]]);prisma(B,pol(W*.8,L),[hu],1.18,hb)}
+  const b0=nombre?2:1.2;pon(B,nombre?'cTex':'cCaja',0,0);pon(N,'cTapa',0,0);
+  const Tr=[];aro(Tr,[{o:circulo(0,0,Math.max(6,W*.2),NV),i:hu,z:0},{o:circulo(0,0,Math.max(5.2,W*.15),NV),i:hu,z:ht}]);pon(Tr,'cTex',z,.1);z+=ht;
+  let fin=0,T=[];const pisos=[];
+  for(let k=0;k<n;k++){const h=(H-ht)*pes[k]/sum,ult=k===n-1,r0=Rk(k),r1=ult?(st?4.3:1.4):Math.max(5.2,Rk(k+1)*.5),t=[],b=[[],[]],g=v=>e.giroA?22*k+22*v/h:0,ra=v=>r0+(r1-r0)*v/h,P=(a,c)=>{const m=e.giroA?Math.ceil((c-a)/2.5):1;return Array.from({length:m+1},(_,j)=>a+(c-a)*j/m)};
+    if(!ult)aro(t,P(0,h).map(v=>({o:pol(ra(v),L,g(v)),i:hu,z:v})));
+    else{const hd=st?h-10.2:h*.55;fin=hd;aro(t,P(0,hd).map(v=>({o:pol(ra(v),L,g(v)),i:hu,z:v})));loft(t,P(hd-.02,st?h-9:h).map(v=>[pol(ra(v),L,g(v)),v]));
+      if(st)aro(t,P(h-9.02,h).map(v=>({o:pol(ra(v),L,g(v)),i:circulo(0,0,2.35,24),z:v})))}
+    if(e.bolitas){const m=L===NV?Math.max(6,10-k):L,a0=L===NV?90:90+180/L,q=ra(br),R=(L===NV?q:q/Math.cos(Math.PI/L))+br*.15;for(let i=0;i<m;i++){const a=(a0+g(br)+360*(i+(L===NV&&k%2?.5:0))/m)*Math.PI/180,c=[R*Math.cos(a),R*Math.sin(a)];loft(b[(i+k)%2],[[-1,.4],[-.5,.88],[0,1],[.5,.88],[.95,.35]].map(([y,x])=>[circulo(...c,br*x,12),br+y*br]))}}
+    const s=.1+.17*(k+1);pon(t,'cCaja',z,s);pon(b[0],'cArte',z,s);pon(b[1],'cCierre',z,s);z+=h;const no='Piso '+(k+1);partes.push([no,[[no,t,'cCaja'],...(b[0].length?[['Bolitas',b[0],'cArte'],['Bolitas 2',b[1],'cCierre']]:[])]]);pisos.push([t,h])}
+  const le=ht+hb-b0+pisos.slice(0,-1).reduce((a,p)=>a+p[1],0)+fin-.6,E=[];prismaM(E,hex(AF),[],0,le,(x,y,v)=>[v,x,y+AF/2]);
+  ver.push({m:coloca2(E,(x,y,v)=>[y,v-AF/2,x+b0+.2]),c:'cTex',s:.05});
+  let pie=0;if(st){const S=Math.max(10,W*.34),es=k=>Array.from({length:10},(_,i)=>{const a=Math.PI/2+i*Math.PI/5,q=(i%2?.46:1)*S*k;return[q*Math.cos(a),q*Math.sin(a)]});loft(T,[[es(1),0],[es(1),1.6],[es(.3),4.2]]);prisma(T,rect(-1.5,-S*.8-8.3,1.5,0),[],0,3);T.S=S;pie=S*1.8;
+    ver.push({m:coloca2(T,(x,y,v)=>[x,1.5-v,y+z+S*.8]),c:'cTapa',s:.1+.17*(n+1)});partes.push(['Estrella',[['Estrella',T,'cTapa']]])}
+  partes.push(['Eje',[['Eje',E,'cTex']]],['Tronco',[['Tronco',Tr,'cTex']]],['Base',[['Base',B,nombre?'cTex':'cCaja'],...(N.length?[['Nombre',N,'cTapa']]:[])]]);
+  const D=Math.max(2*Rp+(nombre?1.8:0),2*esq+2.3*br);return{...vacia,adorno:partes,vista:ver,letra,peana:nombre,porPisos:n,abre:true,alto:H,fuera:[D,D,z+pie]};
+}
+const coloca2=(t,f)=>{const o=[];o.partes=(t.partes||[]).slice();for(let i=0;i<t.length;i+=3)o.push(...f(t[i],t[i+1],t[i+2]));return o};
 // Bola clásica: dos mitades con pasadores, dibujo grande en relieve y capuchón atrapado entre las dos
 function bolaClasica(e){
   const R=e.largo/2,Rl=R-5.5,ZP=4.8,CU=3.3,hayArte=e.icono!=='nada'||!!e.texto.trim(),arte=[],ang=[200,270,340];
