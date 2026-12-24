@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NANOHUMANO LABS · Las piezas de mis proyectos</title>
-<script src="/idiomas.js?v=18"></script>
+<script src="/idiomas.js?v=20"></script>
 <meta name="description" content="Los componentes que uso en mis proyectos de electrónica DIY: ESP32, pantallas, LoRa, servos, sensores y más.">
 <meta name="theme-color" content="#0B0F14">
 <link rel="icon" href="logo.png">
@@ -269,7 +269,7 @@
   .cafe-home p{margin:0;flex:1 1 260px}.cafe-home div{display:flex;gap:9px}.cafe-home a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:76px;padding:0 16px;border-radius:23px;background:#ffd23f;color:#0b0f14;font-weight:700;text-decoration:none}.cafe-home a:hover{background:#ffe07a}
   @media (max-width:640px){.cafe-home{margin-top:14px;padding:12px}.cafe-home p{font-size:15px}.cafe-home div{width:100%}.cafe-home a{flex:1}}
   #idioma{height:38px;border-radius:19px;border:1.5px solid #46535f;background:#141b23 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2300e5ff' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center;color:#fff;font:600 14px Inter,system-ui,sans-serif;padding:0 28px 0 13px;appearance:none;-webkit-appearance:none;cursor:pointer}#idioma option{background:#141b23;color:#fff}
-  .top .wrap>[data-idioma]{flex:none}#cuenta{margin:0 0 16px;font-weight:600}#cuenta b{color:var(--cian);font:800 26px Orbitron,sans-serif;margin-right:7px;vertical-align:-2px}@media(max-width:640px){#cuenta{margin:0 0 10px;font-size:15px}#cuenta b{font-size:21px}.marca{font-size:12px}#idioma{width:62px;padding:0 20px 0 11px}}
+  .top .wrap>[data-idioma]{flex:none}#cuenta{margin:0 0 16px;font-weight:600}#cuenta strong{color:#00e5ff;font:800 17px Orbitron,sans-serif}#cuenta i{display:block;height:10px;margin:7px 0;max-width:340px;border-radius:9px;background:#22303c;overflow:hidden}#cuenta u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#00e5ff,#ff7a00);transition:width .8s}@media(max-width:640px){#cuenta{margin:0 0 10px;font-size:15px}.marca{font-size:12px}#idioma{width:62px;padding:0 20px 0 11px}}
 </style>
 </head>
 <body>
@@ -662,7 +662,7 @@ const anim=(el,v)=>{el.textContent=f(v);if(document.hidden)return;let i=0;const 
 Promise.all(['jugadores','partidas'].map(k=>fetch(A+k).then(r=>r.ok?r.json():{value:0}).then(j=>j.value||0))).then(([j,p])=>{box.hidden=false;if(j<1){box.innerHTML='<span>👾 ¡Sé el primero en jugar!</span>';return;}anim(document.getElementById('cnt-jug'),j);anim(document.getElementById('cnt-par'),p);}).catch(()=>{});})();
 </script>
 <script>
-fetch('https://abacus.jasoncameron.dev/get/nanohumano.github.io/cajas-creadas').then(r=>r.ok?r.json():{value:0}).then(j=>{const n=j.value||0,c=document.getElementById('cuenta');if(n<5)return;c.hidden=false;c.innerHTML=`<b data-no>${n.toLocaleString(window.idioma||'es')}</b><span></span>`;c.lastChild.textContent=(window.tr||(x=>x))('2 cajas creadas con esta web').replace(/^\d+ /,'')}).catch(()=>{});
+fetch('https://abacus.jasoncameron.dev/get/nanohumano.github.io/cajas-creadas').then(r=>r.ok?r.json():r.status===404?{value:0}:null).then(j=>{if(j)(n=>{const c=document.getElementById('cuenta');if(!c)return;const M=[100,250,500,1000,2500,5000,10000,25000,50000,100000],m=M.find(x=>x>n)||n+1;c.hidden=false;c.innerHTML='<strong></strong><i><u></u></i><span></span>';c.children[0].textContent=`Reto: ${m} cajas`;c.querySelector('u').style.width=Math.max(2,n/m*100)+'%';c.lastChild.textContent=n<1?'Llevamos 0. ¿Haces la primera?':`Llevamos ${n}. ¿Haces la siguiente?`})(j.value||0)}).catch(()=>{});
 </script>
 </body>
 </html>

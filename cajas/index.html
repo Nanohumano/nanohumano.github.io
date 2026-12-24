@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Cajas a tu gusto · NANOHUMANO LABS</title>
-<link rel="alternate" hreflang="es" href="https://nanohumano.github.io/cajas/"><link rel="alternate" hreflang="en" href="https://nanohumano.github.io/cajas/?lang=en"><link rel="alternate" hreflang="fr" href="https://nanohumano.github.io/cajas/?lang=fr"><link rel="alternate" hreflang="de" href="https://nanohumano.github.io/cajas/?lang=de"><link rel="alternate" hreflang="x-default" href="https://nanohumano.github.io/cajas/"><script src="/idiomas.js?v=19"></script>
+<link rel="alternate" hreflang="es" href="https://nanohumano.github.io/cajas/"><link rel="alternate" hreflang="en" href="https://nanohumano.github.io/cajas/?lang=en"><link rel="alternate" hreflang="fr" href="https://nanohumano.github.io/cajas/?lang=fr"><link rel="alternate" hreflang="de" href="https://nanohumano.github.io/cajas/?lang=de"><link rel="alternate" hreflang="x-default" href="https://nanohumano.github.io/cajas/"><script src="/idiomas.js?v=20"></script>
 <meta name="printables:app" content="https://www.printables.com/app/nZ5Oq71">
 <link rel="manifest" href="manifest.webmanifest"><script>addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.pideInstalar=e})</script>
 <meta name="description" content="Haz tu caja, bote de rosca, cubeta apilable u organizador de mesa para imprimir en 3D: medidas, separadores, dibujo, texto, QR y colores. Gratis y sin registro.">
@@ -11,7 +11,7 @@
 <meta property="og:title" content="Cajas a tu gusto · NANOHUMANO LABS">
 <meta property="og:description" content="Haz tu caja a medida y descárgala gratis para imprimirla en 3D.">
 <meta property="og:url" content="https://nanohumano.github.io/cajas/"><meta property="og:type" content="website">
-<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=19"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=20"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -134,7 +134,7 @@ ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 </form></main>
 <script src="three.min.js?v=1"></script>
 <script src="qrcode.js?v=1"></script>
-<script src="fuentes.js?v=19"></script><script src="caja.js?v=19"></script>
+<script src="fuentes.js?v=20"></script><script src="caja.js?v=20"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -514,7 +514,7 @@ if(/[?&]instalar/.test(location.search))B.focus({preventScroll:true});
 </script>
 <style>
 #idioma{height:38px;border-radius:19px;border:1.5px solid #46535f;background:#141b23 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2300e5ff' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center;color:#fff;font:600 14px Inter,system-ui,sans-serif;padding:0 28px 0 13px;appearance:none;-webkit-appearance:none;cursor:pointer}#idioma option{background:#141b23;color:#fff}
-#idioma{position:absolute;right:12px;top:10px;z-index:4}#cafe-ya{top:58px}#cuenta{margin:10px 0 0;text-align:center;font-weight:600}#cuenta b{display:inline-block;color:#00e5ff;font:800 24px Orbitron,sans-serif;margin-right:6px;vertical-align:-2px}
+#idioma{position:absolute;right:12px;top:10px;z-index:4}#cafe-ya{top:58px}#cuenta{margin:10px 0 0;text-align:center;font-weight:600}#cuenta strong{color:#00e5ff;font:800 17px Orbitron,sans-serif}#cuenta i{display:block;height:10px;margin:7px auto;max-width:340px;border-radius:9px;background:#22303c;overflow:hidden}#cuenta u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#00e5ff,#ff7a00);transition:width .8s}
 @media(max-width:360px){#idioma{width:74px}}@media(min-width:820px){#casa{top:58px!important}#cafe-ya{top:104px}}
 #cafe-ya{position:absolute;right:12px;z-index:3;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:22px;background:#ffd23f;color:#0b0f14;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 3px 14px rgba(0,0,0,.45)}
 #cafe-ya:hover{background:#ffe07a}
@@ -534,7 +534,7 @@ const g=document.getElementById('gracias');g.querySelector('button').onclick=()=
 const suma=k=>{if(location.hostname==='nanohumano.github.io')fetch('https://abacus.jasoncameron.dev/hit/nanohumano.github.io/'+k,{keepalive:true}).catch(()=>{})},pag='cajas',lee=(s,k)=>{try{return s.getItem(k)}catch{}},pon=(s,k,v)=>{try{s.setItem(k,v)}catch{}};
 const hoy=new Date().toISOString().slice(0,10),de=(new URLSearchParams(location.search).get('de')||'').toLowerCase();
 if(!navigator.webdriver&&lee(localStorage,'nh-dia-'+pag)!==hoy){pon(localStorage,'nh-dia-'+pag,hoy);suma(pag+'-visitas');if(['ig','yt','fb','reddit','printables','prensa','grupos'].includes(de))suma('origen-'+de)}
-let total=0;const pinta=n=>{const c=document.getElementById('cuenta');if(!c)return;c.hidden=false;c.innerHTML=n<1?'Haz la primera caja del contador':`<b data-no>${n.toLocaleString(window.idioma||'es')}</b><span></span>`;if(n>0)c.lastChild.textContent=(window.tr||(x=>x))(n===1?'1 caja creada con esta web':'2 cajas creadas con esta web').replace(/^\d+ /,'')};
+let total=0;const pinta=n=>{const c=document.getElementById('cuenta');if(!c)return;const M=[100,250,500,1000,2500,5000,10000,25000,50000,100000],m=M.find(x=>x>n)||n+1;c.hidden=false;c.innerHTML='<strong></strong><i><u></u></i><span></span>';c.children[0].textContent=`Reto: ${m} cajas`;c.querySelector('u').style.width=Math.max(2,n/m*100)+'%';c.lastChild.textContent=n<1?'Llevamos 0. ¿Haces la primera?':`Llevamos ${n}. ¿Haces la siguiente?`};
 fetch('https://abacus.jasoncameron.dev/get/nanohumano.github.io/cajas-creadas').then(r=>r.ok?r.json():r.status===404?{value:0}:null).then(j=>{if(j)pinta(total=j.value||0)}).catch(()=>{});
 document.addEventListener('click',x=>{const b=x.target.closest('button[id^="b-"]');if(!b||b.disabled)return;if(!navigator.webdriver){suma(pag+'-descargas');
     // una caja cuenta una sola vez, aunque se bajen varias piezas o se repita la descarga
