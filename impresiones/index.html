@@ -214,6 +214,8 @@ const PLA = {
   rojo:    {nombre:'PLA rojo',    color:'#C81E28', marcas:{Anycubic:'Anycubic PLA rojo 1kg', SUNLU:'SUNLU PLA rojo 1kg'}},
   dorado:  {nombre:'PLA dorado',  color:'#DEB028', marcas:{Anycubic:'Anycubic PLA dorado 1kg', SUNLU:'SUNLU PLA dorado 1kg'}},
   marron:  {nombre:'PLA marrón',  color:'#82522D', marcas:{Anycubic:'Anycubic PLA marron 1kg', SUNLU:'SUNLU PLA marron 1kg'}},
+  naranja: {nombre:'PLA naranja', color:'#FF7A00', marcas:{Anycubic:'Anycubic PLA naranja 1kg', SUNLU:'SUNLU PLA naranja 1kg'}},
+  gris:    {nombre:'PLA gris',    color:'#9AA7B5', marcas:{Anycubic:'Anycubic PLA gris 1kg', SUNLU:'SUNLU PLA gris 1kg'}},
   negro:   {nombre:'PLA negro',   color:'#111111', marcas:{Anycubic:'Anycubic PLA negro 1kg', SUNLU:'SUNLU PLA negro 1kg'}},
 };
 const COSAS = {
@@ -222,6 +224,15 @@ const COSAS = {
 };
 
 const MODELOS = [
+  {
+    nombre:'NanoBot para montar',
+    cat:'Juguetes', img:'/media/muestras/nanobot.jpg?v=1',
+    desc:'El robot de NANOHUMANO LABS, en cuatro tarjetas de colores. Se monta y se desmonta, gira la cabeza y mueve los brazos.',
+    datos:['Casi 9 cm','Sin soportes','4 colores'],
+    pagina:'/nanobot/',
+    ia:true,
+    material:[PLA.blanco, PLA.negro, PLA.naranja, PLA.gris].filter(Boolean),
+  },
   {
     nombre:'Árbol de Navidad low poly de escritorio',
     cat:'Navidad', img:'img/arbol-low-poly.webp',
@@ -293,7 +304,7 @@ function tarjeta(m){
       <h3>${esc(m.nombre)}</h3>
       <p>${esc(m.desc)}</p>
       <div class="datos">${m.datos.map(d=>`<span>${esc(d)}</span>`).join('')}</div>
-      <a class="descargar" href="${esc(m.printables)}" target="_blank" rel="noopener">${ICO_DESC}Descargar gratis en Printables</a>
+      ${m.pagina?`<a class="descargar" href="${esc(m.pagina)}">${ICO_DESC}Ver en 3D y descargar gratis</a>`:`<a class="descargar" href="${esc(m.printables)}" target="_blank" rel="noopener">${ICO_DESC}Descargar gratis en Printables</a>`}
       <div class="material"><h4>Material en Amazon</h4><ul>${mat}</ul></div>
     </div>
   </li>`;
