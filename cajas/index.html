@@ -3,7 +3,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://abacus.jasoncameron.dev data: blob: https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self' blob:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Cajas a tu gusto · NANOHUMANO LABS</title>
-<link rel="alternate" hreflang="es" href="https://nanohumano.github.io/cajas/"><link rel="alternate" hreflang="en" href="https://nanohumano.github.io/cajas/?lang=en"><link rel="alternate" hreflang="fr" href="https://nanohumano.github.io/cajas/?lang=fr"><link rel="alternate" hreflang="de" href="https://nanohumano.github.io/cajas/?lang=de"><link rel="alternate" hreflang="it" href="https://nanohumano.github.io/cajas/?lang=it"><link rel="alternate" hreflang="x-default" href="https://nanohumano.github.io/cajas/"><script src="/idiomas.js?v=28"></script>
+<link rel="alternate" hreflang="es" href="https://nanohumano.github.io/cajas/"><link rel="alternate" hreflang="en" href="https://nanohumano.github.io/cajas/?lang=en"><link rel="alternate" hreflang="fr" href="https://nanohumano.github.io/cajas/?lang=fr"><link rel="alternate" hreflang="de" href="https://nanohumano.github.io/cajas/?lang=de"><link rel="alternate" hreflang="it" href="https://nanohumano.github.io/cajas/?lang=it"><link rel="alternate" hreflang="x-default" href="https://nanohumano.github.io/cajas/"><script src="/idiomas.js?v=30"></script>
 <meta name="printables:app" content="https://www.printables.com/app/nZ5Oq71">
 <link rel="manifest" href="manifest.webmanifest"><script>addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.pideInstalar=e})</script>
 <meta name="description" content="Haz tu caja, bote de rosca, cubeta apilable u organizador de mesa para imprimir en 3D: medidas, separadores, dibujo, texto, QR y colores. Gratis y sin registro.">
@@ -13,7 +13,7 @@
 <meta property="og:title" content="Cajas a tu gusto · NANOHUMANO LABS">
 <meta property="og:description" content="Haz tu caja a medida y descárgala gratis para imprimirla en 3D.">
 <meta property="og:url" content="https://nanohumano.github.io/cajas/"><meta property="og:type" content="website">
-<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=28"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=30"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -142,7 +142,7 @@ ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 </form></main>
 <script src="three.min.js?v=1"></script>
 <script src="qrcode.js?v=1"></script>
-<script src="fuentes.js?v=28"></script><script src="caja.js?v=28"></script>
+<script src="fuentes.js?v=30"></script><script src="caja.js?v=30"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -602,10 +602,10 @@ if(!navigator.webdriver&&lee(localStorage,'nh-dia-'+pag)!==hoy){pon(localStorage
   const Z={es:'Madrid Ceuta Canary',fr:'Paris',de:'Berlin Busingen',it:'Rome',pt:'Lisbon Madeira Azores',gb:'London Belfast',ie:'Dublin',nl:'Amsterdam',be:'Brussels',ch:'Zurich',at:'Vienna',pl:'Warsaw',cz:'Prague',sk:'Bratislava',hu:'Budapest',dk:'Copenhagen',se:'Stockholm',no:'Oslo',fi:'Helsinki',ro:'Bucharest',gr:'Athens',tr:'Istanbul',ua:'Kyiv Kiev',ru:'Moscow',us:'New_York Chicago Denver Los_Angeles Phoenix Detroit Anchorage Honolulu Boise Indianapolis',ca:'Toronto Vancouver Edmonton Winnipeg Halifax Montreal',mx:'Mexico_City Tijuana Monterrey Cancun Merida Hermosillo Chihuahua',ar:'Buenos_Aires Cordoba Mendoza',cl:'Santiago',co:'Bogota',pe:'Lima',ve:'Caracas',ec:'Guayaquil',uy:'Montevideo',br:'Sao_Paulo Fortaleza Bahia Manaus Recife',in:'Kolkata Calcutta',cn:'Shanghai',jp:'Tokyo',au:'Sydney Melbourne Brisbane Perth Adelaide'};
   let zona='';try{zona=Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop()}catch{}suma('pais-'+(Object.keys(Z).find(k=>Z[k].split(' ').includes(zona))||'otro'))}
 let total=0;const pinta=n=>{const c=document.getElementById('cuenta');if(!c)return;const M=[100,250,500,1000,2500,5000,10000,25000,50000,100000],m=M.find(x=>x>n)||n+1;c.hidden=false;c.innerHTML='<strong></strong><i><u></u></i><span></span>';c.children[0].textContent=`Reto: ${m} cajas`;c.querySelector('u').style.width=Math.max(2,n/m*100)+'%';c.lastChild.textContent=n<1?'Llevamos 0. ¿Haces la primera?':`Llevamos ${n}. ¿Haces la siguiente?`};
-fetch('https://abacus.jasoncameron.dev/get/nanohumano.github.io/cajas-creadas').then(r=>r.ok?r.json():r.status===404?{value:0}:null).then(j=>{if(j)pinta(total=j.value||0)}).catch(()=>{});
+if(pag!=='lamparas')fetch('https://abacus.jasoncameron.dev/get/nanohumano.github.io/cajas-creadas').then(r=>r.ok?r.json():r.status===404?{value:0}:null).then(j=>{if(j)pinta(total=j.value||0)}).catch(()=>{});
 document.addEventListener('click',x=>{const b=x.target.closest('button[id^="b-"]');if(!b||b.disabled)return;if(!navigator.webdriver){suma(pag+'-descargas');
     // una caja cuenta una sola vez, aunque se bajen varias piezas o se repita la descarga
-    if(b.id!=='b-prueba'){let c='';for(const x of lee(localStorage,pag==='laser'?'laser':'caja-v2')||'')c=((+c||5381)*33^x.charCodeAt())>>>0;let h=[];try{h=JSON.parse(lee(localStorage,'nh-hechas')||'[]')}catch{}if(!h.includes(c)){h.push(c);pon(localStorage,'nh-hechas',JSON.stringify(h.slice(-200)));suma('cajas-creadas');pinta(++total)}}}
+    if(b.id!=='b-prueba'&&pag!=='lamparas'){let c='';for(const x of lee(localStorage,pag==='laser'?'laser':'caja-v2')||'')c=((+c||5381)*33^x.charCodeAt())>>>0;let h=[];try{h=JSON.parse(lee(localStorage,'nh-hechas')||'[]')}catch{}if(!h.includes(c)){h.push(c);pon(localStorage,'nh-hechas',JSON.stringify(h.slice(-200)));suma('cajas-creadas');pinta(++total)}}}
   if(b.id==='b-prueba'||lee(sessionStorage,'nh-cafe'))return;setTimeout(()=>{g.hidden=false;pon(sessionStorage,'nh-cafe','1')},1400)},true);
 }
 </script>
