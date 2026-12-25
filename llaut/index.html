@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://abacus.jasoncameron.dev data: blob: https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self' blob:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Llaüt para montar · NANOHUMANO LABS</title>
+<link rel="alternate" hreflang="es" href="https://nanohumano.github.io/llaut/"><link rel="alternate" hreflang="en" href="https://nanohumano.github.io/llaut/?lang=en"><link rel="alternate" hreflang="fr" href="https://nanohumano.github.io/llaut/?lang=fr"><link rel="alternate" hreflang="de" href="https://nanohumano.github.io/llaut/?lang=de"><link rel="alternate" hreflang="it" href="https://nanohumano.github.io/llaut/?lang=it"><link rel="alternate" hreflang="x-default" href="https://nanohumano.github.io/llaut/">
+
+<meta name="description" content="El barco de siempre de Mallorca, para imprimir en 3D y montar tú, con su vela latina, su caseta y su timón.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B0F14">
+<script src="/idiomas.js?v=31"></script>
+<link rel="canonical" href="https://nanohumano.github.io/llaut/">
+<link rel="icon" href="/logo.png"><link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+<meta property="og:title" content="Llaüt para montar · NANOHUMANO LABS"><meta property="og:description" content="El barco de siempre de Mallorca, para imprimir en 3D y montar tú, con su vela latina, su caseta y su timón."><meta property="og:type" content="website"><meta property="og:url" content="https://nanohumano.github.io/llaut/"><meta property="og:image" content="https://nanohumano.github.io/llaut/portada.jpg?v=1"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0f14;--placa:#141b23;--ink:#fff;--soft:#a3b0bd;--line:#2f3d4c;--cian:#00e5ff;--nar:#ff7a00}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+button,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}a{color:var(--cian)}
+:focus-visible{outline:3px solid var(--cian);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+#vista{position:relative;height:62svh;min-height:380px;overflow:hidden;background:radial-gradient(circle at 50% 55%,#2b4256,#0b0f14 72%)}
+#vista canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#vista h1{position:absolute;left:16px;top:54px;margin:0;font:800 clamp(18px,5.5vw,44px)/1.08 Orbitron,sans-serif;text-transform:uppercase;pointer-events:none}#vista h1 b,#casa b{color:var(--cian);font-weight:inherit}
+#casa{position:absolute;left:16px;top:8px;color:var(--ink);font:700 13px Orbitron,sans-serif;padding:8px 0;text-decoration:none}
+[data-idioma]{position:absolute;right:12px;top:10px}#idioma{height:38px;border-radius:19px;border:1.5px solid #46535f;background:#141b23;padding:0 10px;font-size:14px}
+.mandos{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.op{border:1.5px solid var(--line);background:var(--placa);border-radius:22px;padding:0 18px;font-weight:600}.op:hover{border-color:var(--cian)}.op.si{background:var(--cian);border-color:var(--cian);color:#0b0f14}
+#texto{padding:6px 16px 48px;max-width:620px}
+section.b{padding:20px 0;border-bottom:1px solid var(--line)}h2{font:700 18px/1.3 Orbitron,sans-serif;margin:0 0 10px}p{margin:0 0 10px}.nota{font-size:14px;color:var(--soft)}
+.baja{display:grid;gap:10px}.bt{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:28px;min-height:52px;padding:6px 18px;text-decoration:none;font-weight:700;background:var(--cian);color:#0b0f14}.bt.g{background:var(--nar);font:800 17px Orbitron,sans-serif;min-height:60px}
+.cuatro{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cuatro a{border:1.5px solid var(--line);border-radius:14px;background:var(--placa);padding:10px 12px;color:var(--ink);text-decoration:none;font-weight:600}.cuatro a:hover{border-color:var(--cian)}.cuatro span{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.gr{display:flex;align-items:center;gap:12px;margin-bottom:8px}.gr label{flex:1}.gr input{width:64px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--placa);padding:4px;cursor:pointer}
+ol{padding-left:22px;margin:0}li{margin-bottom:7px}
+.con{margin:0}.con div{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.con dt{font-weight:700;color:var(--cian)}.con dd{margin:0}h3{font:700 15px/1.3 Orbitron,sans-serif;margin:20px 0 8px}ul{padding-left:20px;margin:0 0 10px}
+.chs{display:flex;flex-wrap:wrap;gap:8px}.ch{width:52px;height:52px;padding:8px;border-radius:12px}.ch svg{width:100%;height:100%;fill:currentColor;display:block}
+.cafe{border:1.5px solid #ffd23f;border-radius:16px;padding:14px 16px}.cafe div{display:flex;gap:10px}.cafe a{flex:1;text-align:center;background:#ffd23f;color:#0b0f14;border-radius:24px;padding:11px 0;font-weight:700;text-decoration:none}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.3fr) minmax(380px,1fr)}#vista{height:100svh;position:sticky;top:0}#texto{padding:10px 28px 60px}}
+</style></head><body><main>
+<div id="vista"><canvas id="lienzo" role="img" aria-label="Llaüt para montar en 3D: arrástralo para girarlo"></canvas><a id="casa" href="/">NANOHUMANO <b>LABS</b></a><h1>Monta tu <b>llaüt</b></h1><span data-idioma></span>
+<div class="mandos"><button class="op" id="b-des" type="button">Desmontar</button><button class="op" id="b-sal" type="button">Navega</button></div></div>
+<div id="texto">
+<section class="b"><p>El barco de siempre de Mallorca, para imprimir en 3D y montar tú, con su vela latina, su caseta y su timón. Todo encaja a presión, sin pegamento.</p><p class="nota">Mide unos 9 cm de largo y casi 9 de alto con la peana, y gasta, como mucho, 52 gramos de plástico. Se imprime sin soportes.</p>
+<div class="baja"><a class="bt g" data-b href="llaut-3mf.zip" download>Descargar el kit</a><a class="bt" data-b href="llaut-stl.zip" download>Descargar en STL</a></div></section>
+<section class="b"><h2>O tarjeta a tarjeta</h2><div class="cuatro"><a data-b href="llaut-1-blanco.3mf" download>1 · Blanco<span>Casco y vela</span></a><a data-b href="llaut-2-marron.3mf" download>2 · Marrón<span>Cubierta, palo y peana</span></a><a data-b href="llaut-3-azul.3mf" download>3 · Azul<span>Caseta y timón</span></a></div><p class="nota" style="margin-top:10px">Cada tarjeta es de un color. Queda precioso en una estantería.</p></section>
+<section class="b"><h2>Prueba tus colores</h2><div id="colores"></div><p class="nota">Aquí ves cómo quedaría. Al imprimir, pon en cada tarjeta el filamento que quieras.</p></section>
+<section class="b" id="consejos"><h2>Consejos para imprimir</h2><dl class="con"><div><dt>Soportes</dt><dd>Ninguno. Si tu programa los propone, quítalos.</dd></div><div><dt>Posición</dt><dd>Deja las tarjetas tal como vienen, planas en la cama.</dd></div><div><dt>Capa</dt><dd>0,2 mm.</dd></div><div><dt>Paredes</dt><dd>3 o más.</dd></div><div><dt>Relleno</dt><dd>15 % en la blanca y 100 % en las otras dos.</dd></div><div><dt>Plástico</dt><dd>PLA normal.</dd></div><div><dt>Borde (brim)</dt><dd>No hace falta: el marco ya sujeta las piezas.</dd></div><div><dt>Primera capa</dt><dd>Que no quede muy aplastada, o los encajes entrarán duros.</dd></div><div><dt>Colores</dt><dd>Si tu impresora es de un solo color, imprímelo todo igual y píntalo después.</dd></div></dl><h3>Que encaje a la primera</h3><p>Es un modelo recién estrenado. Empieza por la tarjeta azul, que es la más pequeña, y mira si las piezas encajan bien en tu impresora.</p><ul><li>Si entra muy justo, lija un poco la pieza que se mete.</li><li>Si queda flojo, sube un poco el flujo del filamento, un 2 o un 3 %.</li><li>No es un barco para el agua: es de adorno y puede hundirse.</li></ul><p class="nota">Lleva piezas pequeñas: no es para menores de 3 años.</p></section>
+<section class="b"><h2>Cómo se monta</h2><ol><li>Corta las piezas con unos alicates y lima los restos.</li><li>Mete la cubierta en el casco, apretando por los bordes.</li><li>Pon la caseta sobre sus dos tacos.</li><li>Mete el palo por el agujero de la cubierta, hasta el fondo.</li><li>Encaja los dos tacos de la vela en los agujeros del palo.</li><li>Mete el timón en la ranura de atrás, desde arriba.</li><li>Ponlo sobre su peana.</li></ol></section>
+<section class="b"><h2>¿Más cosas para imprimir?</h2><p><a href="/sobres/">Ver todos los sobres para montar</a></p><p><a href="/sobres/">Ver todos los sobres para montar</a></p><p><a href="/cajas/">Haz tu caja, tu árbol o tu bola de Navidad</a></p><button class="op" id="b-com" type="button">Compartir</button></section>
+<section class="b" style="border:0"><div class="cafe"><p><strong>☕ ¿Te gusta lo que hago?</strong> Todo es gratis. Un café ayuda a mantener el canal y la web.</p><div data-no><a href="https://paypal.me/Nanohumano/2EUR" target="_blank" rel="noopener">2 €</a><a href="https://paypal.me/Nanohumano/3EUR" target="_blank" rel="noopener">3 €</a><a href="https://paypal.me/Nanohumano/5EUR" target="_blank" rel="noopener">5 €</a></div></div></section>
+</div></main>
+<script src="/cajas/three.min.js?v=1"></script>
+<script>
+(async()=>{
+const $=i=>document.getElementById(i),suma=k=>{if(location.hostname==='nanohumano.github.io'&&!navigator.webdriver)fetch('https://abacus.jasoncameron.dev/hit/nanohumano.github.io/'+k,{keepalive:true}).catch(()=>{})};
+try{const h=new Date().toDateString();if(localStorage.getItem('nh-dia-llaut')!==h){localStorage.setItem('nh-dia-llaut',h);suma('kit-llaut-visitas')}}catch{}
+document.querySelectorAll('[data-b]').forEach(a=>a.addEventListener('click',()=>suma('kit-llaut-descargas')));
+$('b-com').onclick=async()=>{const u='https://nanohumano.github.io/llaut/';try{if(navigator.share)await navigator.share({title:"Llaüt para montar",url:u});else{await navigator.clipboard.writeText(u);$('b-com').textContent='Enlace copiado'}}catch{}};
+const COL={"blanco": "#f7f4ec", "marron": "#7a4a2b", "azul": "#1f5fbf"},NOM={"blanco": "Casco y vela", "marron": "Cubierta, palo y peana", "azul": "Caseta y timón"},MAT={};
+for(const k in COL){MAT[k]=new THREE.MeshStandardMaterial({color:COL[k],roughness:.55});if(k==='cian'){MAT[k].emissive=new THREE.Color(COL[k]);MAT[k].emissiveIntensity=.45}
+ const d=document.createElement('div');d.className='gr';d.innerHTML=`<label for="c-${k}">${NOM[k]}</label><input type="color" id="c-${k}" value="${COL[k]}">`;d.lastChild.oninput=e=>{MAT[k].color.set(e.target.value);if(k==='cian')MAT[k].emissive.set(e.target.value);pinta()};$('colores').append(d)}
+let D;try{D=await(await fetch('piezas.json?v=1')).json()}catch{return}
+const c=$('lienzo');let R;try{R=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true})}catch{return}
+R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const E=new THREE.Scene(),K=new THREE.PerspectiveCamera(26,1,1,2000);K.up.set(0,0,1);E.add(new THREE.HemisphereLight(0xffffff,0x5d7387,1.9));const S=new THREE.DirectionalLight(0xffffff,2.5);S.position.set(60,-120,170);S.castShadow=true;S.shadow.mapSize.set(1024,1024);S.shadow.normalBias=.3;Object.assign(S.shadow.camera,{left:-95,right:95,top:95,bottom:-95,near:10,far:420});S.target.position.set(0,0,45);E.add(S,S.target);
+const suelo=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.ShadowMaterial({opacity:.38}));suelo.receiveShadow=true;E.add(suelo);
+const G=new THREE.Group();E.add(G);const ALT={};const GR=D.gr.map(g=>{const o=new THREE.Group();o.position.set(...g.p);G.add(o);return o}),P=[];
+for(const p of D.p){const b=atob(p.v),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const q=new Int16Array(u.buffer),f=new Float32Array(q.length);for(let i=0;i<q.length;i++)f[i]=q[i]/100;
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(f,3));g.computeVertexNormals();const m=new THREE.Mesh(g,MAT[p.c]);m.castShadow=m.receiveShadow=true;const o=p.g<0?G:GR[p.g],b0=p.g<0?[0,0,0]:D.gr[p.g].p;o.add(m);P.push({m,e:p.e,b:b0.map(x=>-x)});if(p.alt)ALT.m=m}
+if(D.alt&&$('alt'))for(const[i,a]of D.alt.entries()){const x=document.createElement('button');x.type='button';x.className='op ch'+(i?'':' si');x.title=x.ariaLabel=a.n;x.innerHTML=a.s;x.onclick=()=>{const b=atob(a.v),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const q=new Int16Array(u.buffer),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(q,x=>x/100),3));g.computeVertexNormals();ALT.m.geometry.dispose();ALT.m.geometry=g;for(const o of $('alt').children)o.classList.toggle('si',o===x);az=1.45;el=.75;libre=false;pinta()};$('alt').append(x)}
+let az=0.85,el=0.22,ex=0,exF=0,sal=0,libre=true,pide=0,ant=0;const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function coloca(){for(const p of P)p.m.position.set(p.b[0]+p.e[0]*ex,p.b[1]+p.e[1]*ex,p.b[2]+p.e[2]*ex);
+ const w=c.clientWidth,h=c.clientHeight,alto=92+60*ex,an=88+64*ex,t=Math.tan(13*Math.PI/180),d=Math.max(alto/2/t/.7,an/2/t/(w/h)/.86)+22;K.aspect=w/h;K.updateProjectionMatrix();const cz=42+20*ex;K.position.set(d*Math.cos(el)*Math.sin(az),-d*Math.cos(el)*Math.cos(az),cz+d*Math.sin(el));K.lookAt(0,0,cz);K.setViewOffset&&K.clearViewOffset()}
+function pinta(){if(!pide)pide=requestAnimationFrame(cuadro)}
+function cuadro(t){pide=0;const dt=Math.min(.05,(t-ant)/1000||.016);ant=t;let sigue=false;if(Math.abs(exF-ex)>.002){ex=quieto?exF:ex+(exF-ex)*Math.min(1,dt*6);sigue=true}else ex=exF;
+ if(sal>0){sal=Math.max(0,sal-dt);const u=2.6-sal,k=Math.min(1,u*3,sal*3);D.gr.forEach((g,i)=>{const o=GR[i];if(g.t==='gira')o.rotation[g.a]+=dt*g.v*k;else o.rotation[g.a]=k*g.v*Math.sin(u*(g.w||4))});sigue=true}else D.gr.forEach((g,i)=>{if(g.t!=='gira')GR[i].rotation[g.a]=0})
+ if(libre&&!quieto&&!document.hidden){az+=dt*.35;sigue=true}
+ coloca();R.render(E,K);if(sigue)pinta()}
+const mide=()=>{R.setSize(c.clientWidth,c.clientHeight,false);pinta()};new ResizeObserver(mide).observe($('vista'));
+let a=null;c.onpointerdown=e=>{a=[e.clientX,e.clientY,az,el];libre=false;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!a)return;az=a[2]-(e.clientX-a[0])*.01;el=Math.max(-.05,Math.min(1.2,a[3]+(e.clientY-a[1])*.007));pinta()};c.onpointerup=c.onpointercancel=()=>a=null;
+document.addEventListener('visibilitychange',pinta);
+$('b-des').onclick=()=>{exF=exF?0:1;$('b-des').textContent=exF?'Montar':'Desmontar';$('b-des').classList.toggle('si',!!exF);pinta()};
+$('b-sal').onclick=()=>{if(exF)$('b-des').onclick();sal=2.6;pinta()};
+window.__nb={pon:(o)=>{libre=false;if(o.az!=null)az=o.az;if(o.el!=null)el=o.el;if(o.ex!=null)ex=exF=o.ex;coloca();R.render(E,K)},cv:c};
+mide();
+})();
+</script></body></html>
