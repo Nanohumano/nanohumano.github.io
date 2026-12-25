@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://abacus.jasoncameron.dev data: blob: https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self' blob:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NANOHUMANO LABS · Mis impresiones 3D</title>
 <meta name="description" content="Todos mis modelos 3D para imprimir gratis: adornos de Navidad, cajas de proyectos ESP32 y más. Con el material que uso para imprimirlos.">
@@ -216,6 +218,8 @@ const PLA = {
   marron:  {nombre:'PLA marrón',  color:'#82522D', marcas:{Anycubic:'Anycubic PLA marron 1kg', SUNLU:'SUNLU PLA marron 1kg'}},
   naranja: {nombre:'PLA naranja', color:'#FF7A00', marcas:{Anycubic:'Anycubic PLA naranja 1kg', SUNLU:'SUNLU PLA naranja 1kg'}},
   gris:    {nombre:'PLA gris',    color:'#9AA7B5', marcas:{Anycubic:'Anycubic PLA gris 1kg', SUNLU:'SUNLU PLA gris 1kg'}},
+  amarillo: {nombre:'PLA amarillo', color:'#F5C400', marcas:{Anycubic:'Anycubic PLA amarillo 1kg', SUNLU:'SUNLU PLA amarillo 1kg'}},
+  azul: {nombre:'PLA azul', color:'#1F5FBF', marcas:{Anycubic:'Anycubic PLA azul 1kg', SUNLU:'SUNLU PLA azul 1kg'}},
   negro:   {nombre:'PLA negro',   color:'#111111', marcas:{Anycubic:'Anycubic PLA negro 1kg', SUNLU:'SUNLU PLA negro 1kg'}},
 };
 const COSAS = {
@@ -224,6 +228,33 @@ const COSAS = {
 };
 
 const MODELOS = [
+  {
+    nombre:'Todoterreno para montar',
+    cat:'Juguetes', img:'/media/muestras/todoterreno.jpg?v=3',
+    desc:'Como los sobres de antes: cortas las piezas y las encajas. Las ruedas giran y la chapa del capó se cambia.',
+    datos:['Unos 8 cm','Sin soportes','3 colores'],
+    pagina:'/todoterreno/',
+    ia:true,
+    material:[PLA.rojo, PLA.negro, PLA.amarillo],
+  },
+  {
+    nombre:'Biplano para montar',
+    cat:'Juguetes', img:'/media/muestras/biplano.jpg?v=3',
+    desc:'Un avión de los de antes, con piloto y hélice que gira. Encaja a presión, sin pegamento.',
+    datos:['Unos 9 cm','Sin soportes','3 colores'],
+    pagina:'/biplano/',
+    ia:true,
+    material:[PLA.azul, PLA.amarillo, PLA.negro],
+  },
+  {
+    nombre:'Soldaditos para montar',
+    cat:'Juguetes', img:'/media/muestras/soldaditos.jpg?v=3',
+    desc:'Ocho soldaditos en sus posturas de siempre, uno articulado, sacos terreros y Osita. Sin pegamento.',
+    datos:['Casi 6 cm','Sin soportes','1 color'],
+    pagina:'/soldaditos/',
+    ia:true,
+    material:[PLA.verde],
+  },
   {
     nombre:'NanoBot para montar',
     cat:'Juguetes', img:'/media/muestras/nanobot.jpg?v=1',

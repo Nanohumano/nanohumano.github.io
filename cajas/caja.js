@@ -78,7 +78,7 @@ const ICONOS={
   corona:['Corona',[[[-.95,-.35],[.95,-.35],[1,.65],[.48,.1],[0,.85],[-.48,.1],[-1,.65]],rect(-.95,-.75,.95,-.5)]],
   lapiz:['Lápiz',[giro([[-.25,-.5],[.25,-.5],[0,-1.15]],-45),giro(rect(-.25,-.38,.25,.62),-45),giro(rect(-.25,.74,.25,1.1),-45)]],
   calabaza:['Calabaza',[circulo(0,-.12,1,48,.78),[[-.55,.02],[-.15,.02],[-.35,.35]],[[.15,.02],[.55,.02],[.35,.35]],[[-.6,-.25],[-.3,-.35],[-.15,-.25],[0,-.36],[.15,-.25],[.3,-.35],[.6,-.25],[.3,-.62],[-.3,-.62]],[[-.12,.76],[.12,.76],[.2,1.08],[-.02,1.08]]]],
-copo:['Copo de nieve',[Array.from({length:6},(_,i)=>{const g=i*Math.PI/3,c=Math.cos(g),t=Math.sin(g);return[[.09,.16],[.09,.36],[.36,.6],[.25,.74],[.09,.6],[.09,.98],[-.09,.98],[-.09,.6],[-.25,.74],[-.36,.6],[-.09,.36],[-.09,.16]].map(([x,y])=>[x*c-y*t,x*t+y*c])}).flat()]],
+copo:['Copo de nieve',[Array.from({length:6},(_,i)=>{const g=i*Math.PI/3,c=Math.cos(g),t=Math.sin(g);return[[.09,.21],[.09,.36],[.27,.56],[.19,.7],[.09,.6],[.09,.98],[-.09,.98],[-.09,.6],[-.19,.7],[-.27,.56],[-.09,.36],[-.09,.21]].map(([x,y])=>[x*c-y*t,x*t+y*c])}).flat()]],
   muneco:['Muñeco de nieve',[[...arcoI(0,-.42,.56,-90,52,14),...arcoI(0,.32,.36,-38,52,10),[.38,.6],[.38,.7],[.24,.7],[.24,1],[-.24,1],[-.24,.7],[-.38,.7],[-.38,.6],...arcoI(0,.32,.36,128,218,10),...arcoI(0,-.42,.56,128,270,14)],circulo(-.13,.4,.055,12),circulo(.13,.4,.055,12),[[-.03,.31],[.2,.24],[-.03,.2]],circulo(0,-.2,.065,12),circulo(0,-.45,.065,12),circulo(0,-.7,.065,12)]],
   campana:['Campana',[[[-.9,-.55],[.9,-.55],[.9,-.42],[.66,-.2],[.58,.2],[.46,.52],[.24,.7],[.13,.74],[.13,.95],[-.13,.95],[-.13,.74],[-.24,.7],[-.46,.52],[-.58,.2],[-.66,-.2],[-.9,-.42]],circulo(0,-.8,.18,20)]],
   baston:['Bastón de caramelo',(()=>{const c=[...Array.from({length:7},(_,i)=>[.3,-1+i*.22]),...arcoI(-.12,.42,.42,8,205,15)],o=[];for(let i=0;i<c.length-1;i+=3){const p=c.slice(i,i+3);if(p.length<2)break;const L=[],D=[];p.forEach((q,j)=>{const a=c[Math.max(0,i+j-1)],b=c[Math.min(c.length-1,i+j+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/l*.17,(b[0]-a[0])/l*.17];L.push([q[0]+n[0],q[1]+n[1]]);D.unshift([q[0]-n[0],q[1]-n[1]])});o.push([...L,...D])}return o})()],
@@ -616,8 +616,17 @@ function relieveCurvo(out,cont,huecos,w0,w1,map){
 function ponRelieve(out,cs,w0,w1,map){const niv=cs.map((p,i)=>cs.filter((o,j)=>j!==i&&dentro(p[0],o)).length);cs.forEach((p,j)=>{if(niv[j]%2===0)relieveCurvo(out,p,cs.filter((o,i)=>niv[i]===niv[j]+1&&dentro(o[0],p)),w0,w1,map)})}
 const pol=(ap,n,g=0)=>poligono(0,0,ap/Math.cos(Math.PI/n),n,90+180/n+g); // polígono por la distancia al lado
 const vacia={caja:[],dentro:[],tapa:[],arte:[],huecos:0};
+// Bolitas sueltas: cada una con su espiga cuadrada, y en el árbol un agujero para cada espiga
+const EB=2.4;
+function muescas(p,dirs,hw,f){for(const a of dirs){const d=[Math.cos(a),Math.sin(a)],u=q=>q[1]*d[0]-q[0]*d[1],v=q=>q[0]*d[0]+q[1]*d[1],o=[],P=(x,y)=>[x*d[0]-y*d[1],x*d[1]+y*d[0]];
+  p.forEach((A,i)=>{const B=p[(i+1)%p.length],ua=u(A),ub=u(B);if(!(v(A)>f&&Math.abs(ua)<hw))o.push(A);if(v(A)>f*.9&&v(B)>f*.9)for(const w of[-hw,hw])if(ua<w&&ub>=w){const t=(w-ua)/(ub-ua),q=[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t];w<0?o.push(q,P(f,-hw)):o.push(P(f,hw),q)}});p=o}return p}
+const cuantas=(m,f,hw)=>{while(m>3&&f*Math.sin(Math.PI/m)<hw+.7)m=m%2?m-1:m/2;return m};
+function bolita(br,largo){const o=[],s=z=>Math.sqrt(Math.max(.01,br*br-(z-EB/2)**2)),t=EB/2+br;loft(o,[0,.25,.5,.72,.88,.97].map(k=>[circulo(0,0,s(k*t),20),k*t]));prisma(o,rect(-largo,-EB/2,-br*.45,EB/2),[],0,EB);
+  for(const y of[-1,1])prisma(o,rect(-largo+1.2,y*EB/2-.17,-br*.8,y*EB/2+.17),[],0,EB);return o}
+function reparte(bs){return bs.map((l,c)=>{const o=[];o.partes=[];const n=Math.ceil(Math.sqrt(l.length*1.5));l.forEach(([br,la],i)=>{const m=coloca2(bolita(br,la),(x,y,z)=>[x+(i%n)*(2*br+la+1.5),y+Math.floor(i/n)*(2*br+2.5),z]);o.partes.push(...m.partes.map(p=>p+o.length));for(const x of m)o.push(x)});return o})}
+const ponBola=(b,br,la,R,a,z)=>{const m=coloca2(bolita(br,la),(x,y,w)=>[(x+R)*Math.cos(a)-y*Math.sin(a),(x+R)*Math.sin(a)+y*Math.cos(a),w+z]);(b.partes??=[]).push(...m.partes.map(p=>p+b.length));for(const x of m)b.push(x)};
 function arbol(e){if(e.montaje==='pisos')return arbolPisos(e);
-  const W=e.largo/2,H=e.alto,n=e.pisos,L=e.lados||NV,st=e.estrella,br=Math.max(2,W*.075),t=[],b=[[],[]];
+  const W=e.largo/2,H=e.alto,n=e.pisos,L=e.lados||NV,st=e.estrella,br=Math.max(2.4,W*.075),t=[],b=[[],[]],sueltas=[[],[]],hb2=EB+e.holgura,hw=EB/2+e.holgura/2;
   const Rk=k=>W*(1-.8*k/n),pes=Array.from({length:n},(_,k)=>1+.35*(n-1-k)/n),sum=pes.reduce((a,x)=>a+x,0),u0=br+.6,P=[[0,W-u0],[u0,W]];let z=0;const bordes=[[u0,W]];
   for(let k=0;k<n;k++){const h=H*pes[k]/sum;z+=h;
     if(k===n-1)P.push([H,st?4.3:1.2]);else{const q=Rk(k+1),u=Math.min(q*.4,h*.42);P.push([z-u,q-u],[z,q]);bordes.push([z,q])}}
@@ -626,18 +635,19 @@ function arbol(e){if(e.montaje==='pisos')return arbolPisos(e);
     g=v=>{if(!e.giroA)return 0;let i=0;while(i<giros.length-2&&v>giros[i+1][0])i++;const[a,c]=[giros[i],giros[i+1]];return a[1]+(c[1]-a[1])*(v-a[0])/(c[0]-a[0])},zt=st?H-9:H;
   let zs=[...P.map(p=>p[0]).filter(v=>v<zt-.05),zt];
   if(e.giroA)zs=zs.flatMap((v,i)=>{const o=zs[i+1];if(o===undefined)return[v];const m=Math.ceil((o-v)/2.5);return Array.from({length:m},(_,j)=>v+(o-v)*j/m)});
-  loft(t,zs.map(v=>[pol(r(v),L,g(v)),v]));
-  const T=[];if(st){const hz=[zt-.02,...P.map(p=>p[0]).filter(v=>v>zt+.05&&v<H),H],hu=circulo(0,0,2.35,24);aro(t,hz.map(v=>({o:pol(r(v),L,g(v)),i:hu,z:v})));
+  const bandas=[];if(e.bolitas)bordes.forEach(([v,q],k)=>{const zb=v+1,zt2=zb+hb2,ra=r(zb+hb2/2),f=Math.max(3.2,ra-5);if(zt2>zt-1||ra-f<2.6)return;const m=cuantas(L===NV?10:L,f,hw),paso=(L===NV?360/m:360/L*Math.round(L/m)),a0=90+g(zb+hb2/2)+(L===NV&&k%2?180/m:0),dirs=Array.from({length:m},(_,i)=>(a0+paso*i)*Math.PI/180);
+    const me=(r(zb)-r(zt2))/hb2,R=ra+br*1.04*Math.hypot(1,me),la=R-f-.4;bandas.push([zb,zt2,dirs,f]);dirs.forEach((a,i)=>{ponBola(b[(i+k)%2],br,la,R,a,zb+.08);sueltas[(i+k)%2].push([br,la])})});
+  {let ini=0;const tramo=(a,c)=>loft(t,[a,...zs.filter(v=>v>a+.05&&v<c-.05),c].map(v=>[pol(r(v),L,g(v)),v]));for(const[z0,z1,dirs,f]of bandas){tramo(Math.max(0,ini-.02),z0);
+    if(L===NV||r(z1)*Math.tan(Math.PI/L)<hw+1.4){const k=r(z1)/r(z0-.02),p=muescas(pol(r(z0-.02),L,g((z0+z1)/2)),dirs,hw/k,f);loft(t,[[p,z0-.02],[p.map(q=>[q[0]*k,q[1]*k]),z1]])}else loft(t,[z0-.02,(z0+z1)/2,z1].map(v=>[muescas(pol(r(v),L,g(v)),dirs,hw,f),v]));ini=z1}tramo(Math.max(0,ini-.02),zt)}
+  const T=[];if(st){const hz=[zt-.02,...P.map(p=>p[0]).filter(v=>v>zt+.05&&v<H),H],hu=circulo(0,0,2.12+e.holgura/2,24);aro(t,hz.map(v=>({o:pol(r(v),L,g(v)),i:hu,z:v})));
     const S=Math.max(10,W*.34),es=k=>Array.from({length:10},(_,i)=>{const a=Math.PI/2+i*Math.PI/5,q=(i%2?.46:1)*S*k;return[q*Math.cos(a),q*Math.sin(a)]});
     loft(T,[[es(1),0],[es(1),1.6],[es(.3),4.2]]);prisma(T,rect(-1.5,-S*.7-8.3,1.5,0),[],0,3);T.S=S}
-  if(e.bolitas){const m=L===NV?10:L,a0=L===NV?90:90+180/L;bordes.forEach(([v,q],k)=>{for(let i=0;i<m;i++){const a=(a0+g(v)+360*(i+(L===NV&&k%2?.5:0))/m)*Math.PI/180,R=L===NV?q:q/Math.cos(Math.PI/L),s=k?1:.98,c=[(R+br*.15)*Math.cos(a),(R+br*.15)*Math.sin(a)];
-    loft(b[(i+k)%2],[[-1,.4],[-.5,.88],[0,1],[.5,.88],[.95,.35]].map(([y,x])=>[circulo(...c,br*x*s,12),v+y*br]))}})}
   const pie=T.length?H+T.S*.7:0,ver=[{m:t,c:'cCaja'},{m:b[0],c:'cArte'},{m:b[1],c:'cCierre'}];
   if(T.length)ver.push({m:coloca2(T,(x,y,z)=>[x,1.5-z,y+pie]),c:'cTapa'});
-  const partes=[['Árbol',[['Árbol',t,'cCaja'],...(b[0].length?[['Bolitas',b[0],'cArte'],['Bolitas 2',b[1],'cCierre']]:[])]]];if(T.length)partes.push(['Estrella',[['Estrella',T,'cTapa']]]);
-  const esq=L===NV?W:W/Math.cos(Math.PI/L);let D=2*esq+(e.bolitas?2.3*br:0),sube=0,letra=0;
+  const partes=[['Árbol',[['Árbol',t,'cCaja']]]];if(T.length)partes.push(['Estrella',[['Estrella',T,'cTapa']]]);reparte(sueltas).forEach((m,i)=>m.length&&partes.push([i?'Bolitas 2':'Bolitas',[[i?'Bolitas 2':'Bolitas',m,i?'cCierre':'cArte']]]));
+  const esq=L===NV?W:W/Math.cos(Math.PI/L);let D=2*esq+(e.bolitas?4.6*br:0),sube=0,letra=0;
   if(e.icono!=='nada'||e.texto.trim()){ // peana: el árbol entra en un hueco y el nombre va delante
-    const Rp=esq+(e.bolitas?br:0)+3.5,hp=Math.max(13,W*.34),B=[],N=[],hu=pol(W-br-.6+.35+1.2,L),a=dibujo(e,2.1*Rp,hp-3.6);letra=a.letra;sube=hp-1.2;
+    const Rp=esq+(e.bolitas?2*br:0)+3.5,hp=Math.max(13,W*.34),B=[],N=[],hu=pol(W-br-.6+.35+1.2,L),a=dibujo(e,2.1*Rp,hp-3.6);letra=a.letra;sube=hp-1.2;
     loft(B,[[circulo(0,0,Rp-.8,NV*2),0],[circulo(0,0,Rp,NV*2),.8],[circulo(0,0,Rp,NV*2),hp-1.2]]);prisma(B,circulo(0,0,Rp,NV*2),[hu],hp-1.22,hp);
     ponRelieve(N,a.cs,-1,.9,(u,v,w)=>{const g=-Math.PI/2+u/Rp;return[(Rp+w)*Math.cos(g),(Rp+w)*Math.sin(g),hp/2+v]});
     for(const v of ver)v.m=coloca2(v.m,(x,y,z)=>[x,y,z+sube]);ver.push({m:B,c:'cTex'},{m:N,c:'cTapa'});partes.push(['Peana',[['Peana',B,'cTex'],['Nombre',N,'cTapa']]]);D=2*Rp+1.8}
@@ -645,8 +655,8 @@ function arbol(e){if(e.montaje==='pisos')return arbolPisos(e);
 }
 // Árbol por pisos: cada piso se imprime suelto, con la base plana, y se ensarta en un eje
 function arbolPisos(e){
-  const W=e.largo/2,H=e.alto,n=Math.max(2,Math.min(e.pisos,Math.floor(H/22))),L=e.lados||NV,st=e.estrella,br=Math.max(2,W*.075),AF=5,HO=.4,hex=k=>pol(k/2,6),hu=hex(AF+HO),ver=[],partes=[];
-  const nombre=e.icono!=='nada'||!!e.texto.trim(),esq=L===NV?W:W/Math.cos(Math.PI/L),Rp=esq+(e.bolitas?br:0)+1,hb=nombre?Math.max(13,W*.34):4,ht=H*.11,pes=Array.from({length:n},(_,k)=>1+.3*(n-1-k)/n),sum=pes.reduce((a,x)=>a+x,0),Rk=k=>W*(1-.72*k/n);
+  const W=e.largo/2,H=e.alto,n=Math.max(2,Math.min(e.pisos,Math.floor(H/22))),L=e.lados||NV,st=e.estrella,br=Math.max(2.4,W*.075),hb2=EB+e.holgura,hw=EB/2+e.holgura/2,sueltas=[[],[]],AF=5,HO=.4,hex=k=>pol(k/2,6),hu=hex(AF+HO),ver=[],partes=[];
+  const nombre=e.icono!=='nada'||!!e.texto.trim(),esq=L===NV?W:W/Math.cos(Math.PI/L),Rp=esq+(e.bolitas?2*br:0)+1,hb=nombre?Math.max(13,W*.34):4,ht=H*.11,pes=Array.from({length:n},(_,k)=>1+.3*(n-1-k)/n),sum=pes.reduce((a,x)=>a+x,0),Rk=k=>W*(1-.72*k/n);
   let letra=0,z=hb;const pon=(m,c,z,s)=>{if(m.length)ver.push({m:coloca2(m,(x,y,v)=>[x,y,v+z]),c,s})};
   const B=[],N=[];if(nombre){loft(B,[[circulo(0,0,Rp-.8,NV*2),0],[circulo(0,0,Rp,NV*2),.8],[circulo(0,0,Rp,NV*2),2]]);prisma(B,circulo(0,0,Rp,NV*2),[hu],1.98,hb);const a=dibujo(e,2.1*Rp,hb-3.6);letra=a.letra;
     ponRelieve(N,a.cs,-1,.9,(u,v,w)=>{const g=-Math.PI/2+u/Rp;return[(Rp+w)*Math.cos(g),(Rp+w)*Math.sin(g),hb/2+v]})}
@@ -655,17 +665,20 @@ function arbolPisos(e){
   const Tr=[];aro(Tr,[{o:circulo(0,0,Math.max(6,W*.2),NV),i:hu,z:0},{o:circulo(0,0,Math.max(5.2,W*.15),NV),i:hu,z:ht}]);pon(Tr,'cTex',z,.1);z+=ht;
   let fin=0,T=[];const pisos=[];
   for(let k=0;k<n;k++){const h=(H-ht)*pes[k]/sum,ult=k===n-1,r0=Rk(k),r1=ult?(st?4.3:1.4):Math.max(5.2,Rk(k+1)*.5),t=[],b=[[],[]],g=v=>e.giroA?22*k+22*v/h:0,ra=v=>r0+(r1-r0)*v/h,P=(a,c)=>{const m=e.giroA?Math.ceil((c-a)/2.5):1;return Array.from({length:m+1},(_,j)=>a+(c-a)*j/m)};
-    if(!ult)aro(t,P(0,h).map(v=>({o:pol(ra(v),L,g(v)),i:hu,z:v})));
-    else{const hd=st?h-10.2:h*.55;fin=hd;aro(t,P(0,hd).map(v=>({o:pol(ra(v),L,g(v)),i:hu,z:v})));loft(t,P(hd-.02,st?h-9:h).map(v=>[pol(ra(v),L,g(v)),v]));
-      if(st)aro(t,P(h-9.02,h).map(v=>({o:pol(ra(v),L,g(v)),i:circulo(0,0,2.35,24),z:v})))}
-    if(e.bolitas){const m=L===NV?Math.max(6,10-k):L,a0=L===NV?90:90+180/L,q=ra(br),R=(L===NV?q:q/Math.cos(Math.PI/L))+br*.15;for(let i=0;i<m;i++){const a=(a0+g(br)+360*(i+(L===NV&&k%2?.5:0))/m)*Math.PI/180,c=[R*Math.cos(a),R*Math.sin(a)];loft(b[(i+k)%2],[[-1,.4],[-.5,.88],[0,1],[.5,.88],[.95,.35]].map(([y,x])=>[circulo(...c,br*x,12),br+y*br]))}}
-    const s=.1+.17*(k+1);pon(t,'cCaja',z,s);pon(b[0],'cArte',z,s);pon(b[1],'cCierre',z,s);z+=h;const no='Piso '+(k+1);partes.push([no,[[no,t,'cCaja'],...(b[0].length?[['Bolitas',b[0],'cArte'],['Bolitas 2',b[1],'cCierre']]:[])]]);pisos.push([t,h])}
+    const hd=st?h-10.2:h*.55,tope=ult?hd:h;if(ult)fin=hd;const zb=1.2,zt2=zb+hb2,rm=ra(zb+hb2/2),f=Math.max(4.4,rm-5.4),hay=e.bolitas&&zt2<tope-1&&rm-f>2.6;let ini=0;
+    if(hay){const m=cuantas(L===NV?Math.max(6,10-k):L,f,hw),paso=L===NV?360/m:360/L*Math.round(L/m),a0=90+g(zb+hb2/2)+(L===NV&&k%2?180/m:0),dirs=Array.from({length:m},(_,i)=>(a0+paso*i)*Math.PI/180),R=rm+br*1.04*Math.hypot(1,(r0-r1)/h),la=R-f-.4;
+      aro(t,[0,zb].map(v=>({o:pol(ra(v),L,g(v)),i:hu,z:v})));if(L===NV||ra(zt2)*Math.tan(Math.PI/L)<hw+1.4){const q=ra(zt2)/ra(zb-.02),p=muescas(pol(ra(zb-.02),L,g(zb+hb2/2)),dirs,hw/q,f);aro(t,[{o:p,i:hu,z:zb-.02},{o:p.map(x=>[x[0]*q,x[1]*q]),i:hu,z:zt2}])}else aro(t,[zb-.02,zb+hb2/2,zt2].map(v=>({o:muescas(pol(ra(v),L,g(v)),dirs,hw,f),i:hu,z:v})));ini=zt2-.02;
+      dirs.forEach((a,i)=>{ponBola(b[(i+k)%2],br,la,R,a,zb+.08);sueltas[(i+k)%2].push([br,la])})}
+    aro(t,P(ini,tope).map(v=>({o:pol(ra(v),L,g(v)),i:hu,z:v})));
+    if(ult){loft(t,P(hd-.02,st?h-9:h).map(v=>[pol(ra(v),L,g(v)),v]));if(st)aro(t,P(h-9.02,h).map(v=>({o:pol(ra(v),L,g(v)),i:circulo(0,0,2.12+e.holgura/2,24),z:v})))}
+    const s=.1+.17*(k+1);pon(t,'cCaja',z,s);pon(b[0],'cArte',z,s);pon(b[1],'cCierre',z,s);z+=h;const no='Piso '+(k+1);partes.push([no,[[no,t,'cCaja']]]);pisos.push([t,h])}
   const le=ht+hb-b0+pisos.slice(0,-1).reduce((a,p)=>a+p[1],0)+fin-.6,E=[];prismaM(E,hex(AF),[],0,le,(x,y,v)=>[v,x,y+AF/2]);
   ver.push({m:coloca2(E,(x,y,v)=>[y,v-AF/2,x+b0+.2]),c:'cTex',s:.05});
   let pie=0;if(st){const S=Math.max(10,W*.34),es=k=>Array.from({length:10},(_,i)=>{const a=Math.PI/2+i*Math.PI/5,q=(i%2?.46:1)*S*k;return[q*Math.cos(a),q*Math.sin(a)]});loft(T,[[es(1),0],[es(1),1.6],[es(.3),4.2]]);prisma(T,rect(-1.5,-S*.8-8.3,1.5,0),[],0,3);T.S=S;pie=S*1.8;
     ver.push({m:coloca2(T,(x,y,v)=>[x,1.5-v,y+z+S*.8]),c:'cTapa',s:.1+.17*(n+1)});partes.push(['Estrella',[['Estrella',T,'cTapa']]])}
+  reparte(sueltas).forEach((m,i)=>m.length&&partes.push([i?'Bolitas 2':'Bolitas',[[i?'Bolitas 2':'Bolitas',m,i?'cCierre':'cArte']]]));
   partes.push(['Eje',[['Eje',E,'cTex']]],['Tronco',[['Tronco',Tr,'cTex']]],['Base',[['Base',B,nombre?'cTex':'cCaja'],...(N.length?[['Nombre',N,'cTapa']]:[])]]);
-  const D=Math.max(2*Rp+(nombre?1.8:0),2*esq+2.3*br);return{...vacia,adorno:partes,vista:ver,letra,peana:nombre,porPisos:n,abre:true,alto:H,fuera:[D,D,z+pie]};
+  const D=Math.max(2*Rp+(nombre?1.8:0),2*esq+4.6*br);return{...vacia,adorno:partes,vista:ver,letra,peana:nombre,porPisos:n,abre:true,alto:H,fuera:[D,D,z+pie]};
 }
 const coloca2=(t,f)=>{const o=[];o.partes=(t.partes||[]).slice();for(let i=0;i<t.length;i+=3)o.push(...f(t[i],t[i+1],t[i+2]));return o};
 // Bola clásica: dos mitades con pasadores, dibujo grande en relieve y capuchón atrapado entre las dos
