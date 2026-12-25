@@ -224,6 +224,34 @@ function interior(e,int,X,Y,postes){ // X, Y: medio largo y medio ancho
   const F=C.map(limpia).filter(p=>p.length>2&&area(p)>4);ULTIMO={n:F.length,cuenta};return F;
 }
 const macizo=e=>e.interior==='piezas';
+// ---------- medidas de dentro y ¿me cabe? ----------
+// Zonas libres vistas desde arriba, sin construir la caja. Cada zona es un polígono convexo; "alto" es lo que queda hasta la tapa
+function zonasDe(e){
+  if(['arbol','bola','mesa'].includes(e.forma))return null;
+  const ant=ULTIMO,ff=conFondo(e),d=ff?1.6:0,bo=e.forma==='bote',cu=e.forma==='cubeta',P=cu?PC:PARED;let int,X=e.largo/2-d,Y=(bo?e.largo:e.ancho)/2-d,postes=[],enteras,alto=e.alto;
+  if(bo){int=circulo(0,0,X,NV);enteras=[int]}
+  else{const m=cu?{...e,ex:e.largo+2*PC,ey:e.ancho+2*PC,r:hueca(e)?12.7:8}:{...e,ex:e.largo+2*PARED,ey:e.ancho+2*PARED};if(!cu)m.r=radio(e.esquina,m.ex,m.ey);int=contorno(m,P+d);enteras=[int];
+    if(!cu&&e.cierre==='tornillos'){const c=m.esquina==='recta'?0:m.r-(chaf(m)?.5858*PARED:PARED),q=3.4,k=chaf(m)?Math.max(q,(q*Math.SQRT2+c)/2):Math.max(q,c-(c-q)/Math.SQRT2);postes=[[1,1],[1,-1],[-1,1],[-1,-1]].map(([a,b])=>[a*(X-k),b*(Y-k)]);
+      const x=X-k-4.05,y=Y-k-4.05,r=Math.SQRT1_2,t=(X-k+Y-k)*r-4.05;let o=int;for(const[a,b]of[[1,1],[1,-1],[-1,1],[-1,-1]])o=corta(o,a*r,b*r,t);enteras=[corta(corta(int,1,0,x),-1,0,x),corta(corta(int,0,1,y),0,-1,y),o]}
+    if(e.interior==='movil')enteras=enteras.map(p=>corta(corta(p,1,0,X-1.7),-1,0,X-1.7))}
+  let celdas=['vacio','movil'].includes(e.interior)?[]:interior(e,int,X,Y,postes);ULTIMO=ant;if(postes.length){const r=Math.SQRT1_2,t=(postes[0][0]+postes[0][1])*r-4.05;celdas=celdas.map(p=>[[1,1],[1,-1],[-1,1],[-1,-1]].reduce((q,[a,b])=>corta(q,a*r,b*r,t),p)).filter(p=>p.length>2)}
+  return{enteras,celdas,dentro:bo?[2*X,alto]:[2*X,2*Y,alto],alto,altoTapa:!bo&&!cu&&e.cierre!=='tornillos'&&e.domo>=6&&(e.tapaF||'plana')==='plana'?alto+e.domo:alto,suelo:cu?SC:SUELO+(ff?HONDO+BANDEJA:0)};
+}
+// ¿Entra un rectángulo de a × b en el polígono? Devuelve [x, y, ángulo] o null
+function entra(p,a,b){
+  const E=p.map((A,i)=>{const B=p[(i+1)%p.length],l=Math.hypot(B[0]-A[0],B[1]-A[1]);if(l<1e-6)return 0;const n=[(B[1]-A[1])/l,(A[0]-B[0])/l];return[...n,n[0]*A[0]+n[1]*A[1]]}).filter(Boolean);
+  for(const g of[0,90,...Array.from({length:35},(_,i)=>(i+1)*2.5).filter(x=>x!==90)]){const t=g*Math.PI/180,c=Math.cos(t),s=Math.sin(t);let q=rect(-999,-999,999,999);
+    for(const[x,y,d]of E){q=corta(q,x,y,d-Math.abs(x*c+y*s)*a/2-Math.abs(-x*s+y*c)*b/2);if(q.length<1)break}
+    if(q.length)return[q.reduce((m,v)=>m+v[0],0)/q.length,q.reduce((m,v)=>m+v[1],0)/q.length,g]}
+  return null;
+}
+function meCabe(e,a,b,h,Z=zonasDe(e)){ // {si, justo, dim, giro, x, y, sobra, huecos, total, sinHuecos}
+  const lista=Z.celdas.length?Z.celdas:null,poses=[[a,b,h],[a,h,b],[b,h,a]];
+  const mira=(zs,m)=>{for(const alza of[0,1])for(const[u,v,w]of poses){const H=alza?Z.altoTapa:Z.alto;if(alza&&(Z.altoTapa===Z.alto||w<=Z.alto))continue;if(w+m>H+1e-6)continue;const k=alza?4.4:0;let n=0,r=null;for(const p of zs){const q=entra(p,u+m+k,v+m+k);if(q){n++;r||=q}}if(r)return{si:true,dim:[u,v,w],x:r[0],y:r[1],giro:r[2],sobra:H-w,girado:w!==h,huecos:n}}return null};
+  const zs=lista||Z.enteras,ok=mira(zs,1),ju=ok||mira(zs,0);
+  if(ju)return{...ju,justo:!ok,total:lista?lista.length:0};
+  return{si:false,total:lista?lista.length:0,sinHuecos:!!lista&&!!mira(Z.enteras,0)};
+}
 
 // Rosca: perfil trapezoidal a 45 grados que sube en hélice. s=1 hacia fuera (bote), s=-1 hacia dentro (tapa)
 const PASO=5,DIENTE=1.6,NV=96;
@@ -379,10 +407,10 @@ function mesa(e){
 function cubeta(e){
   const S=.02,m={...e,ex:e.largo+2*PC,ey:e.ancho+2*PC,r:hueca(e)?12.7:8},X=m.ex/2,Y=m.ey/2,H=SC+e.alto;
   const hf=Math.min(H-10,Math.max(18,SC+e.alto*e.frente/100)); // alto del frente
-  const y1=-Y+9,y0=Math.max(y1+6,Math.min(y1+(H-hf)*.8,Y*.3));   // la rampa va de y1 (abajo) a y0 (arriba)
+  const y1=-Y+9,rq=hueca(m)?12.7:8,y0=Math.max(y1+6,Math.min(y1+(H-hf)*.8,Y*.3,Y-rq-TAC[0]-1.4));   // la rampa va de y1 (abajo) a y0 (arriba)
   const caja=[],tapa=[],arte=[],fuera=contorno(m,0),int=contorno(m,PC);
   // tacos en el borde de arriba y sus huecos en el suelo
-  const a=y0+3+TAC[0]/2,b=Y-(hueca(m)?10:9)-TAC[0]/2,tacos=b-a>TAC[0]+6?[a,b]:[(a+b)/2],n=TAC[0]/2+.4,q=2.3;
+  const a=y0+3+TAC[0]/2,b=Y-(hueca(m)?10:9)-TAC[0]/2,tacos=b-a>TAC[0]+6?[a,b]:[Math.min((a+b)/2,Y-rq-TAC[0]/2-.7)],n=TAC[0]/2+.4,q=2.3;
   const suelo=[];
   fuera.forEach((p,i)=>{suelo.push(p);const o=fuera[(i+1)%fuera.length];
     if(Math.abs(p[0]-o[0])<1e-6&&Math.abs(Math.abs(p[0])-X)<1e-6&&Math.abs(p[1]-o[1])>15){const s=Math.sign(p[0]),l=s>0?tacos:[...tacos].reverse();

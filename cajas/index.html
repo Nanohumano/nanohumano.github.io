@@ -3,7 +3,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://abacus.jasoncameron.dev data: blob: https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self' blob:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Cajas a tu gusto · NANOHUMANO LABS</title>
-<link rel="alternate" hreflang="es" href="https://nanohumano.github.io/cajas/"><link rel="alternate" hreflang="en" href="https://nanohumano.github.io/cajas/?lang=en"><link rel="alternate" hreflang="fr" href="https://nanohumano.github.io/cajas/?lang=fr"><link rel="alternate" hreflang="de" href="https://nanohumano.github.io/cajas/?lang=de"><link rel="alternate" hreflang="it" href="https://nanohumano.github.io/cajas/?lang=it"><link rel="alternate" hreflang="x-default" href="https://nanohumano.github.io/cajas/"><script src="/idiomas.js?v=38"></script>
+<link rel="alternate" hreflang="es" href="https://nanohumano.github.io/cajas/"><link rel="alternate" hreflang="en" href="https://nanohumano.github.io/cajas/?lang=en"><link rel="alternate" hreflang="fr" href="https://nanohumano.github.io/cajas/?lang=fr"><link rel="alternate" hreflang="de" href="https://nanohumano.github.io/cajas/?lang=de"><link rel="alternate" hreflang="it" href="https://nanohumano.github.io/cajas/?lang=it"><link rel="alternate" hreflang="x-default" href="https://nanohumano.github.io/cajas/"><script src="/idiomas.js?v=39"></script>
 <meta name="printables:app" content="https://www.printables.com/app/nZ5Oq71">
 <link rel="manifest" href="manifest.webmanifest"><script>addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.pideInstalar=e})</script>
 <meta name="description" content="Haz tu caja, bote de rosca, cubeta apilable u organizador de mesa para imprimir en 3D: medidas, separadores, dibujo, texto, QR y colores. Gratis y sin registro.">
@@ -13,7 +13,7 @@
 <meta property="og:title" content="Cajas a tu gusto · NANOHUMANO LABS">
 <meta property="og:description" content="Haz tu caja a medida y descárgala gratis para imprimirla en 3D.">
 <meta property="og:url" content="https://nanohumano.github.io/cajas/"><meta property="og:type" content="website">
-<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=38"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://nanohumano.github.io/cajas/portada.jpg?v=39"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -70,13 +70,15 @@ ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 #lienzo{display:block;width:100%;max-width:340px;aspect-ratio:1;border:1.5px solid var(--line);border-radius:12px;background:#fff;touch-action:none;cursor:crosshair;margin-bottom:8px}
 .campo{margin-bottom:10px}.campo label{display:block;font-weight:500;margin-bottom:4px}
 .boton{display:inline-flex;align-items:center;min-height:44px;cursor:pointer}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tres label{font-size:15px}.tres input{display:block;margin-top:4px;width:100%}#cabe-r{margin:12px 0 8px;font-weight:600}#cabe-r:empty{display:none}#cabe-r.si{color:#8df0a9}#cabe-r.no{color:#ffb27a}#cabe-r.ju{color:#ffd76a}
 #imagen{position:absolute;opacity:0;width:1px;height:1px}#imagen:focus-visible+label{outline:3px solid var(--cian)}
 </style>
 <div class="arriba"><button type="button" id="azar">Sorpréndeme</button><button type="button" class="op" id="volver" disabled>Volver</button></div>
 <fieldset><legend>¿Qué quieres hacer?</legend><div class="fila" id="forma"></div></fieldset>
 <fieldset id="p-nav"><legend>Navidad: árboles y bolas</legend><div class="tira" id="navidad"></div><p class="nota">Nuevo. Toca uno y cámbialo a tu gusto: pon un nombre, elige un dibujo o sube el tuyo. Todo sale sin soportes.</p></fieldset>
 <fieldset id="p-ideas"><legend>¿Qué vas a guardar?</legend><div class="tira" id="ideas"></div><p class="sub">Temas</p><div class="tira" id="temas"></div></fieldset>
-<fieldset><legend id="t-med">Medidas por dentro (mm)</legend><div id="medidas"></div></fieldset>
+<fieldset><legend id="t-med">Medidas por dentro (mm)</legend><div id="medidas"></div>
+<div id="p-cabe"><p class="sub">¿Me cabe?</p><p class="nota" style="margin:0 0 8px">Escribe lo que mide lo que quieres guardar, en milímetros, y te digo si entra.</p><div class="tres"><label for="q-a">Largo<input type="number" id="q-a" min="1" max="400" inputmode="decimal"></label><label for="q-b">Ancho<input type="number" id="q-b" min="1" max="400" inputmode="decimal"></label><label for="q-c">Alto<input type="number" id="q-c" min="1" max="400" inputmode="decimal"></label></div><p id="cabe-r" role="status"></p><button type="button" class="op" id="cabe-b" hidden>Hacerla a su medida</button></div></fieldset>
 <fieldset id="p-arbol"><legend>Tu árbol</legend><div class="fila" id="montaje" style="margin-bottom:8px"></div><div class="pasos" id="p-pisos"><span>Número de pisos</span><button type="button" class="op" id="pisos-menos" aria-label="Menos: Número de pisos">−</button><output id="pisos"></output><button type="button" class="op" id="pisos-mas" aria-label="Más: Número de pisos">+</button></div>
 <p class="sub">Caras</p><div class="fila" id="lados"></div><p class="sub">Giro</p><div class="fila" id="giroA"></div><p class="sub">Bolitas</p><div class="fila" id="bolitas"></div><p class="sub">Estrella</p><div class="fila" id="estrella"></div><p class="nota" id="notaarbol"></p></fieldset>
 <fieldset id="p-bola"><legend>Tu bola</legend><div class="fila" id="bolaT"></div><div id="p-bolaf"><p class="sub">Silueta</p><div class="fila" id="bolaF"></div></div><p class="sub">Acabado</p><div class="fila" id="bolaS"></div><p class="nota" id="notabola"></p></fieldset>
@@ -142,7 +144,7 @@ ol{padding-left:20px;margin:14px 0 0;font-size:15px}li{margin-bottom:5px}
 </form></main>
 <script src="three.min.js?v=1"></script>
 <script src="qrcode.js?v=1"></script>
-<script src="fuentes.js?v=38"></script><script src="caja.js?v=38"></script>
+<script src="fuentes.js?v=39"></script><script src="caja.js?v=39"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -487,7 +489,8 @@ function cambia(){
   const M=pieza.maletin;mP.visible=mQ.visible=!!M;mL.forEach((m,i)=>m.visible=!!M&&i<M.xs.length);$('b-cierres').hidden=!M;$('p-ccierre').hidden=!M&&!(ar&&e.bolitas);
   if(M){pon(mP,pieza.pin,'#55585c');pon(mQ,pieza.pinT,'#55585c');const c=[];prismaX(c,perfilCierre(),[circulo(0,0,1.05,20)],-4.9,4.9,0,-1);mL.forEach(m=>pon(m,c,e.cCierre))}
   const g=Math.round((pieza.adorno?pieza.adorno.reduce((a,p)=>a+p[1].reduce((b,q)=>b+volumen(q[1]),0),0)*(cl?.8:ar?.35:.6):volumen(pieza.texCaja)+volumen(pieza.texTapa)+volumen(pieza.caja)+volumen(pieza.dentro)*(pz||me||I==='mezcla'?.45:1)+volumen(pieza.tapa)+volumen(pieza.arte)+volumen(pieza.cierres||[])+volumen(pieza.sueltos||[])+(pieza.extras||[]).reduce((a,x)=>a+volumen(x.malla)*.5,0))*.00124);
-  $('medida').innerHTML=`Por fuera ${pieza.fuera.map(x=>Math.round(x)).join(' × ')} mm<br>Unos ${g} g de PLA`;
+  const Z=zonasDe(e),mm=x=>String(Math.round(x*2)/2).replace('.',',');let hu='';if(Z&&Z.celdas.length>1&&!pz&&I!=='mezcla'){const t=Z.celdas.map(p=>{const b=caja2([p]);return[b[2]-b[0],b[3]-b[1]]}).sort((a,b)=>b[0]*b[1]-a[0]*a[1]),ig=t.every(q=>Math.abs(q[0]-t[0][0])<1.7&&Math.abs(q[1]-t[0][1])<1.7),q=ig?t.at(-1):t[0];hu=`<br>${ig?'Cada hueco':'El hueco más grande'}: ${mm(q[0])} × ${mm(q[1])} mm`}
+  $('medida').innerHTML=(Z?`<b>Por dentro ${Z.dentro.map(mm).join(' × ')} mm</b>${hu}<br>`:'')+`Por fuera ${pieza.fuera.map(x=>Math.round(x)).join(' × ')} mm<br>Unos ${g} g de PLA`;$('p-cabe').hidden=!Z;miraCabe();
   $('hueco').textContent=pieza.sueltos?`${pieza.placas} separador${pieza.placas>1?'es':''} y ${pieza.guias} sitios donde ponerlos. Entran desde arriba y los cambias cuando quieras.`:I==='vacio'?'Un solo hueco, todo el espacio libre.':pz||I==='mezcla'?textoCabe():`${pieza.huecos} huecos.`;
   const tor=!bo&&!cu&&e.cierre==='tornillos';$('ajuste').hidden=cu||ar||cl||!bl&&(tor||!!M);
   for(const k of['qrTexto','red','clave'])if($(k).value!==e[k])$(k).value=e[k];
@@ -513,6 +516,20 @@ function cambia(){
   try{localStorage.setItem('caja-v2',JSON.stringify(sinClave()))}catch{}
   dibuja();
 }
+// ---- ¿me cabe? ----
+const cosa=()=>['q-a','q-b','q-c'].map(i=>parseFloat($(i).value.replace(',','.')));
+function miraCabe(){
+  const q=cosa(),R=$('cabe-r'),b=$('cabe-b');b.hidden=true;if(!q.every(x=>x>0)||!zonasDe(e)){R.textContent='';return}
+  const r=meCabe(e,...q),mm=x=>String(Math.round(x*10)/10).replace('.',',');R.className=r.si?r.justo?'ju':'si':'no';
+  R.textContent=r.si?[r.justo?'Entra muy justo. Dale uno o dos milímetros más.':r.girado?`Sí cabe, si lo tumbas: ${r.dim.map(mm).join(' × ')} mm.`:'Sí cabe.',!r.justo&&r.sobra>=1?`Sobran ${mm(r.sobra)} mm de alto.`:'',r.total>1?`Cabe en ${r.huecos} de los ${r.total} huecos.`:''].filter(Boolean).join(' '):r.sinHuecos?'En un hueco no cabe. Sin separaciones, sí.':'No cabe.';
+  b.hidden=r.si&&!r.justo||Math.max(...q)>300;
+}
+for(const i of['q-a','q-b','q-c'])$(i).oninput=miraCabe;
+$('cabe-b').onclick=()=>{const q=cosa(),n={...e},lim=k=>MED[k][2],bo=e.forma==='bote',ok=()=>{const r=meCabe(n,...q);return r.si&&!r.justo&&!r.girado};
+  // primero lo justo; si las esquinas o las separaciones estorban, crece poco a poco
+  const huecos=zonasDe(e).celdas.length;n.alto=Math.min(lim('alto'),Math.max(MED.alto[1],Math.ceil(q[2]+2)));if(!huecos){if(bo)n.largo=Math.min(lim('largo'),Math.max(MED.largo[1],Math.ceil(Math.hypot(q[0],q[1])+2)));else{n.largo=Math.min(lim('largo'),Math.max(MED.largo[1],Math.ceil(q[0]+2)));n.ancho=Math.min(lim('ancho'),Math.max(MED.ancho[1],Math.ceil(q[1]+2)))}}
+  let i=0;while(!ok()&&i++<200&&(n.largo<lim('largo')||!bo&&n.ancho<lim('ancho'))){n.largo=Math.min(lim('largo'),n.largo+2);if(!bo)n.ancho=Math.min(lim('ancho'),n.ancho+2)}
+  if(!ok()){$('cabe-r').className='no';$('cabe-r').textContent='Es demasiado grande para esta caja.';$('cabe-b').hidden=true;return}guarda();e.largo=n.largo;e.ancho=n.ancho;e.alto=n.alto;cambia()};
 // descargas: dentro de Claude con su permiso, en una web normal con un enlace
 async function entrega(b,nombre){
   if(nube){const d=await nube.use('downloads');if(!d)throw 0;await d.save({filename:nombre,data:b})}
