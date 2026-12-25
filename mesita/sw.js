@@ -1,5 +1,5 @@
 // Copia para usar la aplicación sin conexión. La página se pide primero a internet.
-const N='mesita-v35',F=["./", "/idiomas.js?v=35", "/cajas/three.min.js?v=1", "/cajas/fuentes.js?v=35", "/cajas/caja.js?v=35", "/lamparas/lampara.js?v=35", "mesita.js?v=35", "modelos/completa.jpg?v=35", "modelos/pequena.jpg?v=35", "modelos/sincable.jpg?v=35", "modelos/tumbada.jpg?v=35", "modelos/gafas.jpg?v=35", "modelos/bandeja.jpg?v=35"];
+const N='mesita-v36',F=["./", "/idiomas.js?v=36", "/cajas/three.min.js?v=1", "/cajas/fuentes.js?v=36", "/cajas/caja.js?v=36", "/lamparas/lampara.js?v=36", "mesita.js?v=36", "modelos/completa.jpg?v=36", "modelos/pequena.jpg?v=36", "modelos/sincable.jpg?v=36", "modelos/tumbada.jpg?v=36", "modelos/gafas.jpg?v=36", "modelos/bandeja.jpg?v=36"];
 addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mesita-v')&&x!==N).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{

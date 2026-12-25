@@ -7,7 +7,7 @@
 
 <meta name="description" content="Cajas, botes, árboles y juguetes ya impresos en 3D con los modelos gratis de NANOHUMANO LABS. Haz la tuya y comparte la foto.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B0F14">
-<script src="/idiomas.js?v=35"></script>
+<script src="/idiomas.js?v=36"></script>
 <link rel="canonical" href="https://nanohumano.github.io/galeria/">
 <link rel="icon" href="/logo.png"><link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
 <meta property="og:title" content="Galería · NANOHUMANO LABS"><meta property="og:description" content="Cajas, botes, árboles y juguetes ya impresos en 3D con los modelos gratis de NANOHUMANO LABS. Haz la tuya y comparte la foto."><meta property="og:type" content="website"><meta property="og:url" content="https://nanohumano.github.io/galeria/"><meta property="og:image" content="https://nanohumano.github.io/galeria/bote-arbol.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -38,6 +38,7 @@ h1{font:800 clamp(27px,6vw,54px)/1.08 Orbitron,sans-serif;text-transform:upperca
 .abajo{margin-top:52px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.abajo h2{font:700 18px Orbitron,sans-serif;margin:0 0 8px}.abajo ol{margin:0;padding-left:20px}.abajo li{margin-bottom:6px}
 .cafe{border:1.5px solid #ffd23f;border-radius:16px;padding:14px 16px}.cafe p{margin:0 0 10px}.cafe div{display:flex;gap:10px}.cafe a{flex:1;text-align:center;background:#ffd23f;color:#0b0f14;border-radius:24px;padding:11px 0;font-weight:700;text-decoration:none}
 .fotos{columns:3 300px;column-gap:18px}figure{margin:0 0 18px;break-inside:avoid;background:#141b23;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}figure img{display:block;width:100%;height:auto}figcaption{padding:12px 14px 14px;font-size:15px;line-height:1.35}figcaption b{display:block;font-weight:600}figcaption span{color:var(--soft)}figcaption i{font-style:normal}
+.reto{max-width:900px;margin:0 0 22px;padding:20px 18px;border-radius:18px;background:#ff7a00;color:#0b0f14}.reto[hidden],.si[hidden]{display:none}.reto h2{font:800 clamp(24px,5.4vw,40px)/1.1 Orbitron,sans-serif;margin:0 0 8px;text-transform:uppercase}.reto p{margin:0 0 8px;font-weight:500;max-width:38em}.reto .et{font-weight:700}.reto .qu{font-weight:700}.reto .bt{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:25px;background:#0b0f14;color:#fff;font-weight:700;text-decoration:none;margin-top:4px}.reto summary{color:#0b0f14;font-weight:700;text-decoration:underline;padding:6px 0}.reto ol{margin:4px 0 10px;padding-left:22px;max-width:40em}.reto li{margin-bottom:6px}.reto .nota{color:#0b0f14;margin:0 0 4px}.reto :focus-visible{outline-color:#0b0f14}
 .haz{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start;background:#10161d;border:1.5px solid var(--cian);border-radius:18px;padding:18px;max-width:900px;scroll-margin-top:12px}
 .lienzo canvas{display:block;width:100%;height:auto;border-radius:12px;background:#141b23}.lienzo.lleno canvas{cursor:grab;touch-action:pan-y}.lienzo .nota{text-align:center}
 .pasos>label:not(.elige):not(.si),#zoom-c label{display:block;margin:14px 0 6px;font-weight:500}.pasos select,.pasos input[type=text]{width:100%;height:48px;border-radius:10px;border:1.5px solid #46535f;background:#141b23;color:#fff;font:inherit;padding:0 12px}.pasos input[type=range]{width:100%;height:36px;accent-color:var(--cian)}
@@ -49,6 +50,15 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--cian);min-height:32px
 </style></head><body><main>
 <div class="top"><a href="/">NANOHUMANO <b>LABS</b></a><span data-idioma></span></div>
 <h1>Enseña <b>la tuya</b></h1><p>¿Has impreso una caja, un bote, una lámpara o un juguete? Pon aquí tu foto, sale con su marco y la compartes en Instagram o Facebook.</p>
+<section class="reto" id="reto" hidden><p class="et"></p><h2></h2><p class="de"></p><p class="qu"></p><a class="bt" href="#subir">Quiero participar</a><details id="normas"><summary>Las normas, muy cortas</summary><ol>
+<li>Haz una caja con esta web, en 3D o con láser. También vale una que ya tengas hecha.</li>
+<li>Publica la foto en Instagram, con la cuenta pública. Etiqueta a <b data-no>@nanohumano</b> y pon <b data-no>#RetoNanohumano</b>.</li>
+<li>Participar es gratis y no hay que comprar nada. Puedes mandar todas las que quieras.</li>
+<li>Elijo yo, sin sorteo. Miro la idea, lo bien hecha que está y si sirve para algo.</li>
+<li>No hay premio en dinero ni regalos. La foto elegida sale la primera en esta galería y en mis redes, con tu nombre. Antes te pido permiso.</li>
+<li>La foto tiene que ser tuya. Hay que tener 18 años o más; si eres menor, que la mande tu padre o tu madre.</li>
+<li>La elegida sale aquí en la primera semana del mes siguiente.</li></ol>
+<p class="nota">Instagram no patrocina, avala ni administra este reto, ni está asociado a él. Al participar, liberas a Instagram de toda responsabilidad.</p><p class="nota">Organiza: Nanohumano Labs. Las dudas, por Instagram.</p></details></section>
 <section class="haz" id="subir">
 <div class="lienzo"><canvas id="cv" width="1080" height="1350" role="img" aria-label="Vista previa de tu foto"></canvas><p class="nota" id="mueve" hidden>Arrastra la foto para colocarla.</p></div>
 <div class="pasos">
@@ -58,6 +68,7 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--cian);min-height:32px
 <label for="que">¿Qué has hecho?</label><select id="que"><option value="cajas">Una caja o un cofre</option><option value="cajas">Un bote de rosca</option><option value="cajas">Un árbol o una bola de Navidad</option><option value="laser">Algo con láser y madera</option><option value="lamparas">Una lámpara</option><option value="mesita">Un soporte para la mesita</option><option value="nanobot">NanoBot</option><option value="sobres">Un juguete para montar</option><option value="">Otra cosa</option></select>
 <label for="autor">Tu nombre o tu usuario (si quieres)</label><input type="text" id="autor" maxlength="28" placeholder="@tu_usuario" autocomplete="off">
 <label class="si"><input type="checkbox" id="deja"><span>Nanohumano puede poner mi foto en esta galería</span></label>
+<label class="si" id="reto-si" hidden><input type="checkbox" id="juego"><span></span></label>
 <button type="button" class="dl" id="comparte" disabled>Compartir mi foto</button>
 <div class="fila dos"><button type="button" class="op" id="baja" disabled>Descargar la foto</button><button type="button" class="op" id="copia">Copiar el texto</button></div>
 <p class="ok" id="ok" role="status" hidden></p>
@@ -68,8 +79,12 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--cian);min-height:32px
 <h2 class="ya">Ya impreso</h2><p class="yp">Fotos de verdad, sin retocar, de lo que sale de la impresora.</p>
 <div class="fotos"><figure><a href="/cajas/"><img src="bote-arbol.jpg?v=1" alt="Bote moleteado con hexágonos y árbol de Navidad" width="1200" height="544" loading="lazy"></a><figcaption><b>Bote moleteado con hexágonos y árbol de Navidad</b><span>De <i data-no>Nanohumano</i></span></figcaption></figure><figure><a href="/cajas/"><img src="bote-abierto.jpg?v=1" alt="El mismo bote, abierto: la tapa va a rosca" width="1200" height="544" loading="lazy"></a><figcaption><b>El mismo bote, abierto: la tapa va a rosca</b><span>De <i data-no>Nanohumano</i></span></figcaption></figure><figure><a href="/cajas/"><img src="bote-hexagonos.jpg?v=1" alt="Los hexágonos van en otro color" width="1200" height="544" loading="lazy"></a><figcaption><b>Los hexágonos van en otro color</b><span>De <i data-no>Nanohumano</i></span></figcaption></figure><figure><a href="/cajas/"><img src="arbol-bolitas.jpg?v=1" alt="Un piso del árbol, con sus bolitas y su estrella" width="1000" height="750" loading="lazy"></a><figcaption><b>Un piso del árbol, con sus bolitas y su estrella</b><span>De <i data-no>Nanohumano</i></span></figcaption></figure><figure><a href="/cajas/"><img src="bote-osita.jpg?v=1" alt="El primer bote, el de Osita" width="1000" height="750" loading="lazy"></a><figcaption><b>El primer bote, el de Osita</b><span>De <i data-no>Nanohumano</i></span></figcaption></figure></div>
 <script>
+// Reto del mes: se cambia solo por fecha y se esconde cuando no queda ninguno. [desde, hasta, mes, título, explicación]
+const RETOS=[['2026-12-25','2027-01-31','Reto de enero','La caja más original','Una caja, un cofre o un bote. Con tu dibujo, con otra forma o para guardar algo raro: sorpréndeme.']];
 {const $=i=>document.getElementById(i),cv=$('cv'),x=cv.getContext('2d'),A=1080,AL=1350,H=1130,t=s=>window.tr?tr(s):s;
 let im=null,z=1,dx=0,dy=0;const logo=new Image();logo.src='/logo.png';logo.onload=()=>pinta();
+const hoy=new Date().toLocaleDateString('sv'),reto=RETOS.find(r=>hoy>=r[0]&&hoy<=r[1]);
+if(reto){const e=$('reto'),d=Math.round((Date.parse(reto[1])-Date.parse(hoy))/864e5);e.querySelector('.et').textContent=reto[2];e.querySelector('h2').textContent=reto[3];e.querySelector('.de').textContent=reto[4];e.querySelector('.qu').textContent=d>1?`Quedan ${d} días`:d?'Queda 1 día':'¡Hoy es el último día!';e.hidden=$('reto-si').hidden=false;$('reto-si').lastChild.textContent='Participo en el reto del mes';e.querySelector('.bt').onclick=()=>{$('juego').checked=true;pon()}}
 const cabe=(s,f,w,m)=>{let n=f;do x.font=`${m} ${n}px ${m>=700&&f>40?'Orbitron':'Inter'}, sans-serif`;while(x.measureText(s).width>w&&(n-=2)>16)};
 function pinta(){
   x.fillStyle='#141b23';x.fillRect(0,0,A,AL);
@@ -82,13 +97,13 @@ function pinta(){
   x.fillStyle='#00e5ff';x.font='600 34px Inter, sans-serif';x.fillText('nanohumano.github.io',216,H+(a?184:152));
 }
 const texto=()=>{const r=$('que').value,q=$('que').selectedOptions[0];const T={es:'Mirad lo que he hecho. El diseño es gratis:',en:'Look what I made. The design is free:',fr:'Regardez ce que j\'ai fait. Le modèle est gratuit :',de:'Schaut, was ich gemacht habe. Der Entwurf ist kostenlos:',it:'Guardate cosa ho fatto. Il modello è gratis:'},P={es:'Puedes ponerla en tu galería.',en:'You can add it to your gallery.',fr:'Tu peux la mettre dans ta galerie.',de:'Du darfst es in deine Galerie stellen.',it:'Puoi metterla nella tua galleria.'},l=window.idioma||'es';
-  return `${T[l]} nanohumano.github.io/${r}\n@nanohumano ${$('deja').checked?P[l]+' ':''}\n#HechoConNanohumano #${r==='laser'?'cortelaser':'impresion3d'}`.replace(' \n','\n')};
+  return `${T[l]} nanohumano.github.io/${r}\n@nanohumano ${$('deja').checked?P[l]+' ':''}\n#HechoConNanohumano ${$('juego').checked?'#RetoNanohumano ':''}#${r==='laser'?'cortelaser':'impresion3d'}`.replace(' \n','\n')};
 const pon=()=>{$('texto').textContent=texto();$('texto').style.whiteSpace='pre-line';pinta()},di=(s)=>{$('ok').textContent=s;$('ok').hidden=false};
 $('foto').onchange=async()=>{const f=$('foto').files[0];if(!f)return;$('mal').hidden=true;try{im=await createImageBitmap(f,{imageOrientation:'from-image'})}catch{im=null;$('mal').textContent='No puedo abrir esa foto. Prueba con otra, o hazle una captura de pantalla.';$('mal').hidden=false}
   z=1;dx=dy=0;$('zoom').value=1;const s=!!im;$('zoom-c').hidden=$('mueve').hidden=!s;$('comparte').disabled=$('baja').disabled=!s;$('t-foto').textContent=s?'Cambiar la foto':'Elegir mi foto';cv.parentNode.classList.toggle('lleno',s);$('ok').hidden=true;pinta()};
 $('zoom').oninput=()=>{const n=+$('zoom').value;dx*=n/z;dy*=n/z;z=n;pinta()};
 let ag=null;cv.onpointerdown=e=>{if(!im)return $('foto').click();ag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!ag)return;const k=A/cv.clientWidth;dx+=(e.clientX-ag[0])*k;dy+=(e.clientY-ag[1])*k;ag=[e.clientX,e.clientY];pinta()};cv.onpointerup=cv.onpointercancel=()=>ag=null;
-for(const i of['que','autor','deja'])$(i).addEventListener('input',pon);
+for(const i of['que','autor','deja','juego'])$(i).addEventListener('input',pon);
 const hoja=()=>new Promise(r=>cv.toBlob(r,'image/jpeg',.92)),copia=async()=>{try{await navigator.clipboard.writeText(texto());return true}catch{return false}},suma=()=>{if(location.hostname==='nanohumano.github.io'&&!navigator.webdriver)fetch('https://abacus.jasoncameron.dev/hit/nanohumano.github.io/fotos-compartidas',{keepalive:true}).catch(()=>{})};
 const baja=async()=>{const u=URL.createObjectURL(await hoja()),a=document.createElement('a');a.href=u;a.download='hecho-con-nanohumano.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(u),9e3)};
 $('baja').onclick=async()=>{await baja();suma();di('Foto guardada. Ahora súbela a tu Instagram o a tu Facebook.')};
