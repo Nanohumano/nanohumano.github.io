@@ -24,7 +24,7 @@
 
 
 
-<script src="/idiomas.js?v=60"></script>
+<script src="/idiomas.js?v=61"></script>
 <meta name="description" content="Cajas, bichos, tiestos, lámparas, llaveros y kits para montar: diséñalos a tu gusto e imprímelos en 3D, gratis. Y electrónica, drones y un juego.">
 <meta name="theme-color" content="#0B0F14">
 <link rel="icon" href="logo.png">
@@ -326,7 +326,8 @@
   .cielo{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
   #ovni{position:absolute;left:0;top:0;width:clamp(96px,13vw,170px);transform:translate(-220px,0);will-change:transform;visibility:hidden}#ovni svg{display:block;width:100%;height:auto;overflow:visible}#ovni .haz{opacity:0;transition:opacity .35s}#ovni.rayo .haz{opacity:1}.luces circle{fill:#ff7a00;animation:pa-led .7s steps(2,jump-none) infinite}.luces circle:nth-child(even){fill:#00e5ff;animation-delay:-.35s}
   .panel a.sube>i>*{animation:pa-sube 1.7s ease-in-out!important}@keyframes pa-sube{40%,60%{transform:translateY(-20%) rotate(8deg) scale(1.05)}}
-  @media (max-width:640px){.panel a>i{inset:0 0 25px;padding:4px 6px}}
+  @media (min-width:900px){#apps .panel{grid-template-columns:repeat(6,1fr)}#apps .panel a{aspect-ratio:auto;height:max(150px,min(200px,calc((100svh - 215px)/3)))}}
+  @media (max-width:640px){#apps .panel a{aspect-ratio:auto;height:max(88px,min(132px,calc((100svh - 178px)/6)))}.panel a>i{inset:0 0 24px;padding:3px 5px}}
   @media (prefers-reduced-motion:reduce){.panel a>i>*,.panel *,.cielo *{animation:none!important}}
   .lab{position:absolute;left:0;top:0;width:100%;height:max(100svh,100%);opacity:.8}.lab .s{fill:#12232e}.lab .s2{fill:#1a3442;stroke:#28556a;stroke-width:1.500}
   .cab{animation:lb-cab 2.9s ease-in-out infinite alternate}@keyframes lb-cab{0%{transform:translateX(62px)}18%{transform:translateX(134px)}36%{transform:translateX(78px)}55%{transform:translateX(126px)}74%{transform:translateX(66px)}100%{transform:translateX(138px)}}
