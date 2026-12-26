@@ -1,8 +1,8 @@
 {
  "id": "/muebles/",
- "name": "Muebles modulares para imprimir en 3D",
- "short_name": "Muebles",
- "description": "Muebles por módulos para imprimir en 3D: estantes, cajones, puertas, panal, ganchos y más. Monta el tuyo tocando una cua",
+ "name": "Cajoneras de taller para imprimir en 3D",
+ "short_name": "Cajoneras",
+ "description": "Cajoneras de taller por módulos para imprimir en 3D: cajones, tornillos con etiqueta, herramientas y puntas. Monta la tu",
  "lang": "es",
  "start_url": "/muebles/?app=1",
  "scope": "/muebles/",
