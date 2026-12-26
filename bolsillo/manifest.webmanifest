@@ -1,8 +1,8 @@
 {
  "id": "/bolsillo/",
- "name": "Heltec V4 de bolsillo",
+ "name": "Nodo de bolsillo para Heltec",
  "short_name": "NH Bolsillo",
- "description": "Caja de bolsillo impresa en 3D para la Heltec V4 con Meshtastic.",
+ "description": "Caja de bolsillo impresa en 3D para las Heltec V4, V3 y T096 con Meshtastic.",
  "lang": "es",
  "start_url": "/bolsillo/?app=1",
  "scope": "/bolsillo/",
