@@ -1,5 +1,5 @@
 // Hace los bichos en segundo plano, para que la página no se pare
-import Modulo from './manifold.js';import{bichero}from'./bicho.js?v=48';
+import Modulo from './manifold.js';import{bichero}from'./bicho.js?v=49';
 let B=null,U=null,ult=null;const listo=(async()=>{const M=await Modulo();M.setup();U=M.Manifold;B=bichero(M)})();
 const malla=(m,plano)=>{if(m.isEmpty())return null;const g=(plano?m:m.calculateNormals(0,38)).getMesh(),n=g.numProp,k=g.numVert,V=new Float32Array(k*3),N=plano?null:new Float32Array(k*3);for(let i=0;i<k;i++)for(let j=0;j<3;j++){V[i*3+j]=g.vertProperties[i*n+j];if(N)N[i*3+j]=g.vertProperties[i*n+3+j]}return{V,N,I:new Uint32Array(g.triVerts)}};
 onmessage=async({data:{id,que,e,letras}})=>{try{await listo;

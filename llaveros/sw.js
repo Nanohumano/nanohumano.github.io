@@ -1,5 +1,5 @@
 // Copia para usar la aplicación sin conexión. La página se pide primero a internet.
-const N='llaveros-v45',F=["./", "/idiomas.js?v=48", "/cajas/three.min.js?v=1", "/cajas/qrcode.js?v=1", "/cajas/fuentes.js?v=45", "/cajas/caja.js?v=46", "/lamparas/lampara.js?v=46", "llavero.js?v=45", "modelos/hueso.jpg?v=45", "modelos/qr.jpg?v=45", "modelos/gato.jpg?v=45", "modelos/pez.jpg?v=45", "modelos/pequeno.jpg?v=45", "modelos/huella.jpg?v=45", "modelos/nombre.jpg?v=45", "modelos/casa.jpg?v=45", "modelos/barco.jpg?v=45", "modelos/corona.jpg?v=45", "modelos/moneda.jpg?v=45"];
+const N='llaveros-v45',F=["./", "/idiomas.js?v=49", "/cajas/three.min.js?v=1", "/cajas/qrcode.js?v=1", "/cajas/fuentes.js?v=45", "/cajas/caja.js?v=46", "/lamparas/lampara.js?v=46", "llavero.js?v=45", "modelos/hueso.jpg?v=45", "modelos/qr.jpg?v=45", "modelos/gato.jpg?v=45", "modelos/pez.jpg?v=45", "modelos/pequeno.jpg?v=45", "modelos/huella.jpg?v=45", "modelos/nombre.jpg?v=45", "modelos/casa.jpg?v=45", "modelos/barco.jpg?v=45", "modelos/corona.jpg?v=45", "modelos/moneda.jpg?v=45"];
 addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('llaveros-v')&&x!==N).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{

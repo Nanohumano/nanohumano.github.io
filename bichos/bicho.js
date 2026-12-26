@@ -1,7 +1,7 @@
 // Bichos articulados: cada trozo lleva detrás una lengüeta con un ojal y delante un hueco con un pivote. Se imprime todo junto, montado y sin soportes.
 // Medidas en mm a tamaño 1. El bicho mira hacia -x. Al ampliar, las holguras no crecen.
-const BICHOS={gecko:'Gecko',serpiente:'Serpiente',arana:'Araña',pulpo:'Pulpo',dragon:'Dragón',ajolote:'Ajolote',cocodrilo:'Cocodrilo',tiburon:'Tiburón',oruga:'Oruga',ciempies:'Ciempiés',hormiga:'Hormiga',cucaracha:'Cucaracha',mariquita:'Mariquita',abeja:'Abeja',escorpion:'Escorpión',cangrejo:'Cangrejo',tortuga:'Tortuga'};
-const TAMBI={n:1,g:1.35,x:1.7},LARGOS={gecko:[6,8,10],serpiente:[7,10,13],arana:[2,3,4],pulpo:[3,4,5],dragon:[7,9,11],ajolote:[5,7,8],cocodrilo:[7,9,11],tiburon:[4,5,7],oruga:[6,8,11],ciempies:[8,11,15],hormiga:[5,6,7],cucaracha:[5,6,8],mariquita:[3,4,5],abeja:[4,5,6],escorpion:[8,10,12],cangrejo:[1,2,3],tortuga:[1,2,3]};
+const BICHOS={gecko:'Gecko',serpiente:'Serpiente',arana:'Araña',pulpo:'Pulpo',dragon:'Dragón',ajolote:'Ajolote',cocodrilo:'Cocodrilo',tiburon:'Tiburón',oruga:'Oruga',ciempies:'Ciempiés',hormiga:'Hormiga',cucaracha:'Cucaracha',mariquita:'Mariquita',abeja:'Abeja',escorpion:'Escorpión',cangrejo:'Cangrejo',tortuga:'Tortuga',calamar:'Calamar',manta:'Manta',mero:'Mero',morena:'Morena',fredi:'Fredi'};
+const TAMBI={n:1,g:1.35,x:1.7},LARGOS={gecko:[6,8,10],serpiente:[7,10,13],arana:[2,3,4],pulpo:[3,4,5],dragon:[7,9,11],ajolote:[5,7,8],cocodrilo:[7,9,11],tiburon:[4,5,7],oruga:[6,8,11],ciempies:[8,11,15],hormiga:[5,6,7],cucaracha:[5,6,8],mariquita:[3,4,5],abeja:[4,5,6],escorpion:[8,10,12],cangrejo:[1,2,3],tortuga:[1,2,3],calamar:[3,4,5],manta:[2,3,3],mero:[4,5,6],morena:[8,11,14],fredi:[4,5,7]};
 function bichero(M){
 const{Manifold:S,CrossSection:X}=M,PI=Math.PI,gr=PI/180;
 return function bicho(e){
@@ -14,8 +14,8 @@ const inter=(P,x)=>{if(x<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(x
 // sección en forma de huevo con la barriga plana
 const sec=(w,h,ex)=>{const n=lp?7:30,o=[],a0=.16*PI,s0=Math.sin(a0),z0=h*.34;for(let i=0;i<=n;i++){const a=-a0+(PI+2*a0)*i/n,c=Math.cos(a),s=Math.sin(a),y=w/2*Math.sign(c)*Math.abs(c)**(2/ex),z=s>0?z0+(h-z0)*s**(2/ex):z0-z0*(Math.abs(s)/s0)**(2/ex);o.push([y,Math.max(0,z)])}o.push([0,0],[0,h]);return o};
 // trozo en cuña por delante y por detrás, con los cantos matados
-const trozo=(xa,xb,W,A,o={})=>{const m=o.m??(lp?1:4),p=[],b=o.b??1.4,ex=o.ex||2.35,del=o.del??1,det=o.det??1,xs=[[xa,.86,-1*del],[xa+b*.4,.955,-1*del]];for(let i=0;i<=m;i++)xs.push([xa+b+(xb-xa-2*b)*i/m,1,i/m<.5?-del:det]);xs.push([xb-b*.4,.955,det],[xb,.86,det]);
-  for(const[x,k,d]of xs)for(const[y,z]of sec(W(x)*k,A(x)*(1-(1-k)*.9),ex))p.push([x-d*Math.abs(y)*TA,y,z]);return nube(p)};
+const trozo=(xa,xb,W,A,o={})=>{const m=o.m??(lp?1:4),p=[],b=o.b??1.4,ex=o.ex||2.35,ta=o.ta??TA,del=o.del??1,det=o.det??1,xs=[[xa,.86,-1*del],[xa+b*.4,.955,-1*del]];for(let i=0;i<=m;i++)xs.push([xa+b+(xb-xa-2*b)*i/m,1,i/m<.5?-del:det]);xs.push([xb-b*.4,.955,det],[xb,.86,det]);
+  for(const[x,k,d]of xs)for(const[y,z]of sec(W(x)*k,A(x)*(1-(1-k)*.9),ex))p.push([x-d*Math.abs(y)*ta,y,z]);return nube(p)};
 const cil=(h,a,b,z=0,n=30)=>S.cylinder(h,a,b,n).translate([0,0,z]);
 const pivote=(j,g,top)=>un([cil(.5,j.r0+(g||-.35),j.r0+g),cil(.4+g*.42,j.r0+g,j.r0+g,.499),cil(j.r0-j.r1,j.r0+g,j.r1+g,.898+g*.42),cil(top,j.r1+g,j.r1+g)]);
 const lengueta=(j,l)=>{const c=.4,pl=(q,z,h)=>S.cube([l,2*(j.cu-q),h]).translate([-l,-j.cu+q,z]);return un([cil(c,j.ro-.35,j.ro),cil(j.ht-c,j.ro,j.ro,c-.001),pl(.3,0,c),pl(0,c-.001,j.ht-c)]).subtract(pivote(j,H,j.ht+1).translate([0,0,-.002]))};
@@ -30,7 +30,7 @@ function cadena(padre,x0,y0,g,n,P,W,A,js,o={}){
   // la lengüeta del padre
   Z[padre].len=(Z[padre].len||[]);if(o.brazo===undefined&&x0===0){const c=-DE(js(0))-HC,l=Math.hypot(1,TA);for(const t of[TA,-TA])Z[padre].cu=Z[padre].cu.trimByPlane([-1/l,-t/l,0],-c/l)}const j0=js(0);Z[padre].len.push(pon(lengueta(j0,DE(j0)+HC+2.2),x0,y0,g));
   for(let i=0;i<n;i++){const j=js(i),ult=i===n-1,j2=ult?null:js(i+1),L=ult?Lf:P(i),xa=x-DE(j),xb=ult?x+Lf:x+L-DE(j2)-HC,w=q=>W(q),a=q=>A(q);
-    let c=ult&&!o.romo?(()=>{const f=trozo(xa,x+j.ro+H+2.6,w,a,{det:0}),r=o.punta??1.6;return un([f,junta(trozo(x+2,x+j.ro+H+2.6,w,a,{det:0,del:0}),esf(x+Lf-r,0,r*.8,r))])})():trozo(xa,xb,w,a,ult?{det:0,...o.t}:o.t);
+    let c=ult&&!o.romo?(()=>{const f=trozo(xa,x+j.ro+H+2.6,w,a,{det:0}),r=o.punta??1.6;return un([f,junta(trozo(x+2,x+j.ro+H+2.6,w,a,{det:0,del:0}),esf(x+Lf-r,0,r*.8,r))])})():trozo(xa,xb,w,a,ult?{...o.t,det:0}:o.t);
     const q={cu:c,x0:x,xa,xb,w:W(x),i,n,ult,med:(xa+xb)/2,de:[],oj:[],extra:[]};o.cada?.(q);
     if(q.letra&&e.trazos){const cs=e.trazos(q.letra);if(cs.length){let b=[1e9,1e9,-1e9,-1e9];for(const c of cs)for(const[u,v]of c)b=[Math.min(b[0],u),Math.min(b[1],v),Math.max(b[2],u),Math.max(b[3],v)];const Lx=xb-xa-2.6,k=Math.min(9.5,Lx/(b[2]-b[0])),al=A(q.med);
       q.de.push(new X(cs.map(c=>c.map(([u,v])=>[(u-(b[0]+b[2])/2)*k+q.med,(v-(k===9.5?.5:(b[1]+b[3])/2))*k]).reverse())).extrude(al).translate([0,0,al-4.5]).intersect(trozo(xa-.3,xb+.3,z=>w(z)+1.3,z=>a(z)+.8,o.t)))}}
@@ -57,6 +57,11 @@ const anilla=q=>{if(e.argolla&&q.ult){const x=q.x0+(q.fin||16)+2.2;q.extra.push(
 const anilla2=(q,x)=>{if(e.argolla&&q.ult){const X_=q.x0+x-4,y=-9.5;q.extra.push(junta(cil(3,3.9,3.9).translate([X_-6,y,0]),cil(3,3,3).translate([X_-6,-4,0])));q.fuera=cil(8,1.9,1.9,-1).translate([X_-6,y-.4,0])}};
 // brazo con pinza
 const brazos=(p,x,y,g,n,s,k)=>cadena(p,x,y,g,n,()=>11.8,()=>13,()=>8.6,()=>A0,{fin:34,brazo:9,cada:q=>{if(!q.ult)return;const m=(a,b,c,r)=>esf(q.x0+a*k,s*b*k,c,r*k);q.cu=un([trozo(q.xa,q.x0+8.5,()=>13,()=>8.6,{det:0}),junta(m(6,0,4,5.2),m(14,0,4.8,7.4)),junta(m(17,-3.6,4.4,4.2),m(25,-6,3.6,3.2)),junta(m(25,-6,3.6,3.2),m(32,-2.2,2.4,1.4)),junta(m(17,4,4,3.8),m(24,6.2,3.2,2.7)),junta(m(24,6.2,3.2,2.7),m(29.5,3,2.2,1.3))]).trimByPlane([0,0,1],0).trimByPlane([1,0,0],q.x0-20)}});
+const pez=(n,P,W,Al,cola_,cr)=>cadena(0,0,0,0,n,()=>P,W,Al,j1,{fin:15,punta:3,cada:q=>{q.fin=15;const al=Al(q.med),a=q.xa+1.8,b=q.xb-1.8,lam=(p,t)=>nube(p.flatMap(([x,z,g])=>[[x,-(g??t),Math.max(0,z)],[x,g??t,Math.max(0,z)]]));
+  if(!q.ult)q.de.push(lam([[a,al-2.4,1.5],[b,al-2.4,1.5],[a+2.2,al+cr*(q.i?.8:.55),.6],[b-.4,al+cr*(q.i===n-2?.55:.85),.6]]));
+  if(q.i===0)q.de.push(dos(junta(suelo(q.med-2,W(q.med)*.34,2.2),suelo(q.med+2.5,W(q.med)*.34,2.2),suelo(q.med+9,W(q.med)*.5+8,1.6),suelo(q.med+4,W(q.med)*.5+9,1.5))));
+  if(q.ult){const x=q.x0;q.cu=q.cu.add(lam([[x+4,0,2.6],[x+4,al-2,2.2],[x+15,0,1.8],[x+15,9,1.6]]));if(cola_==='abanico')q.de.push(lam([[x+12,0,1.6],[x+12,9,1.5],[x+21,0,1.3],[x+22,17,.7],[x+27,3,1],[x+27,13,.7]]));else q.de.push(lam([[x+12,0,1.6],[x+12,9,1.5],[x+18,0,1.4],[x+18,11,1.1]]),lam([[x+14,7,1.3],[x+18,8,1.2],[x+29,23,.5],[x+27.4,23.4,.5]]),lam([[x+14,0,1.6],[x+18,5,1.3],[x+29,0,.9],[x+27,2,.8]]))}
+  if(e.argolla&&q.i===Math.min(1,n-2)){q.extra.push(S.cylinder(3,3.6,3.6,28).rotate([90,0,0]).translate([q.med,1.5,al+1.6]));q.fuera=S.cylinder(30,1.7,1.7,20).rotate([90,0,0]).translate([q.med,15,al+2.3]);q.de=q.de.map(m=>m.subtract(q.fuera))}}});
 const A={
 gecko(){const n=nL,P=i=>i<n-3?13:11.5,L=13*(n-3)+34;
   const h={de:[],oj:[]},c=un([junta(esf(-14,5.6,5.2,6.4,1.1,1,.95),esf(-14,-5.6,5.2,6.4,1.1,1,.95),esf(-25,3,4.2,4.6),esf(-25,-3,4.2,4.6),esf(-9,0,4.6,5.6,1,1.25,1)),cuello(16,9.5,-14),...[1,-1].map(s=>esf(-15.5,s*6.4,9.2,4.7))]);ojo(h,-16.3,7.6,9.9,4);
@@ -153,7 +158,27 @@ ciempies(){const n=nL,P=()=>11.4,L=11.4*(n-1)+18,h={de:[],oj:[]};h.cu=un([junta(
   const cad=(p,r0,r1)=>un(p.slice(1).map((q,i)=>junta(suelo(p[i][0],p[i][1],r0+(r1-r0)*i/(p.length-1)),suelo(q[0],q[1],r0+(r1-r0)*(i+1)/(p.length-1)))));
   h.de.push(dos(un([cad([[-20,3.4],[-28,8],[-34,15],[-37,24],[-36,33]],1.9,1.4),cad([[-13,8.5],[-20,11.5],[-26,8.6]],2.2,1.1)])));pieza(h.cu,h);
   const W=con([[-4,15.5],[12,18],[L*.6,18],[L-20,14.5],[L,13]]),Al=con([[-4,8.7],[12,9.6],[L*.6,9.4],[L,7.4]]);
-  cadena(0,0,0,0,n,P,W,Al,()=>A0,{fin:15,punta:3,cada:q=>{q.fin=15;const w=W(q.med)/2;if(!q.ult)q.de.push(dos(cad([[q.med,w-2.6],[q.med-.6,w+5],[q.med+3.4,w+14]],2.1,1.35)));else q.de.push(dos(cad([[q.x0+9,3.4],[q.x0+17,8],[q.x0+28,10],[q.x0+36,8]],2.1,1.2)));anilla(q)}})}
+  cadena(0,0,0,0,n,P,W,Al,()=>A0,{fin:15,punta:3,cada:q=>{q.fin=15;const w=W(q.med)/2;if(!q.ult)q.de.push(dos(cad([[q.med,w-2.6],[q.med-.6,w+5],[q.med+3.4,w+14]],2.1,1.35)));else q.de.push(dos(cad([[q.x0+9,3.4],[q.x0+17,8],[q.x0+28,10],[q.x0+36,8]],2.1,1.2)));anilla(q)}})},
+calamar(){const n=nL,h={de:[],oj:[]},g=124,cx=-9;let c=un([junta(esf(-12,6,6.4,7.6,1.1,1,.9),esf(-12,-6,6.4,7.6,1.1,1,.9),esf(-21,5,5.4,6.4),esf(-21,-5,5.4,6.4)),cuello(20,12.5,-12)]);
+  for(const s of[1,-1]){const u=[Math.cos(g*gr),s*Math.sin(g*gr)],b=trozo(-8,14.6,()=>14.5,()=>9.2,{del:0}).rotate([0,0,s*g]).translate([cx,0,0]);c=c.trimByPlane([-u[0],-u[1],0],-(14.6+cx*u[0]));c=c.add(b)}
+  const cad=(p,r0,r1)=>un(p.slice(1).map((q,i)=>junta(suelo(p[i][0],p[i][1],r0+(r1-r0)*i/(p.length-1)),suelo(q[0],q[1],r0+(r1-r0)*(i+1)/(p.length-1)))));
+  c=c.add(dos(un([cad([[-20,2.3],[-32,2.5],[-42,3.3],[-50,2.5]],2.5,1.4),cad([[-19,4.6],[-30,7],[-38,8.8],[-46,8]],2.3,1.3)])));h.cu=c;ojo(h,-14.5,7.6,12.4,4.1,{v:[-.55,.4,.7]});pieza(h.cu,h);
+  const L=13.4*(n-1)+30,W=con([[-5,20],[9,26],[L*.4,26],[L-22,19],[L,13]]),Al=con([[-5,12.5],[9,16.5],[L*.4,16],[L-24,12],[L,7]]);
+  cadena(0,0,0,0,n,()=>13.4,W,Al,j1,{fin:34,punta:1.8,cada:q=>{q.fin=34;if(q.ult)q.de.push(dos(placa([[q.x0+1,5],[q.x0+33,1],[q.x0+31,6],[q.x0+17,25],[q.x0+12,24]],0,2.2)));anilla(q)}});
+  for(const s of[1,-1]){const a=14.6+DE(A0)+HC;cadena(0,cx+a*Math.cos(g*gr),s*a*Math.sin(g*gr),s*g,Math.min(4,n),()=>11.6,()=>12.8,()=>7.8,()=>A0,{fin:30,brazo:9,cada:q=>{if(!q.ult)return;q.cu=un([trozo(q.xa,q.x0+8.5,()=>12.8,()=>7.8,{det:0}),junta(esf(q.x0+6,0,3.4,5.2,1,1,.8),esf(q.x0+15,0,2.8,4.2,1,1,.75)),junta(esf(q.x0+15,0,2.8,4.2,1,1,.75),esf(q.x0+22,0,3.2,6,1.2,1,.7)),junta(esf(q.x0+22,0,3.2,6,1.2,1,.7),esf(q.x0+33,0,1.8,1.6))]).trimByPlane([0,0,1],0).trimByPlane([1,0,0],q.x0-20)}})}},
+manta(){const n=nL,h={de:[],oj:[]},Y=12.5,cw=8;let c=junta(esf(-6,0,5,14,2.1,1,.5),esf(12,0,5,11,1.6,1,.5),esf(0,0,7,11,2.2,1,.62)).trimByPlane([0,0,1],0);c=c.trimByPlane([0,1,0],-10.2).trimByPlane([0,-1,0],-10.2).trimByPlane([-1,0,0],-29);
+  const lat=trozo(-6,Y,()=>42,()=>9.4,{del:0,ta:.1,ex:2.1});c=un([c,lat.rotate([0,0,90]).translate([cw-6,0,0]),lat.rotate([0,0,-90]).translate([cw-6,0,0]),trozo(14,29,()=>14,()=>8.4,{del:0})]);const mx=cw-6;
+  c=c.add(dos(junta(suelo(-26,8,3.2),suelo(-38,9.5,2),suelo(-36,6.6,1.6))));h.cu=boca(c,-22,3,{g:1});ojo(h,-22,10.2,7.6,2.8,{v:[-.5,.6,.6]});h.de.push(h.cu.intersect(dos(junta(esf(-6,6,12.4,3.2,1.6,1,1),esf(-1,9,11.6,2.6,1.2,1,1))).trimByPlane([0,0,1],zb+1)));pieza(h.cu,h);
+  const a=Y+DE(A0)+HC,Lw=12*(n-1)+26,W=con([[-5,42],[4,40],[Lw*.55,27],[Lw-6,13],[Lw,12]]),Al=con([[-5,9.4],[Lw*.5,8.2],[Lw,6.6]]);
+  for(const s of[1,-1])cadena(0,mx,s*a,s*90,n,()=>12,W,Al,()=>A0,{fin:26,brazo:5,sin:1,t:{ta:.1,ex:2.1},cada:q=>{if(q.ult)q.cu=un([trozo(q.xa,q.x0+9,W,Al,{det:0,ta:.1,ex:2.1}),junta(trozo(q.x0+2,q.x0+9,W,Al,{det:0,del:0,ex:2.1}),esf(q.x0+25,-s*-6,1.8,1.8))])}});
+  cadena(0,29+DE(A0)+HC,0,0,n+2,()=>11,()=>12.4,()=>7.6,()=>A0,{fin:30,punta:1.3,cada:q=>{q.fin=30;anilla(q)}})},
+mero(){const n=nL,P=13.4,L=P*(n-1)+14,h={de:[],oj:[]};h.cu=un([junta(esf(-13,3.5,10.4,10.4,1,.8,1.06),esf(-13,-3.5,10.4,10.4,1,.8,1.06),esf(-27,3,6.6,5.8,1,1,1.05),esf(-27,-3,6.6,5.8,1,1,1.05),esf(-13,0,3,8)),cuello(20,19,-14)]);h.cu=boca(h.cu,-20,6.4,{sube:-1.2,g:1.2,f:.88});ojo(h,-20,8,13.4,3.5,{v:[-.5,.6,.55]});pieza(h.cu,h);
+  const W=con([[-5,20.5],[8,22.5],[L*.5,20],[L-14,15.4],[L,14.6]]),Al=con([[-5,19.6],[10,22],[L*.55,19],[L-14,13.5],[L,12]]);pez(n,P,W,Al,'abanico',7)},
+fredi(){const n=nL,P=13.2,L=P*(n-1)+14,h={de:[],oj:[]};h.cu=un([junta(esf(-13,1.8,8.4,8,1.1,.86,1),esf(-13,-1.8,8.4,8,1.1,.86,1),esf(-28,0,5.4,3.6),esf(-14,0,3.4,7)),cuello(16,15,-14)]);h.cu=boca(h.cu,-24,4.6,{sube:.4,g:.9,f:.86});ojo(h,-18.6,6,10.6,2.8,{v:[-.45,.65,.55]});
+  h.de.push(h.cu.intersect(dos(junta(esf(-13,7,12,1.3,1,3,1),esf(-4,8,9,1.3,1,3,1)))));pieza(h.cu,h);const W=con([[-5,16.4],[8,17.4],[L*.5,16.6],[L-12,14.8],[L,14.4]]),Al=con([[-5,15.4],[10,17],[L*.5,16],[L-12,12],[L,11]]);pez(n,P,W,Al,'luna',4)},
+morena(){const n=nL,P=13,L=P*(n-1)+26,h={de:[],oj:[]};h.cu=un([junta(esf(-13,3,8.6,8.2,1.15,.86,1.02),esf(-13,-3,8.6,8.2,1.15,.86,1.02),esf(-30,1.8,4.8,4.8),esf(-30,-1.8,4.8,4.8),esf(-12,0,3.4,7.4)),cuello(17,14.5,-13)]);h.cu=boca(h.cu,-15,4.6,{sube:1,g:1.5,f:.82});ojo(h,-24.5,5,9.4,2.3,{v:[-.45,.6,.6]});h.de.push(h.cu.intersect(un([esf(-10,4,16.4,2.6),esf(-15,-3.6,15.4,2.4),esf(-9,-9,8.6,2.6),esf(-14,8.2,7.6,2)])));pieza(h.cu,h);
+  const W=con([[-5,17],[10,18],[L*.5,17],[L-24,14.8],[L,14]]),Al=con([[-5,14.6],[10,15.4],[L*.5,14],[L-24,11],[L,8]]);
+  cadena(0,0,0,0,n,()=>P,W,Al,j1,{fin:30,punta:1.7,cada:q=>{q.fin=30;const al=Al(q.med),a=q.xa+1.7,b=q.ult?q.x0+22:q.xb-1.7;q.extra.push(nube([1,-1].flatMap(s=>[[a,s*1.5,al-2],[b,s*1.5,q.ult?3.5:al-2],[a+1,s*.6,al+2.4],[q.ult?q.x0+10:b-1,s*.6,q.ult?al+1:al+2.4]])));anilla(q)}})}
 };
 (A[e.animal]||A.gecko)();
 // ---- juntar: cada cosa de su color, sin que dos piezas ocupen el mismo sitio
