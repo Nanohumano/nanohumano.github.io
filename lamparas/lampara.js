@@ -122,7 +122,7 @@ function lampara(e,fino){
 }
 lampara.lienzo=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d',{willReadFrequently:true})};
 
-function stlDe(m){const n=m.I.length/3,b=new ArrayBuffer(84+50*n),v=new DataView(b),{V,I}=m;v.setUint32(80,n,true);for(let i=0;i<n;i++){const p=[0,1,2].map(k=>{const j=I[i*3+k]*3;return[V[j],V[j+1],V[j+2]]}),u=p[1].map((x,k)=>x-p[0][k]),w=p[2].map((x,k)=>x-p[0][k]),N=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...N)||1,o=84+50*i;N.forEach((x,k)=>v.setFloat32(o+4*k,x/l,true));p.flat().forEach((x,k)=>v.setFloat32(o+12+4*k,x,true))}return new Uint8Array(b)}
+function stlDe(m){const n=m.I.length/3,b=new ArrayBuffer(84+50*n),v=new DataView(b),{V,I}=m;[...'NANOHUMANO LABS - https://nanohumano.github.io - uso personal'].forEach((c,i)=>v.setUint8(i,c.charCodeAt(0)));v.setUint32(80,n,true);for(let i=0;i<n;i++){const p=[0,1,2].map(k=>{const j=I[i*3+k]*3;return[V[j],V[j+1],V[j+2]]}),u=p[1].map((x,k)=>x-p[0][k]),w=p[2].map((x,k)=>x-p[0][k]),N=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...N)||1,o=84+50*i;N.forEach((x,k)=>v.setFloat32(o+4*k,x/l,true));p.flat().forEach((x,k)=>v.setFloat32(o+12+4*k,x,true))}return new Uint8Array(b)}
 async function zipDe(archivos){ // [[nombre, texto o bytes]], comprimido si el navegador sabe
   const T=new TextEncoder(),ps=[],dir=[];let off=0;
   for(const[nom,dat]of archivos){const n=T.encode(nom),d=typeof dat==='string'?T.encode(dat):dat;let c=~0;for(let i=0;i<d.length;i++)c=CRC[(c^d[i])&255]^(c>>>8);c=~c>>>0;let z=d,met=0;

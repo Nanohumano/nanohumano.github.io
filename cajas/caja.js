@@ -780,7 +780,7 @@ function bola(e){if(e.bolaT!=='rosca')return bolaClasica(e);
 const volumen=t=>{let v=0;for(let i=0;i<t.length;i+=9){const[a,b,c,d,e,f,g,h,k]=t.slice(i,i+9);v+=a*(e*k-f*h)-b*(d*k-f*g)+c*(d*h-e*g)}return v/6};
 
 function stl(t){
-  const n=t.length/9,b=new ArrayBuffer(84+50*n),v=new DataView(b);v.setUint32(80,n,true);
+  const n=t.length/9,b=new ArrayBuffer(84+50*n),v=new DataView(b);[...'NANOHUMANO LABS - https://nanohumano.github.io - uso personal'].forEach((c,i)=>v.setUint8(i,c.charCodeAt(0)));v.setUint32(80,n,true);
   for(let i=0;i<n;i++){const p=t.slice(i*9,i*9+9),o=84+50*i;
     const u=[p[3]-p[0],p[4]-p[1],p[5]-p[2]],w=[p[6]-p[0],p[7]-p[1],p[8]-p[2]];
     const N=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...N)||1;
