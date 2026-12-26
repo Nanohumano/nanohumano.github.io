@@ -1,0 +1,9 @@
+// Hace los tiestos en segundo plano, para que la página no se pare
+import Modulo from '/bichos/manifold.js';import{tiestero}from'./tiesto.js?v=51';
+let B=null,ult=null;const listo=(async()=>{const M=await Modulo();M.setup();B=tiestero(M)})();
+const malla=(m,plano,ang)=>{if(!m||m.isEmpty())return null;const g=(plano?m:m.calculateNormals(0,ang)).getMesh(),n=g.numProp,k=g.numVert,V=new Float32Array(k*3),N=plano?null:new Float32Array(k*3);for(let i=0;i<k;i++)for(let j=0;j<3;j++){V[i*3+j]=g.vertProperties[i*n+j];if(N)N[i*3+j]=g.vertProperties[i*n+3+j]}return{V,N,I:new Uint32Array(g.triVerts)}};
+onmessage=async({data:{id,que,e,marca}})=>{try{await listo;
+  if(que==='haz'){const r=ult=B({...e,trazos:()=>marca}),S=[],tapas=r.pls.map(q=>({i:q.i,zt:q.zt,vol:q.entero.volume(),partes:Object.fromEntries(Object.entries(q.partes).map(([k,m])=>{const g=malla(m,false,k==='flor'?50:32);if(g)S.push(g.V.buffer,g.I.buffer,g.N.buffer);return[k,g]}))})),an={facetas:14,diamante:14}[e.estilo]||40,P=Object.fromEntries(Object.entries(r.partes).map(([k,m])=>{const q=malla(m,false,an);if(q)S.push(q.V.buffer,q.I.buffer,q.N.buffer);return[k,q]})),b=r.entero.boundingBox(),b2=r.pl?r.pl.boundingBox():null,cs=r.sitios.map((s,i)=>({x:s[0],y:s[1],H:r.Hs[i]}));
+    postMessage({id,tapas,hondo:tapas.length?Math.min(...tapas.map(t=>t.zt))-3:0,partes:P,caja:{min:[...b.min],max:[...b.max]},plato:b2&&{min:[...b2.min],max:[...b2.max]},vol:r.entero.volume(),volP:r.pl?r.pl.volume():0,cs,zb:r.zb,boca:r.boca},S)}
+  else postMessage({id,m:que==='uno'?{tiesto:malla(ult.entero,true),plato:malla(ult.pl,true),...Object.fromEntries(ult.pls.map((q,i)=>['tapa-'+(i+1)+'-'+q.tipo,malla(q.entero,true)]))}:Object.fromEntries(Object.entries(ult.partes).map(([k,m])=>[k,malla(m,true)])),tapas:que==='uno'?[]:ult.pls.map(q=>Object.fromEntries(Object.entries(q.partes).map(([k,m])=>[k,malla(m,true)])))});
+}catch(x){postMessage({id,error:String(x&&x.message||x)})}};
