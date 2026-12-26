@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://abacus.jasoncameron.dev data: blob: https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self' blob:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NANOHUMANO LABS · Las piezas de mis proyectos</title>
+<title>NANOHUMANO LABS · Diseña e imprime en 3D, gratis</title>
 <link rel="alternate" hreflang="es" href="https://nanohumano.github.io/"><link rel="alternate" hreflang="en" href="https://nanohumano.github.io/?lang=en"><link rel="alternate" hreflang="fr" href="https://nanohumano.github.io/?lang=fr"><link rel="alternate" hreflang="de" href="https://nanohumano.github.io/?lang=de"><link rel="alternate" hreflang="it" href="https://nanohumano.github.io/?lang=it"><link rel="alternate" hreflang="x-default" href="https://nanohumano.github.io/">
 
 
@@ -25,7 +25,7 @@
 
 
 <script src="/idiomas.js?v=55"></script>
-<meta name="description" content="Los componentes que uso en mis proyectos de electrónica DIY: ESP32, pantallas, LoRa, servos, sensores y más.">
+<meta name="description" content="Cajas, bichos, tiestos, lámparas, llaveros y kits para montar: diséñalos a tu gusto e imprímelos en 3D, gratis. Y electrónica, drones y un juego.">
 <meta name="theme-color" content="#0B0F14">
 <link rel="icon" href="logo.png">
 <!-- App (PWA) -->
@@ -291,35 +291,35 @@
   @media (max-width:640px){.cafe-home{margin-top:14px;padding:12px}.cafe-home p{font-size:15px}.cafe-home div{width:100%}.cafe-home a{flex:1}}
   #idioma{height:38px;border-radius:19px;border:1.5px solid #46535f;background:#141b23 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2300e5ff' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center;color:#fff;font:600 14px Inter,system-ui,sans-serif;padding:0 28px 0 13px;appearance:none;-webkit-appearance:none;cursor:pointer}#idioma option{background:#141b23;color:#fff}
   .top .wrap>[data-idioma]{flex:none}#cuenta{margin:0 0 16px;font-weight:600}#cuenta strong{color:#00e5ff;font:800 17px Orbitron,sans-serif}#cuenta i{display:block;height:10px;margin:7px 0;max-width:340px;border-radius:9px;background:#22303c;overflow:hidden}#cuenta u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#00e5ff,#ff7a00);transition:width .8s}@media(max-width:640px){#cuenta{margin:0 0 10px;font-size:15px}.marca{font-size:12px}#idioma{width:62px;padding:0 20px 0 11px}}
+  /* ---------- Panel de secciones ---------- */
+  body[data-v="panel"] [data-s],body[data-v]:not([data-v="panel"]) #apps,body[data-v="panel"] .volver{display:none}
+  body[data-v="juego"] [data-s]:not([data-s="juego"]),body[data-v="electronica"] [data-s]:not([data-s="electronica"]),body[data-v="sts"] [data-s]:not([data-s="sts"]),body[data-v="canales"] [data-s]:not([data-s="canales"]){display:none}
+  #apps{padding:18px 0 34px}#apps h1{font-size:clamp(20px,3.4vw,34px);font-weight:800}#apps h1 em,.tit em{font-style:normal;color:var(--cian);text-shadow:none}.apps-sub{margin:4px 0 14px}
+  .panel{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:22px}
+  .panel a{position:relative;display:block;height:clamp(130px,calc((100svh - 210px)/3),230px);border-radius:14px;overflow:hidden;border:1.5px solid var(--cian-osc);background:radial-gradient(circle at 50% 35%,#2b4256,#0b0f14 80%);text-decoration:none;color:#fff}
+  .panel img{position:absolute;left:0;top:0;width:100%;height:calc(100% - 34px);object-fit:cover}
+  .panel .bot img{object-fit:contain;padding-top:8px}
+  .panel span{position:absolute;left:0;right:0;bottom:0;height:34px;display:grid;place-items:center;background:var(--placa);font-weight:700;font-size:16px;white-space:nowrap}
+  .panel a:hover,.panel a:active{border-color:var(--naranja)}.panel a:hover span,.panel a:active span{background:var(--naranja);color:var(--negro)}
+  .volver{display:block;max-width:1080px;margin:0 auto;padding:16px 20px 12px;color:var(--cian);font-weight:700;text-decoration:none}
+  .tit{font-size:clamp(28px,5vw,52px)}
+  @media (max-width:640px){#apps{padding:10px 0 22px}#apps .wrap{padding:0 12px}#apps h1{font-size:20px}.apps-sub{font-size:14.5px;margin:2px 0 9px}.panel{grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:16px}
+    .panel a{height:clamp(88px,calc((100svh - 164px)/5),150px);border-radius:11px}.panel img{height:calc(100% - 25px)}.panel span{height:25px;font-size:13px}[data-s="juego"],[data-s="sts"],[data-s="canales"],[data-s="electronica"]{padding-top:18px}}
 </style>
 </head>
 <body>
+<script>
+// Cada sección se abre sola: #juego, #proyectos, #piezas, #sts y #canales
+(()=>{const S={juego:'juego',fondos:'juego',proyectos:'electronica',piezas:'electronica',sts:'sts',canales:'canales'};
+const ver=ya=>{const h=location.hash.slice(1),v=S[h]||'panel',antes=document.body.dataset.v;document.body.dataset.v=v;if(ya===true)return;
+  const e=(h==='piezas'||h==='fondos')&&document.getElementById(h);if(e)e.scrollIntoView({behavior:'instant'});else if(v!==antes||!h)scrollTo({top:0,behavior:'instant'})};
+ver(true);addEventListener('hashchange',ver);addEventListener('load',()=>{if(S[location.hash.slice(1)])ver()})})();
+</script>
 
 <header class="top">
   <div class="wrap">
-    <a class="marca" href="#inicio"><img src="logo.png" alt="" onerror="this.remove()">NANOHUMANO <b>LABS</b></a>
-    <nav aria-label="Principal">
-      <a href="#juego" class="nav-juego">🎮 Juego<span class="nuevo">NUEVO</span></a>
-      <a href="#piezas">Piezas</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="/impresiones/">Impresos</a>
-      <a href="/cajas/">Cajas</a>
-      <a href="/bolsillo/">Heltec</a>
-      <a href="/llaveros/">Llaveros</a>
-      <a href="/bichos/">Bichos</a>
-      <a href="/tiestos/">Tiestos</a>
-      <a href="/sobres/">Sobres</a>
-      <a href="/lamparas/">Lámparas</a>
-      <a href="/mesita/">Mesita</a>
-      <a href="/galeria/">Galería</a>
-      <a href="/laser/">Láser</a>
-      <a href="/drones/">Drones</a>
-      <a href="/app-sts/" class="opc">App STS</a>
-      <a href="https://www.youtube.com/@Nanohumano">YouTube</a>
-      <a href="https://www.printables.com/@JoseIsmaelRo_5144964">Printables</a>
-      <a href="https://github.com/Nanohumano">GitHub</a>
-      <a href="#canales">Canales</a>
-    </nav>
+    <a class="marca" href="#"><img src="logo.png" alt="" onerror="this.remove()">NANOHUMANO <b>LABS</b></a>
+    <nav aria-label="Principal"><a href="https://www.youtube.com/@Nanohumano">YouTube</a><a href="https://www.instagram.com/nanohumano/">Instagram</a><a href="https://www.printables.com/@JoseIsmaelRo_5144964">Printables</a><a href="https://github.com/Nanohumano">GitHub</a></nav>
     <span data-idioma></span>
     <button type="button" class="instalar" id="instalar" aria-label="Instalar la app de NANOHUMANO LABS">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span class="largo">Instalar </span>app
@@ -334,111 +334,19 @@
 </div>
 
 <main id="inicio">
+  <a class="volver" href="#">← Todas las secciones</a>
   <section id="apps">
     <div class="wrap">
-      <h2>Haz tus cajas <em>a medida</em></h2>
-      <p class="apps-sub">Elige, cámbialo a tu gusto y descárgalo gratis. Sin registro.</p>
+      <h1>¿Qué hacemos <em>hoy</em>?</h1>
+      <p class="apps-sub">Toca una sección. Todo es gratis y sin registro.</p>
+      <nav class="panel" aria-label="Secciones"><a href="/cajas/"><img src="/media/muestras/maletin.jpg?v=1" alt=""><span>Cajas y botes</span></a><a href="/bichos/"><img src="/media/muestras/bi-gecko.jpg?v=1" alt=""><span>Bichos</span></a><a href="/tiestos/"><img src="/media/muestras/ti-trio.jpg?v=1" alt=""><span>Tiestos</span></a><a href="/lamparas/"><img src="/media/muestras/lam-faro.jpg?v=1" alt=""><span>Lámparas</span></a><a href="/llaveros/"><img src="/media/muestras/lla-hueso.jpg?v=1" alt=""><span>Llaveros</span></a><a href="/sobres/"><img src="/media/muestras/todoterreno.jpg?v=5" alt=""><span>Para montar</span></a><a href="/bolsillo/"><img src="/media/muestras/bol-plana.jpg?v=1" alt=""><span>Heltec V4</span></a><a href="/mesita/"><img src="/media/muestras/mes-completa.jpg?v=1" alt=""><span>Mesita</span></a><a href="/laser/"><img src="/media/muestras/farol.jpg?v=1" alt=""><span>Láser</span></a><a href="/impresiones/"><img src="/impresiones/img/arbol-low-poly.webp" alt=""><span>Printables</span></a><a href="/galeria/"><img src="/media/muestras/gal-bote-arbol.jpg?v=1" alt=""><span>Vuestras fotos</span></a><a href="#juego"><img src="/juego/img/nanobot-25d.jpg" alt=""><span>Juego</span></a><a href="#proyectos"><img src="/fondos/nanobot-fondo-pc-mini.jpg" alt=""><span>Electrónica</span></a><a href="#sts"><img src="/drones/portada.jpg" alt=""><span>Drones</span></a><a href="#canales" class=bot><img src="/marca/nanobot/saludo.png" alt=""><span>Canales</span></a></nav>
       <p id="cuenta" hidden></p>
-      <div class="apps">
-      <article class="app app-nb app-bi">
-        <h3>Bichos articulados</h3>
-        <div class="muestras"><a href="/bichos/"><img src="/media/muestras/bi-gecko.jpg?v=1" alt="" width="640" height="480"><span>Gecko</span></a><a href="/bichos/"><img src="/media/muestras/bi-dragon.jpg?v=1" alt="" width="640" height="480"><span>Dragón</span></a><a href="/bichos/"><img src="/media/muestras/bi-pulpo.jpg?v=1" alt="" width="640" height="480"><span>Pulpo</span></a><a href="/bichos/"><img src="/media/muestras/bi-serpiente.jpg?v=1" alt="" width="640" height="480"><span>Serpiente con nombre</span></a></div>
-        <p>Salen de la impresora ya montados y se mueven. Veintidós bichos, y la serpiente lleva tu nombre. <b>⚠️ Nueva: todavía sin probar.</b></p>
-        <div class="app-pie"><a class="pad-btn lleno" href="/bichos/">Hacer mi bicho</a></div>
-      </article>
-      <article class="app app-nb app-ti">
-        <h3>Tiestos para cactus</h3>
-        <div class="muestras"><a href="/tiestos/"><img src="/media/muestras/ti-trio.jpg?v=1" alt="" width="640" height="480"><span>Tres en fila</span></a><a href="/tiestos/"><img src="/media/muestras/ti-diamante.jpg?v=1" alt="" width="640" height="480"><span>Pareja diamante</span></a><a href="/tiestos/"><img src="/media/muestras/ti-cara.jpg?v=1" alt="" width="640" height="480"><span>Con cara</span></a><a href="/tiestos/"><img src="/media/muestras/ti-secreto.jpg?v=1" alt="" width="640" height="480"><span>Escondite secreto</span></a></div>
-        <p>Modernos y a tu medida: de uno, de dos o de tres juntos. Con planta de verdad, o con una planta impresa que esconde un hueco secreto. <b>⚠️ Nueva: todavía sin probar.</b></p>
-        <div class="app-pie"><a class="pad-btn lleno" href="/tiestos/">Hacer mi tiesto</a></div>
-      </article>
-      <article class="app app-nb app-bol">
-        <h3>Nodo de bolsillo para Heltec V4</h3>
-        <div class="muestras"><a href="/bolsillo/"><img src="/media/muestras/bol-plana.jpg?v=1" alt="" width="640" height="480"><span>Batería plana</span></a><a href="/bolsillo/"><img src="/media/muestras/bol-dentro.jpg?v=1" alt="" width="640" height="480"><span>Dos 14500</span></a><a href="/bolsillo/"><img src="/media/muestras/bol-larga.jpg?v=1" alt="" width="640" height="480"><span>Una 18650</span></a><a href="/bolsillo/"><img src="/media/muestras/bol-qr.jpg?v=1" alt="" width="640" height="480"><span>Con código QR</span></a></div>
-        <p>Tu caja Meshtastic, con tu nombre, tus colores y la batería que tengas. Con GPS o sin él. <b>⚠️ Nueva: todavía sin probar.</b></p>
-        <div class="app-pie"><a class="pad-btn lleno" href="/bolsillo/">Hacer mi nodo</a></div>
-      </article>
-      <article class="app app-nb app-lla">
-        <h3>Llaveros y placas para mascotas</h3>
-        <div class="muestras"><a href="/llaveros/"><img src="/media/muestras/lla-hueso.jpg?v=1" alt="" width="640" height="480"><span>Hueso</span></a><a href="/llaveros/"><img src="/media/muestras/lla-qr.jpg?v=1" alt="" width="640" height="480"><span>QR que llama</span></a><a href="/llaveros/"><img src="/media/muestras/lla-gato.jpg?v=1" alt="" width="640" height="480"><span>Cara de gato</span></a><a href="/llaveros/"><img src="/media/muestras/lla-nombre.jpg?v=1" alt="" width="640" height="480"><span>Con tu nombre</span></a></div>
-        <p>Con su nombre y un QR que te llama si se pierde. Y llaveros con la forma de tu nombre. <b>⚠️ Nueva: todavía sin probar.</b></p>
-        <div class="app-pie"><a class="pad-btn lleno" href="/llaveros/">Hacer el mío</a></div>
-      </article>
-      <article class="app">
-        <h3>Para impresora 3D</h3>
-        <div class="muestras"><a href="/cajas/?m=maletin"><img src="/media/muestras/maletin.jpg?v=1" alt="" width="480" height="360"><span>Maletín</span></a><a href="/cajas/?m=cofre"><img src="/media/muestras/cofre.jpg?v=1" alt="" width="480" height="360"><span>Cofre</span></a><a href="/cajas/?m=arbol"><img src="/media/muestras/arbol.jpg?v=3" alt="" width="480" height="360"><span>Árbol</span></a><a href="/cajas/?m=bola"><img src="/media/muestras/bola.jpg?v=3" alt="" width="480" height="360"><span>Bola</span></a></div>
-        <p>Cajas, cofres, botes de rosca y organizadores.</p>
-        <div class="app-pie"><a class="pad-btn lleno" href="/cajas/">Hacer mi caja</a><a class="app-inst" href="/cajas/?instalar=1">📲 Instalar en móvil o PC</a></div>
-      </article>
-      <article class="app">
-        <h3>Para cortadora láser</h3>
-        <div class="muestras"><a href="/laser/?m=farol"><img src="/media/muestras/farol.jpg?v=1" alt="" width="480" height="360"><span>Farol</span></a><a href="/laser/?m=reloj"><img src="/media/muestras/reloj.jpg?v=1" alt="" width="480" height="360"><span>Reloj</span></a><a href="/laser/?m=movil"><img src="/media/muestras/movil.jpg?v=1" alt="" width="480" height="360"><span>Móvil</span></a><a href="/laser/?m=osita"><img src="/media/muestras/osita.jpg?v=1" alt="" width="480" height="360"><span>Cajita</span></a></div>
-        <p>Madera sola o mezclada con piezas en 3D.</p>
-        <div class="app-pie"><a class="pad-btn lleno" href="/laser/">Cortar madera</a><a class="app-inst" href="/laser/?instalar=1">📲 Instalar en móvil o PC</a></div>
-      </article>
-      <article class="app app-nb app-lam">
-        <h3>Lámparas a tu gusto</h3>
-        <div class="muestras"><a href="/lamparas/"><img src="/media/muestras/lam-secreto.jpg?v=1" alt="" width="480" height="360"><span>Secreta</span></a><a href="/lamparas/"><img src="/media/muestras/lam-faro.jpg?v=1" alt="" width="480" height="360"><span>Faro</span></a><a href="/lamparas/"><img src="/media/muestras/lam-celdas.jpg?v=1" alt="" width="480" height="360"><span>Celdas</span></a><a href="/lamparas/"><img src="/media/muestras/lam-seta.jpg?v=1" alt="" width="480" height="360"><span>Seta</span></a></div>
-        <p>Con tu foto, tu nombre o un dibujo secreto que solo se ve al encenderla.</p>
-        <div class="app-pie"><a class="pad-btn lleno" href="/lamparas/">Hacer mi lámpara</a></div>
-      </article>
-      <article class="app app-nb app-mes">
-        <h3>Mesita a tu gusto</h3>
-        <div class="muestras"><a href="/mesita/"><img src="/media/muestras/mes-completa.jpg?v=1" alt="" width="480" height="360"><span>Completa</span></a><a href="/mesita/"><img src="/media/muestras/mes-tumbada.jpg?v=1" alt="" width="480" height="360"><span>Móvil tumbado</span></a><a href="/mesita/"><img src="/media/muestras/mes-gafas.jpg?v=1" alt="" width="480" height="360"><span>Con gafas</span></a><a href="/mesita/"><img src="/media/muestras/mes-sincable.jpg?v=1" alt="" width="480" height="360"><span>Móvil y llaves</span></a></div>
-        <p>Un sitio para el móvil, el cargador, el reloj, las llaves y las gafas. Todo en orden.</p>
-        <div class="app-pie"><a class="pad-btn lleno" href="/mesita/">Hacer mi mesita</a></div>
-      </article>
-      <article class="app app-nb">
-        <h3>Sobres para montar</h3>
-        <div class="muestras"><a href="/llaut/"><img src="/media/muestras/llaut.jpg?v=3" alt="" width="640" height="480"><span>Llaüt</span></a><a href="/nanobot/"><img src="/media/muestras/nanobot.jpg?v=3" alt="" width="640" height="480"><span>NanoBot</span></a><a href="/todoterreno/"><img src="/media/muestras/todoterreno.jpg?v=5" alt="" width="640" height="480"><span>Todoterreno</span></a><a href="/remolques/"><img src="/media/muestras/remolques.jpg?v=1" alt="" width="640" height="480"><span>Remolques</span></a></div>
-        <p>Como los sobres del quiosco: imprimes las tarjetas, cortas las piezas y las encajas sin pegamento.</p>
-        <div class="app-pie"><a class="pad-btn lleno" href="/sobres/">Ver los sobres</a></div>
-      </article>
-      <article class="app app-nb app-gal">
-        <h3>Enseña la tuya</h3>
-        <p id="reto-home" hidden><a href="/galeria/#reto" style="font-weight:700">Reto de enero: la caja más original</a></p><script>if(new Date().toLocaleDateString("sv")<="2027-01-31")document.getElementById("reto-home").hidden=false</script>
-        <div class="muestras"><a href="/galeria/"><img src="/media/muestras/gal-bote-arbol.jpg?v=1" alt="" width="480" height="360"><span>Bote con árbol</span></a><a href="/galeria/"><img src="/media/muestras/gal-bote-hexagonos.jpg?v=1" alt="" width="480" height="360"><span>Bote con hexágonos</span></a><a href="/galeria/"><img src="/media/muestras/gal-arbol-bolitas.jpg?v=1" alt="" width="480" height="360"><span>Árbol</span></a><a href="/galeria/"><img src="/media/muestras/gal-bote-osita.jpg?v=1" alt="" width="480" height="360"><span>El de Osita</span></a></div>
-        <p>Ponle el marco a tu foto y compártela en Instagram o Facebook. Las que me dejéis salen en la galería.</p>
-        <div class="app-pie"><a class="pad-btn lleno" href="/galeria/#subir">Enseñar la mía</a></div>
-      </article>
-      </div>
+      <p id="reto-home" hidden><a href="/galeria/#reto" style="font-weight:700">Reto de enero: la caja más original</a></p><script>if(new Date().toLocaleDateString("sv")<="2027-01-31")document.getElementById("reto-home").hidden=false</script>
       <aside class="cafe-home"><p><strong>☕ ¿Te gusta lo que hago?</strong> Todo es gratis. Un café ayuda a mantener el canal y la web.</p><div><a href="https://paypal.me/Nanohumano/2EUR" target="_blank" rel="noopener">2 €</a><a href="https://paypal.me/Nanohumano/3EUR" target="_blank" rel="noopener">3 €</a><a href="https://paypal.me/Nanohumano/5EUR" target="_blank" rel="noopener">5 €</a><a href="https://paypal.me/Nanohumano/10EUR" target="_blank" rel="noopener" style="white-space:nowrap">🥖 10 €</a></div></aside>
     </div>
   </section>
 
-  <div class="placa">
-    <svg class="pistas" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path style="--l:900" d="M-20 470 H300 L360 410 H620 L680 470 H1220"/>
-      <path style="--l:900" d="M820 -20 V120 L880 180 V330 L940 390 H1220"/>
-      <path style="--l:700" d="M1000 -20 V90 L1060 150 H1220"/>
-      <path style="--l:600" d="M-20 80 H120 L170 30 H420"/>
-      <path style="--l:700" d="M760 600 V520 L820 460 H980 L1040 400"/>
-      <circle class="pad" cx="1040" cy="400" r="14"/>
-      <circle class="pad" cx="420" cy="30" r="12"/>
-      <circle class="via" cx="880" cy="250" r="9"/>
-      <circle class="via" cx="1060" cy="150" r="9"/>
-      <circle class="via" cx="360" cy="410" r="9"/>
-      <circle class="via" cx="620" cy="410" r="9"/>
-    </svg>
-    <div class="wrap">
-      <div class="contorno">
-        <span class="etiqueta">NANOHUMANO LABS</span>
-        <h1>Las piezas de <em>mis proyectos</em></h1>
-        <p>Cada placa, pantalla y sensor de esta lista lo he montado en un proyecto del canal. Si lo compras desde aquí, el canal se lleva una pequeña comisión y a ti te cuesta lo mismo.</p>
-        <div class="acciones">
-          <a class="pad-btn juego-btn" href="#juego">🎮 Jugar a NanoBot</a>
-          <a class="pad-btn lleno" href="#piezas">Ver las piezas</a>
-          <a class="pad-btn" href="#proyectos">Ver los proyectos</a>
-        </div>
-      </div>
-      <div class="nanobot-hero" aria-hidden="true">
-        <div class="bocadillo">¡Hola! Soy NanoBot. ¿Juegas conmigo? 🎮</div>
-        <img src="marca/nanobot/saludo.png" alt="">
-      </div>
-    </div>
-  </div>
-
-  <section id="juego" class="juego">
+  <section data-s="juego" id="juego" class="juego">
     <div class="wrap">
       <div class="juego-banner"><div class="juego-dentro">
         <div class="juego-foto" role="img" aria-label="Escena de la historia del juego: el taller de noche con NanoBot en la mesa"></div>
@@ -469,17 +377,39 @@
     </div>
   </section>
 
-  <section id="piezas">
+  <div class="placa" data-s="electronica">
+    <svg class="pistas" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path style="--l:900" d="M-20 470 H300 L360 410 H620 L680 470 H1220"/>
+      <path style="--l:900" d="M820 -20 V120 L880 180 V330 L940 390 H1220"/>
+      <path style="--l:700" d="M1000 -20 V90 L1060 150 H1220"/>
+      <path style="--l:600" d="M-20 80 H120 L170 30 H420"/>
+      <path style="--l:700" d="M760 600 V520 L820 460 H980 L1040 400"/>
+      <circle class="pad" cx="1040" cy="400" r="14"/>
+      <circle class="pad" cx="420" cy="30" r="12"/>
+      <circle class="via" cx="880" cy="250" r="9"/>
+      <circle class="via" cx="1060" cy="150" r="9"/>
+      <circle class="via" cx="360" cy="410" r="9"/>
+      <circle class="via" cx="620" cy="410" r="9"/>
+    </svg>
     <div class="wrap">
-      <h2>Piezas</h2>
-      <p class="intro">Amazon llega antes. AliExpress suele ser más barato, pero tarda más en llegar.</p>
-      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
-      <div class="aviso-filtro" id="aviso-filtro" aria-live="polite"></div>
-      <ul class="piezas" id="lista"></ul>
+      <div class="contorno">
+        <span class="etiqueta">NANOHUMANO LABS</span>
+        <h2 class="tit">Las piezas de <em>mis proyectos</em></h2>
+        <p>Cada placa, pantalla y sensor de esta lista lo he montado en un proyecto del canal. Si lo compras desde aquí, el canal se lleva una pequeña comisión y a ti te cuesta lo mismo.</p>
+        <div class="acciones">
+          
+          <a class="pad-btn lleno" href="#piezas">Ver las piezas</a>
+          <a class="pad-btn" href="#proyectos">Ver los proyectos</a>
+        </div>
+      </div>
+      <div class="nanobot-hero" aria-hidden="true">
+        <div class="bocadillo">¡Hola! Soy NanoBot. ¿Juegas conmigo? 🎮</div>
+        <img src="marca/nanobot/saludo.png" alt="">
+      </div>
     </div>
-  </section>
+  </div>
 
-  <section id="proyectos" class="proyectos">
+  <section data-s="electronica" id="proyectos" class="proyectos">
     <div class="wrap">
       <h2>Proyectos</h2>
       <p class="intro">Pulsa en un proyecto para ver solo las piezas que lleva.</p>
@@ -529,7 +459,17 @@
       </ul>
     </div>
   </section>
-  <section id="sts" class="juego">
+  <section data-s="electronica" id="piezas">
+    <div class="wrap">
+      <h2>Piezas</h2>
+      <p class="intro">Amazon llega antes. AliExpress suele ser más barato, pero tarda más en llegar.</p>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
+      <div class="aviso-filtro" id="aviso-filtro" aria-live="polite"></div>
+      <ul class="piezas" id="lista"></ul>
+    </div>
+  </section>
+
+  <section data-s="sts" id="sts" class="juego">
     <div class="wrap">
       <h2>🚁 Examen STS de <span style="color:var(--cian, #00E5FF)">piloto de drones</span></h2>
       <p>Prepara gratis la revalidación del certificado STS de AESA: vídeos con mi voz, una app con lecciones y exámenes de prueba, y el manual en PDF.</p>
@@ -543,7 +483,7 @@
     </div>
   </section>
 
-  <section id="canales" class="canales">
+  <section data-s="canales" id="canales" class="canales">
     <div class="wrap">
       <h2>Nuestros canales</h2>
       <p class="intro">Todo lo que hacemos, también en vídeo. Síguenos donde prefieras.</p>
@@ -695,7 +635,7 @@ document.getElementById('aviso-filtro').addEventListener('click', e => {
 document.querySelectorAll('.proy').forEach(card => card.addEventListener('click', e => {
   if (e.target.closest('a')) return; // los enlaces a YouTube, GitHub y Printables abren su página
   proy = card.dataset.p; cat = 'Todo'; pintar();
-  document.getElementById('piezas').scrollIntoView();
+  if (location.hash === '#piezas') document.getElementById('piezas').scrollIntoView(); else location.hash = 'piezas';
 }));
 pintar();
 
@@ -729,10 +669,7 @@ if ('serviceWorker' in navigator) {
   document.getElementById('cerrar-ios').addEventListener('click', () => ayuda.classList.remove('ver'));
 })();
 </script>
-<a class="flota-juego oculta" id="flota-juego" href="#juego"><img src="marca/nanobot/saludo.png" alt="">¡Juega a NanoBot!</a>
-<script>
-(()=>{const f=document.getElementById('flota-juego'),j=document.getElementById('juego');if(!f||!j||!('IntersectionObserver' in window))return;const v=new Set(),o=new IntersectionObserver(e=>{e.forEach(x=>x.isIntersecting?v.add(x.target):v.delete(x.target));f.classList.toggle('oculta',v.size>0)},{threshold:.15});[j,document.getElementById('apps')].forEach(x=>x&&o.observe(x));})();
-</script>
+
 <script>
 (()=>{const A='https://abacus.jasoncameron.dev/get/nanohumano.github.io/nanobot-',box=document.getElementById('juego-contador');if(!box)return;
 const f=n=>new Intl.NumberFormat('es-ES').format(n);
