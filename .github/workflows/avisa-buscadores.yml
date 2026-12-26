@@ -1,0 +1,15 @@
+# Avisa a Bing, DuckDuckGo, Yandex y otros buscadores cada vez que cambia la web (IndexNow, gratis)
+name: Avisa a los buscadores
+on:
+  push: {branches: [main], paths: ['**/index.html', 'index.html', 'sitemap.xml']}
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  avisa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sleep 120
+          grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | jq -R . | jq -s '{host:"nanohumano.github.io",key:"3c8c7a368da74e9cd8e1dff245a95a10",keyLocation:"https://nanohumano.github.io/3c8c7a368da74e9cd8e1dff245a95a10.txt",urlList:.}' > /tmp/p.json
+          curl -sS -w '%{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' -d @/tmp/p.json https://api.indexnow.org/indexnow
