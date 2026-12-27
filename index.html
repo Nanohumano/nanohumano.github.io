@@ -24,7 +24,7 @@
 
 
 
-<script src="/idiomas.js?v=79"></script>
+<script src="/idiomas.js?v=80"></script>
 <meta name="description" content="Cajas, bichos, tiestos, lámparas, llaveros y kits para montar: diséñalos a tu gusto e imprímelos en 3D, gratis. Y electrónica, drones y un juego.">
 <meta name="theme-color" content="#0B0F14">
 <link rel="icon" href="logo.png">
@@ -288,7 +288,7 @@
   @media (max-width:380px){.placa h1{font-size:27px}.contorno{min-width:0;max-width:100%}.pieza{grid-template-columns:72px minmax(0,1fr);min-width:0}.foto{width:72px;height:72px}.pieza>*{min-width:0}.comprar{flex-wrap:wrap}}
   .cafe-home{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-top:18px;padding:16px 18px;border:2px solid #ffd23f;border-radius:16px;background:rgba(255,210,63,.08)}
   .cafe-home p{margin:0;flex:1 1 260px}.cafe-home div{display:flex;gap:9px}.cafe-home a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:76px;padding:0 16px;border-radius:23px;background:#ffd23f;color:#0b0f14;font-weight:700;text-decoration:none}.cafe-home a:hover{background:#ffe07a}
-  @media (max-width:640px){.cafe-home{margin-top:14px;padding:12px}.cafe-home p{font-size:15px}.cafe-home div{width:100%}.cafe-home a{flex:1}}
+  @media (max-width:640px){.cafe-home{margin-top:14px;padding:12px}.cafe-home p{font-size:15px}.cafe-home{background:#14191f}.cafe-home div{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.cafe-home a{min-width:0;padding:0 4px}}
   #idioma{height:44px;border-radius:22px;border:1.5px solid #46535f;background:#141b23 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2300e5ff' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center;color:#fff;font:600 14px Inter,system-ui,sans-serif;padding:0 28px 0 13px;appearance:none;-webkit-appearance:none;cursor:pointer}#idioma option{background:#141b23;color:#fff}
   .top .wrap>[data-idioma]{flex:none}#cuenta{margin:0 0 16px;font-weight:600}#cuenta strong{color:#00e5ff;font:800 17px Orbitron,sans-serif}#cuenta i{display:block;height:10px;margin:7px 0;max-width:340px;border-radius:9px;background:#22303c;overflow:hidden}#cuenta u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#00e5ff,#ff7a00);transition:width .8s}@media(max-width:640px){#cuenta{margin:0 0 10px;font-size:15px}.marca{font-size:12px}#idioma{width:62px;padding:0 20px 0 11px}}
   /* ---------- Panel de secciones ---------- */
@@ -327,7 +327,7 @@
   #ovni{position:absolute;left:0;top:0;width:clamp(96px,13vw,170px);transform:translate(-220px,0);will-change:transform;visibility:hidden}#ovni svg{display:block;width:100%;height:auto;overflow:visible}#ovni .haz{opacity:0;transition:opacity .35s}#ovni.rayo .haz{opacity:1}.luces circle{fill:#ff7a00;animation:pa-led .7s steps(2,jump-none) infinite}.luces circle:nth-child(even){fill:#00e5ff;animation-delay:-.35s}
   .panel a.sube>i>*{animation:pa-sube 1.7s ease-in-out!important}@keyframes pa-sube{40%,60%{transform:translateY(-20%) rotate(8deg) scale(1.05)}}
   @media (min-width:900px){#apps .panel{grid-template-columns:repeat(8,1fr);gap:11px}#apps .panel a{aspect-ratio:auto;height:max(140px,min(200px,calc((100svh - 225px)/3)))}#apps .panel a span{font-size:15px}}
-  @media (max-width:640px){#apps .panel{grid-template-columns:repeat(4,1fr);gap:6px}#apps .panel a{aspect-ratio:auto;height:max(84px,min(128px,calc((100svh - 178px)/6)))}#apps .panel a span{font-size:11.5px;letter-spacing:-.02em;padding-left:1px;padding-right:1px}.panel a>i{inset:0 0 24px;padding:3px 5px}}
+  @media (max-width:640px){#apps .panel{grid-template-columns:repeat(4,1fr);gap:6px}#apps .panel a{aspect-ratio:auto;height:max(84px,min(128px,calc((100svh - 178px)/6)))}#apps .panel a span{font-size:12px;letter-spacing:-.025em;padding-left:1px;padding-right:1px}.panel a>i{inset:0 0 24px;padding:3px 5px}}
   @media (prefers-reduced-motion:reduce){.panel a>i>*,.panel *,.cielo *{animation:none!important}}
   .lab{position:absolute;left:0;top:0;width:100%;height:max(100svh,100%);opacity:.8}.lab .s{fill:#12232e}.lab .s2{fill:#1a3442;stroke:#28556a;stroke-width:1.500}
   .cab{animation:lb-cab 2.9s ease-in-out infinite alternate}@keyframes lb-cab{0%{transform:translateX(62px)}18%{transform:translateX(134px)}36%{transform:translateX(78px)}55%{transform:translateX(126px)}74%{transform:translateX(66px)}100%{transform:translateX(138px)}}
@@ -338,6 +338,7 @@
   .gira3{transform-origin:125px 88px;animation:lb-3 5s ease-in-out infinite}@keyframes lb-3{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}.resp{animation:lb-resp 7s ease-in-out infinite alternate}@keyframes lb-resp{from{opacity:.25}to{opacity:.75}}.parp{animation:lb-parp 11s linear infinite}@keyframes lb-parp{0%,46%,49%,100%{opacity:.75}47.500%{opacity:.15}}
   .humo{animation:lb-humo 3.5s linear infinite}@keyframes lb-humo{0%{transform:translateY(20px);opacity:0}40%{opacity:1}100%{transform:translateY(-60px);opacity:0}}.pasea{animation:lb-pasea 46s linear infinite}@keyframes lb-pasea{0%{transform:translateX(-200px)}32%{transform:translateX(690px)}42%{transform:translateX(690px)}78%,100%{transform:translateX(1700px)}}
   /* fin vida */
+@media(max-width:374px){#apps .panel a span{font-size:10.8px;letter-spacing:-.04em}}
 </style>
 <script type="application/ld+json" id="ficha">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://nanohumano.github.io/#org", "name": "NANOHUMANO LABS", "url": "https://nanohumano.github.io/", "logo": "https://nanohumano.github.io/logo.png", "sameAs": ["https://www.youtube.com/@Nanohumano", "https://www.instagram.com/nanohumano/", "https://www.printables.com/@JoseIsmaelRo_5144964", "https://github.com/Nanohumano"]}, {"@type": "WebSite", "name": "NANOHUMANO LABS", "url": "https://nanohumano.github.io/", "inLanguage": ["es", "en", "fr", "de", "it"], "publisher": {"@id": "https://nanohumano.github.io/#org"}}]}</script>
 </head>
