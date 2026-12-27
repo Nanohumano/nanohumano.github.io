@@ -1,5 +1,5 @@
 // Copia para usar la aplicación sin conexión. La página se pide primero a internet.
-const N='carcasas-v95',F=["./", "/idiomas.js?v=95", "/cajas/three.min.js?v=1", "/cajas/fuentes.js?v=94", "/cajas/caja.js?v=94", "/lamparas/lampara.js?v=94", "/llaveros/llavero.js?v=94", "/clics/clic.js?v=94", "/piezas/pieza.js?v=94", "obrero.js?v=94", "carcasa.js?v=94", "/bichos/manifold.js", "/bichos/manifold.wasm", "datos.gz?v=94", "modelos/flexible.jpg?v=94", "modelos/rigida.jpg?v=94", "modelos/marco.jpg?v=94"];
+const N='carcasas-v96',F=["./", "/idiomas.js?v=96", "/cajas/three.min.js?v=1", "/cajas/fuentes.js?v=96", "/cajas/caja.js?v=96", "/lamparas/lampara.js?v=96", "/llaveros/llavero.js?v=96", "/clics/clic.js?v=96", "/piezas/pieza.js?v=96", "obrero.js?v=96", "carcasa.js?v=96", "/bichos/manifold.js", "/bichos/manifold.wasm", "datos.gz?v=96", "modelos/flexible.jpg?v=96", "modelos/rigida.jpg?v=96", "modelos/marco.jpg?v=96"];
 addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('carcasas-v')&&x!==N).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{
