@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fidget Clicker – Idee von DALLE</title>
+<!--
+  FIDGET CLICKER
+  Idee und Gestaltung: DALLE  ·  Fertig gebaut als Geschenk von NANOHUMANO LABS (nanohumano.github.io)
+  Du darfst alles damit machen: ändern, veröffentlichen, unter deinem Namen weiterführen.
+
+  So ist die Datei aufgebaut (such einfach nach der Nummer):
+    [1] AUSSEHEN  Farben, Knöpfe, Regler
+    [2] BEDIENUNG die Texte und Regler
+    [3] MASSE     alle Maße in mm. Hier zuerst spielen!
+    [4] FORMEN    hier entstehen Basis und Tasten
+    [5] ANZEIGE   die 3D-Ansicht
+    [6] STL       der Download
+-->
+<style>
+/* [1] AUSSEHEN ------------------------------------------------------------ */
+:root{--akzent:#ff8a1f;--grund:#14171c;--feld:#1e232b;--text:#f3f5f7;--leise:#a9b2bd;--linie:#343c47}
+.hell{--grund:#e9edf2;--feld:#ffffff;--text:#1b2027;--leise:#56606c;--linie:#cfd6de}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;background:var(--grund);color:var(--text);font:16px/1.4 system-ui,sans-serif}
+#bild{flex:1;min-width:0;min-height:0;position:relative}
+canvas{display:block;touch-action:none}
+#info{position:absolute;left:16px;bottom:14px;color:var(--leise);pointer-events:none}
+aside{width:330px;overflow:auto;background:var(--feld);padding:20px;border-left:1px solid var(--linie)}
+h1{margin:0;font-size:24px;letter-spacing:.5px}
+.von{margin:2px 0 18px;color:var(--akzent);font-weight:600}
+label{display:block;margin:0 0 14px}
+label span{display:flex;justify-content:space-between}
+output{color:var(--akzent);font-weight:700}
+input[type=range]{width:100%;height:28px;accent-color:var(--akzent)}
+select{width:100%;height:44px;margin-top:4px;border-radius:10px;border:1px solid var(--linie);background:var(--grund);color:var(--text);font:inherit;padding:0 10px}
+.reihe{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+input[type=color]{width:100%;height:44px;border:1px solid var(--linie);border-radius:10px;background:none;padding:4px}
+button{min-height:46px;border-radius:12px;border:1px solid var(--linie);background:var(--grund);color:var(--text);font:600 15px system-ui,sans-serif;cursor:pointer}
+button.stl{background:var(--akzent);border-color:var(--akzent);color:#221200}
+button[aria-pressed=false]{opacity:.55}
+.tipp{color:var(--leise);font-size:14px;margin:6px 0 0}
+@media(max-width:760px){body{flex-direction:column}#bild{flex:0 0 46%}aside{width:100%;flex:1;border:0;border-top:1px solid var(--linie)}}
+</style>
+</head>
+<body>
+<div id="bild"><div id="info">Wird geladen …</div></div>
+
+<!-- [2] BEDIENUNG --------------------------------------------------------- -->
+<aside>
+  <h1>FIDGET CLICKER</h1>
+  <p class="von">Eine Idee von DALLE</p>
+  <label><span>Reihen <output id="o-reihen"></output></span><input id="reihen" type="range" min="1" max="5" value="2"></label>
+  <label><span>In einer Reihe <output id="o-spalten"></output></span><input id="spalten" type="range" min="1" max="5" value="3"></label>
+  <label><span>Ecken abrunden <output id="o-ecken"></output></span><input id="ecken" type="range" min="1" max="10" step="0.5" value="7"></label>
+  <label><span>Basishöhe <output id="o-hoehe"></output></span><input id="hoehe" type="range" min="12" max="30" value="16"></label>
+  <label>Sitz auf dem Schalter
+    <select id="sitz"><option value="0">Fest</option><option value="0.06" selected>Normal</option><option value="0.13">Locker</option></select></label>
+  <label>Öse für den Schlüsselbund
+    <select id="oese"><option value="1">Mit Öse</option><option value="0">Ohne Öse</option></select></label>
+  <div class="reihe">
+    <label>Basis<input id="f-basis" type="color" value="#2b3a55"></label>
+    <label>Tasten<input id="f-tasten" type="color" value="#ff8a1f"></label>
+  </div>
+  <div class="reihe">
+    <button id="z-basis" aria-pressed="true">Basis</button>
+    <button id="z-tasten" aria-pressed="true">Tasten</button>
+    <button id="ton" aria-pressed="true">Ton</button>
+    <button id="modus">Hell / Dunkel</button>
+  </div>
+  <div class="reihe">
+    <button class="stl" id="stl-basis">Basis (STL)</button>
+    <button class="stl" id="stl-tasten">Tasten (STL)</button>
+  </div>
+  <p class="tipp">Tippe im Bild auf eine Taste: Sie klickt.</p>
+  <p class="tipp">Für Schalter im MX-Format (3 oder 5 Pins). Druck: 0,2 mm Schicht, 3 Wände, ohne Stützen. Die Tasten liegen schon mit der Oberseite nach unten.</p>
+  <p class="tipp">Druck zuerst eine Reihe mit einer Taste und prüfe den Sitz. Am Computer geprüft, noch nicht gedruckt.</p>
+</aside>
+
+<script type="importmap">{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
+// Manifold rechnet mit echten Volumenkörpern: verbinden, abziehen, fertig. Das Ergebnis ist immer dicht.
+import Module from 'https://cdn.jsdelivr.net/npm/manifold-3d@3.5.5/manifold.js';
+
+const $ = id => document.getElementById(id);
+
+// [3] MASSE in mm -----------------------------------------------------------
+const ABSTAND   = 19.05;  // von Schalter zu Schalter (Norm bei Tastaturen)
+const RAND      = 3.5;    // Wand rund um die Schalter
+const LOCH      = 14;     // Loch, in das der Schalter einrastet
+const PLATTE    = 1.5;    // Dicke der Platte: Dort greifen die Klammern
+const TASCHE    = 15.6;   // darunter etwas breiter, damit die Klammern aufgehen
+const TIEFE     = 10.4;   // Platz für Gehäuse und Pins
+const FASE      = 0.8;    // schräge Kante: fühlt sich besser an
+const TASTE     = 18;     // Breite der Taste
+const T_HOEHE   = 7.6;    // Höhe der Taste
+const T_WAND    = 1.2;    // Wand der Taste
+const T_DECKE   = 1.6;    // Oberseite der Taste
+const T_LUFT    = 5.4;    // So hoch schwebt die Taste über der Basis
+const HUB       = 4;      // So weit geht sie nach unten
+
+// [4] FORMEN ----------------------------------------------------------------
+const wasm = await Module();
+wasm.setup();
+const {Manifold, CrossSection} = wasm;
+
+// Rechteck mit runden Ecken, in der Mitte
+function rundesRechteck(b, t, r) {
+  r = Math.min(r, b / 2 - 0.1, t / 2 - 0.1);
+  if (r < 0.05) return CrossSection.square([b, t], true);
+  return CrossSection.square([b - 2 * r, t - 2 * r], true).offset(r, 'Round', 2, 64);
+}
+// Block mit schrägen Kanten oben und unten
+function block(b, t, h, r, fase) {
+  const innen = rundesRechteck(b - 2 * fase, t - 2 * fase, r - fase);
+  const aussen = rundesRechteck(b, t, r);
+  return Manifold.hull([innen.extrude(h), aussen.extrude(h - 2 * fase).translate([0, 0, fase])]);
+}
+function plaetze(e) {            // die Mitte von jedem Schalter
+  const liste = [];
+  for (let r = 0; r < e.reihen; r++) for (let s = 0; s < e.spalten; s++)
+    liste.push([(s - (e.spalten - 1) / 2) * ABSTAND, ((e.reihen - 1) / 2 - r) * ABSTAND]);
+  return liste;
+}
+function macheBasis(e) {
+  const b = e.spalten * ABSTAND + 2 * RAND - 1, t = e.reihen * ABSTAND + 2 * RAND - 1;
+  let koerper = block(b, t, e.hoehe, e.ecken, FASE);
+  if (e.oese) {                  // Öse links, in der Mitte
+    const ring = Manifold.hull([
+      Manifold.cylinder(5, 5.5, 5.5, 64).translate([-b / 2 - 4, 0, 0]),
+      Manifold.cube([1, 11, 5]).translate([-b / 2 + 1, -5.5, 0])]);
+    koerper = koerper.add(ring).subtract(Manifold.cylinder(20, 2.6, 2.6, 48).translate([-b / 2 - 4, 0, -5]));
+  }
+  // Jeder Schalter hat eine eigene Tasche. Dazwischen bleibt eine Wand: so sieht man nie durch.
+  const loecher = plaetze(e).flatMap(([x, y]) => [
+    Manifold.cube([LOCH, LOCH, 10], true).translate([x, y, e.hoehe]),
+    Manifold.cube([TASCHE, TASCHE, TIEFE - PLATTE]).translate([x - TASCHE / 2, y - TASCHE / 2, e.hoehe - TIEFE])]);
+  return koerper.subtract(Manifold.union(loecher));
+}
+function macheTaste(e) {         // steht richtig herum: z = 0 ist der untere Rand
+  const oben = TASTE - 2.4;
+  const huelle = Manifold.hull([
+    rundesRechteck(TASTE, TASTE, 2.5).extrude(1),
+    rundesRechteck(oben, oben, 2.5).extrude(0.1).translate([0, 0, T_HOEHE - 0.9]),
+    rundesRechteck(oben - 1.6, oben - 1.6, 2).extrude(0.1).translate([0, 0, T_HOEHE - 0.1])]);
+  const unten = TASTE - 2 * T_WAND, innenOben = unten - 2;
+  const hohl = Manifold.hull([
+    rundesRechteck(unten, unten, 1.5).extrude(0.1).translate([0, 0, -0.1]),
+    rundesRechteck(innenOben, innenOben, 1.5).extrude(0.1).translate([0, 0, T_HOEHE - T_DECKE - 0.1])]);
+  // Stift mit Kreuz: Da hinein kommt der Stößel vom Schalter
+  const stiftUnten = 6.6 - T_LUFT, l = 4.1 + 2 * e.sitz, d = 1.22 + 2 * e.sitz;
+  const stift = Manifold.cylinder(T_HOEHE - T_DECKE - stiftUnten + 0.2, 2.75, 2.75, 48).translate([0, 0, stiftUnten]);
+  const kreuz = Manifold.union([Manifold.cube([l, d, 4], true), Manifold.cube([d, l, 4], true)]).translate([0, 0, stiftUnten + 1.8]);
+  return huelle.subtract(hohl).add(stift).subtract(kreuz);
+}
+
+// [5] ANZEIGE ---------------------------------------------------------------
+const bild = $('bild');
+const zeichner = new THREE.WebGLRenderer({antialias: true, alpha: true});
+zeichner.setPixelRatio(Math.min(devicePixelRatio, 2));
+zeichner.shadowMap.enabled = true; zeichner.shadowMap.type = THREE.PCFSoftShadowMap;
+bild.prepend(zeichner.domElement);
+const szene = new THREE.Scene();
+const kamera = new THREE.PerspectiveCamera(32, 1, 1, 2000);
+kamera.up.set(0, 0, 1);
+const steuerung = new OrbitControls(kamera, zeichner.domElement);
+steuerung.enableDamping = true; steuerung.maxPolarAngle = 1.75;
+szene.add(new THREE.HemisphereLight(0xffffff, 0x68707c, 1.7));
+const sonne = new THREE.DirectionalLight(0xffffff, 2.6);
+sonne.position.set(-70, -90, 160); sonne.castShadow = true;
+sonne.shadow.mapSize.set(2048, 2048); sonne.shadow.bias = -0.0006; sonne.shadow.normalBias = 0.15;
+Object.assign(sonne.shadow.camera, {left: -90, right: 90, top: 90, bottom: -90, near: 10, far: 400});
+szene.add(sonne);
+const boden = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.ShadowMaterial({opacity: .28}));
+boden.receiveShadow = true; boden.position.z = -.05; szene.add(boden);
+
+const farbeBasis = new THREE.MeshStandardMaterial({roughness: .6});
+const farbeTasten = new THREE.MeshStandardMaterial({roughness: .5});
+const schwarz = new THREE.MeshStandardMaterial({color: 0x23272e, roughness: .5});
+const blau = new THREE.MeshStandardMaterial({color: 0x2f7de0, roughness: .4});
+
+// Manifold -> three.js. Runde Flächen werden weich gezeigt, echte Kanten bleiben scharf.
+function alsGeometrie(m) {
+  const n = m.getMesh(), p = new Float32Array(n.numTri * 9);
+  for (let i = 0; i < n.triVerts.length; i++) for (let k = 0; k < 3; k++)
+    p[i * 3 + k] = n.vertProperties[n.triVerts[i] * n.numProp + k];
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  return toCreasedNormals(g, .5);
+}
+const schatten = (g, m) => { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; return o; };
+
+let basis, taste, modell = new THREE.Group(), tasten = [];
+szene.add(modell);
+const werte = () => ({reihen: +$('reihen').value, spalten: +$('spalten').value, ecken: +$('ecken').value,
+  hoehe: +$('hoehe').value, sitz: +$('sitz').value, oese: $('oese').value === '1'});
+
+function bauen() {
+  const e = werte();
+  $('o-reihen').value = e.reihen; $('o-spalten').value = e.spalten;
+  $('o-ecken').value = e.ecken.toLocaleString('de') + ' mm'; $('o-hoehe').value = e.hoehe + ' mm';
+  basis?.delete(); taste?.delete();          // Speicher von Manifold wieder freigeben
+  basis = macheBasis(e); taste = macheTaste(e);
+  modell.traverse(o => o.geometry?.dispose());
+  modell.clear(); tasten = [];
+  const koerper = schatten(alsGeometrie(basis), farbeBasis); koerper.name = 'basis'; modell.add(koerper);
+  const gTaste = alsGeometrie(taste);
+  const gUnten = new THREE.BoxGeometry(15.6, 15.6, 1), gOben = new THREE.CylinderGeometry(8, 10.4, 5.6, 4, 1);
+  gOben.rotateX(Math.PI / 2).rotateZ(Math.PI / 4);
+  const gStoessel = new THREE.BoxGeometry(7, 5.6, 1), gK1 = new THREE.BoxGeometry(4, 1.2, 3.6), gK2 = new THREE.BoxGeometry(1.2, 4, 3.6);
+  for (const [x, y] of plaetze(e)) {
+    const schalter = new THREE.Group(); schalter.position.set(x, y, e.hoehe);
+    const teil = (g, m, z) => { const o = schatten(g, m); o.position.z = z; return o; };
+    schalter.add(teil(gUnten, schwarz, .5), teil(gOben, schwarz, 3.8));
+    const bewegt = new THREE.Group();
+    bewegt.add(teil(gStoessel, blau, 6.4), teil(gK1, blau, 8.4), teil(gK2, blau, 8.4));
+    const kappe = teil(gTaste, farbeTasten, T_LUFT); kappe.name = 'kappe'; bewegt.add(kappe);
+    bewegt.userData = {ziel: 0}; schalter.add(bewegt); modell.add(schalter); tasten.push(bewegt);
+  }
+  zeigen();
+  const g = basis.boundingBox(), b = (g.max[0] - g.min[0]).toFixed(0), t = (g.max[1] - g.min[1]).toFixed(0);
+  $('info').textContent = `${b} × ${t} × ${e.hoehe} mm · ${tasten.length} Schalter`;
+}
+const an = id => $(id).getAttribute('aria-pressed') === 'true';
+function zeigen() {
+  farbeBasis.color.set($('f-basis').value); farbeTasten.color.set($('f-tasten').value);
+  modell.traverse(o => { if (o.name === 'basis') o.visible = an('z-basis'); if (o.name === 'kappe') o.visible = an('z-tasten'); });
+}
+function kameraSetzen() {
+  const e = werte(), g = Math.max(e.spalten * ABSTAND + 14, e.reihen * ABSTAND + 7) + 10;
+  const w = Math.tan(kamera.fov * Math.PI / 360), d = g * .62 / (w * Math.min(1, kamera.aspect));
+  steuerung.target.set(0, 0, e.hoehe * .55);
+  kamera.position.set(-.45, -.95, .85).normalize().multiplyScalar(d + 25).add(steuerung.target);
+}
+
+// Drücken: Finger oder Maus auf eine Taste
+let audio;
+function klick(hoch) {           // ein kurzes Geräusch, ganz ohne Datei
+  if (!an('ton')) return;
+  audio ??= new AudioContext();
+  const n = audio.sampleRate * .03, puffer = audio.createBuffer(1, n, audio.sampleRate), d = puffer.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / n * 9);
+  const q = audio.createBufferSource(), f = audio.createBiquadFilter(), v = audio.createGain();
+  q.buffer = puffer; f.type = 'bandpass'; f.frequency.value = hoch ? 3600 : 2500; v.gain.value = .5;
+  q.connect(f).connect(v).connect(audio.destination); q.start();
+}
+const strahl = new THREE.Raycaster();
+let gedrueckt = null;
+zeichner.domElement.addEventListener('pointerdown', ev => {
+  const r = zeichner.domElement.getBoundingClientRect();
+  strahl.setFromCamera(new THREE.Vector2((ev.clientX - r.left) / r.width * 2 - 1, 1 - (ev.clientY - r.top) / r.height * 2), kamera);
+  const treffer = strahl.intersectObject(modell, true).find(t => t.object.visible);
+  const taste = treffer && tasten.find(t => t.children.includes(treffer.object));
+  if (taste) { gedrueckt = taste; taste.userData.ziel = -HUB; klick(false); steuerung.enabled = false; }
+}, true);
+addEventListener('pointerup', loslassen); addEventListener('pointercancel', loslassen);
+function loslassen() { if (gedrueckt) { gedrueckt.userData.ziel = 0; klick(true); gedrueckt = null; } steuerung.enabled = true; }
+
+// [6] STL -------------------------------------------------------------------
+function stlSpeichern(m, name) {
+  const n = m.getMesh(), puffer = new ArrayBuffer(84 + n.numTri * 50), d = new DataView(puffer);
+  d.setUint32(80, n.numTri, true);
+  const punkt = i => [0, 1, 2].map(k => n.vertProperties[n.triVerts[i] * n.numProp + k]);
+  for (let t = 0, o = 84; t < n.numTri; t++, o += 50) {
+    const [a, b, c] = [punkt(t * 3), punkt(t * 3 + 1), punkt(t * 3 + 2)];
+    const u = b.map((v, i) => v - a[i]), w = c.map((v, i) => v - a[i]);
+    const s = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...s) || 1;
+    [...s.map(v => v / l), ...a, ...b, ...c].forEach((v, i) => d.setFloat32(o + i * 4, v, true));
+  }
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([puffer], {type: 'model/stl'})); link.download = name; link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+}
+const groesse = () => `${$('reihen').value}x${$('spalten').value}`;
+$('stl-basis').onclick = () => stlSpeichern(basis, `Fidget-Clicker-Basis-${groesse()}.stl`);
+$('stl-tasten').onclick = () => {  // alle Tasten umgedreht nebeneinander: Oberseite auf dem Druckbett
+  const um = taste.rotate([180, 0, 0]).translate([0, 0, T_HOEHE]);
+  const alle = Manifold.union(plaetze(werte()).map(([x, y]) => um.translate([x * 1.12, y * 1.12, 0])));
+  stlSpeichern(alle, `Fidget-Clicker-Tasten-${groesse()}.stl`);
+};
+
+// Alles verbinden
+for (const id of ['reihen', 'spalten']) $(id).oninput = () => { bauen(); kameraSetzen(); };
+for (const id of ['ecken', 'hoehe', 'sitz', 'oese']) $(id).oninput = bauen;
+for (const id of ['f-basis', 'f-tasten']) $(id).oninput = zeigen;
+for (const id of ['z-basis', 'z-tasten', 'ton']) $(id).onclick = () => { $(id).setAttribute('aria-pressed', !an(id)); zeigen(); };
+$('modus').onclick = () => document.body.classList.toggle('hell');
+new ResizeObserver(() => {
+  zeichner.setSize(bild.clientWidth, bild.clientHeight);
+  kamera.aspect = bild.clientWidth / bild.clientHeight; kamera.updateProjectionMatrix(); kameraSetzen();
+}).observe(bild);
+bauen(); kameraSetzen();
+zeichner.setAnimationLoop(() => {
+  for (const t of tasten) t.position.z += (t.userData.ziel - t.position.z) * .45;
+  steuerung.update(); zeichner.render(szene, kamera);
+});
+</script>
+</body>
+</html>
