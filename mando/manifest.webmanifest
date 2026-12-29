@@ -1,8 +1,8 @@
 {
  "id": "/mando/",
- "name": "Soporte para Steam Controller para imprimir en 3D",
- "short_name": "Soporte mando",
- "description": "Soporte de escritorio para el Steam Controller, para imprimir en 3D: el mando se apoya y se carga con su Puck. Con pista",
+ "name": "Soporte para mandos de PS5, PS4, Xbox y Steam para imprimir en 3D",
+ "short_name": "Soportes de mando",
+ "description": "Soporte de escritorio para mandos de PS5, PS4, Xbox Series y Steam Controller, para imprimir en 3D. Con pistas de circui",
  "lang": "es",
  "start_url": "/mando/?app=1",
  "scope": "/mando/",
