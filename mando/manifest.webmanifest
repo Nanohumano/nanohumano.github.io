@@ -1,0 +1,36 @@
+{
+ "id": "/mando/",
+ "name": "Soporte para Steam Controller para imprimir en 3D",
+ "short_name": "Soporte mando",
+ "description": "Soporte de escritorio para el Steam Controller, para imprimir en 3D: el mando se apoya y se carga con su Puck. Con pista",
+ "lang": "es",
+ "start_url": "/mando/?app=1",
+ "scope": "/mando/",
+ "display": "standalone",
+ "background_color": "#0B0F14",
+ "theme_color": "#0B0F14",
+ "categories": [
+  "utilities",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "icono-192.png?v=1",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono-512.png?v=1",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono-mask.png?v=1",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
