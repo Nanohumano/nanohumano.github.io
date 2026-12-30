@@ -1,0 +1,36 @@
+{
+ "id": "/nombres/",
+ "name": "Nombres en capas para llavero, mochila o puerta, para imprimir en 3D",
+ "short_name": "Nombres",
+ "description": "Escribe un nombre y sale en tres capas de color, para llavero, mochila o puerta. Con letra a mano, de rótulo o fuerte. P",
+ "lang": "es",
+ "start_url": "/nombres/?app=1",
+ "scope": "/nombres/",
+ "display": "standalone",
+ "background_color": "#0B0F14",
+ "theme_color": "#0B0F14",
+ "categories": [
+  "utilities",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "icono-192.png?v=1",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono-512.png?v=1",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono-mask.png?v=1",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
