@@ -1,5 +1,5 @@
 // Copia para usar la aplicación sin conexión. La página se pide primero a internet.
-const N='tab5-v160',F=["./", "/idiomas.js?v=160", "/cajas/three.min.js?v=1", "/cajas/fuentes.js?v=160", "/cajas/caja.js?v=160", "/lamparas/lampara.js?v=160", "/llaveros/llavero.js?v=160", "/clics/clic.js?v=160", "/piezas/pieza.js?v=160", "obrero.js?v=160", "tab5.js?v=160", "/bichos/manifold.js", "/bichos/manifold.wasm", "modelos/taller.jpg?v=160", "modelos/casa.jpg?v=160", "modelos/radio.jpg?v=160", "modelos/viaje.jpg?v=160", "modelos/lisa.jpg?v=160", "modelos/sencilla.jpg?v=160"];
+const N='tab5-v161',F=["./", "/idiomas.js?v=161", "/cajas/three.min.js?v=1", "/cajas/fuentes.js?v=161", "/cajas/caja.js?v=161", "/lamparas/lampara.js?v=161", "/llaveros/llavero.js?v=161", "/clics/clic.js?v=161", "/piezas/pieza.js?v=161", "obrero.js?v=161", "tab5.js?v=161", "/bichos/manifold.js", "/bichos/manifold.wasm", "modelos/taller.jpg?v=161", "modelos/casa.jpg?v=161", "modelos/radio.jpg?v=161", "modelos/viaje.jpg?v=161", "modelos/lisa.jpg?v=161", "modelos/sencilla.jpg?v=161"];
 addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('tab5-v')&&x!==N).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{
