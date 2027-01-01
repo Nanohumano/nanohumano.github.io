@@ -2,7 +2,7 @@
  "id": "/trofeos/",
  "name": "Trofeos para imprimir en 3D",
  "short_name": "Trofeos",
- "description": "Crea tu copa de campeón para imprimir en 3D: elige la forma, las asas, el dibujo y los colores, y pon tu inscripción en ",
+ "description": "Crea tu trofeo para imprimir en 3D: copa, estrella, trail, vela, fútbol, pádel o piragua, con tu inscripción en el pie. ",
  "lang": "es",
  "start_url": "/trofeos/?app=1",
  "scope": "/trofeos/",
