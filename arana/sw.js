@@ -1,5 +1,5 @@
 // Copia para usar la aplicación sin conexión. La página se pide primero a internet.
-const N='arana-v180',F=["./", "/idiomas.js?v=180", "/cajas/three.min.js?v=1", "/cajas/fuentes.js?v=180", "/cajas/caja.js?v=180", "/lamparas/lampara.js?v=180", "/llaveros/llavero.js?v=180", "/clics/clic.js?v=180", "/piezas/pieza.js?v=180", "obrero.js?v=180", "arana.js?v=180", "/bichos/manifold.js", "/bichos/manifold.wasm", "modelos/nh.jpg?v=180", "modelos/clips.jpg?v=180", "modelos/roja.jpg?v=180", "modelos/salto.jpg?v=180", "modelos/peque.jpg?v=180", "modelos/gigante.jpg?v=180"];
+const N='arana-v181',F=["./", "/idiomas.js?v=181", "/cajas/three.min.js?v=1", "/cajas/fuentes.js?v=181", "/cajas/caja.js?v=181", "/lamparas/lampara.js?v=181", "/llaveros/llavero.js?v=181", "/clics/clic.js?v=181", "/piezas/pieza.js?v=181", "obrero.js?v=181", "arana.js?v=181", "/bichos/manifold.js", "/bichos/manifold.wasm", "modelos/nh.jpg?v=181", "modelos/clips.jpg?v=181", "modelos/roja.jpg?v=181", "modelos/salto.jpg?v=181", "modelos/peque.jpg?v=181", "modelos/gigante.jpg?v=181"];
 addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('arana-v')&&x!==N).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{
