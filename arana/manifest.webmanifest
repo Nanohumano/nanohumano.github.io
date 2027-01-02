@@ -2,7 +2,7 @@
  "id": "/arana/",
  "name": "Arañabot, robot araña para montar e imprimir en 3D",
  "short_name": "Arañabot",
- "description": "Un robot araña de seis patas para imprimir en 3D y montar a presión, sin pegamento ni soportes. Cambia la postura, la ca",
+ "description": "Robot araña de seis patas para imprimir en 3D y montar a presión, sin pegamento ni soportes. Cambia la postura, la cara ",
  "lang": "es",
  "start_url": "/arana/?app=1",
  "scope": "/arana/",

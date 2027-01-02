@@ -2,7 +2,7 @@
  "id": "/muebles/",
  "name": "Cajoneras de taller para imprimir en 3D",
  "short_name": "Cajoneras",
- "description": "Cajoneras de taller por módulos para imprimir en 3D: cajones, tornillos con etiqueta, herramientas y puntas. Monta la tu",
+ "description": "Cajoneras de taller por módulos para imprimir en 3D: cajones, tornillos, herramientas y puntas. Compatible con Gridfinit",
  "lang": "es",
  "start_url": "/muebles/?app=1",
  "scope": "/muebles/",

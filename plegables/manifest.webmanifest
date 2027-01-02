@@ -2,7 +2,7 @@
  "id": "/plegables/",
  "name": "Ganchos plegables para imprimir en 3D",
  "short_name": "Ganchos",
- "description": "Ganchos de pared que se pliegan y quedan enrasados con su placa. Salen impresos ya montados, hacen clic al abrir y lleva",
+ "description": "Ganchos de pared que se pliegan y quedan enrasados. Salen impresos ya montados, hacen clic al abrir y llevan tu nombre. ",
  "lang": "es",
  "start_url": "/plegables/?app=1",
  "scope": "/plegables/",

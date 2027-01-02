@@ -2,7 +2,7 @@
  "id": "/rollos/",
  "name": "Portarrollos con bandeja a medida para imprimir en 3D",
  "short_name": "Portarrollos",
- "description": "Portarrollos de baño con bandeja, para imprimir en 3D sin soportes. Elige el largo de la bandeja y del tubo, el tamaño d",
+ "description": "Portarrollos de baño con bandeja, para imprimir en 3D sin soportes. Elige el largo, el tamaño del rollo y el lado. Grati",
  "lang": "es",
  "start_url": "/rollos/?app=1",
  "scope": "/rollos/",
