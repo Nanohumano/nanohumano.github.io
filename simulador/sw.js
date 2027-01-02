@@ -1,5 +1,5 @@
 // Copia para usar la aplicación sin conexión. La página se pide primero a internet.
-const N='simulador-v193',F=["./", "/idiomas.js?v=193", "/cajas/three.min.js?v=1", "simulador.js?v=193"];
+const N='simulador-v194',F=["./", "/idiomas.js?v=194", "/cajas/three.min.js?v=1", "simulador.js?v=194"];
 addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('simulador-v')&&x!==N).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{
