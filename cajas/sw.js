@@ -1,5 +1,5 @@
 // Copia para usar la aplicación sin conexión. La página se pide primero a internet.
-const N='cajas-v187',F=["./", "/idiomas.js?v=187", "three.min.js?v=1", "qrcode.js?v=1", "fuentes.js?v=187", "caja.js?v=187"];
+const N='cajas-v188',F=["./", "/idiomas.js?v=188", "three.min.js?v=1", "qrcode.js?v=1", "fuentes.js?v=188", "caja.js?v=188"];
 addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('cajas-v')&&x!==N).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{

@@ -24,7 +24,7 @@
 
 
 
-<script src="/idiomas.js?v=187"></script>
+<script src="/idiomas.js?v=188"></script>
 <meta name="printables:app" content="https://www.printables.com/app/mNEVd7g">
 <meta name="description" content="Cajas, bichos, tiestos, lámparas, llaveros y kits para montar: diséñalos a tu gusto e imprímelos en 3D, gratis. Y electrónica, drones y un juego.">
 <meta name="theme-color" content="#0B0F14">
@@ -738,7 +738,7 @@ Promise.all(['jugadores','partidas'].map(k=>fetch(A+k).then(r=>r.ok?r.json():{va
 <script id="vuelo">
 document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.ir).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}));
 // Lo de temporada: sale solo en sus fechas (mes*100+día)
-(()=>{const h=new Date(),n=(h.getMonth()+1)*100+h.getDate(),t=[[101,106,'/fiestas/','fiestas','¡Que vienen los Reyes!','Llave mágica y coronas con tu nombre'],[107,117,'/fiestas/?m=banyeta','monstruos','Sant Antoni y los dimonis','Dimonis articulados para la fiesta'],[201,214,'/nombres/','nombres','San Valentín','Un nombre en 3D para regalar'],[308,319,'/trofeos/','trofeos','Día del Padre','Un trofeo con su nombre'],[420,505,'/tiestos/','tiestos','Día de la Madre','Un tiesto hecho a su gusto'],[1201,1225,'/bolas/','bolas','Ya es Navidad','Bolas para el árbol con tu nombre']].find(q=>n>=q[0]&&n<=q[1]),a=document.getElementById('epoca');if(!t||!a)return;a.href=t[2];a.querySelector('img').src='/media/panel/'+t[3]+'.webp';a.querySelector('b').textContent=t[4];a.querySelector('small').textContent=t[5];a.hidden=false})();
+(()=>{const h=new Date(),n=(h.getMonth()+1)*100+h.getDate(),t=[[101,106,'/fiestas/','fiestas','¡Que vienen los Reyes!','Llave mágica y coronas con tu nombre'],[107,117,'/fiestas/?m=banyeta','dimoni','Sant Antoni y los dimonis','Dimonis articulados para la fiesta'],[201,214,'/nombres/','nombres','San Valentín','Un nombre en 3D para regalar'],[308,319,'/trofeos/','trofeos','Día del Padre','Un trofeo con su nombre'],[420,505,'/tiestos/','tiestos','Día de la Madre','Un tiesto hecho a su gusto'],[1201,1225,'/bolas/','bolas','Ya es Navidad','Bolas para el árbol con tu nombre']].find(q=>n>=q[0]&&n<=q[1]),a=document.getElementById('epoca');if(!t||!a)return;a.href=t[2];a.querySelector('img').src='/media/panel/'+t[3]+'.webp';a.querySelector('b').textContent=t[4];a.querySelector('small').textContent=t[5];a.hidden=false})();
 // El ovni de NanoBot: pasa por detrás de vez en cuando y a veces levanta algo con su rayo
 (()=>{const o=document.getElementById('ovni'),c=document.getElementById('apps');if(!o||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const az=(a,b)=>a+Math.random()*(b-a);
 const luego=s=>setTimeout(vuela,s*1000);
